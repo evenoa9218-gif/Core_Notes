@@ -62,6 +62,7 @@ const TH_MATCH = 0.5;      // mc5law/build.py 의 TH_E 와 같다 — 그 이상
 // ── index.html · build_examlinks.js 와 똑같이 계산해야 같은 줄을 찾는다 ──
 const stripTags = s => (s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 function hash32(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const decAttr = s => (s || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const keyOf = t => hash32((t || '').replace(/\s+/g, ''));
 const BLOCK_RE = /<div class="cs-(?:h|li|ans-in)[^"]*"[^>]*>[\s\S]*?<\/div>/g;
 
@@ -95,7 +96,7 @@ SUBS.forEach(s => {
     ((html || '').match(BLOCK_RE) || []).forEach(blk => {
       const bid = (/^<div[^>]*data-i="([^"]+)"/.exec(blk) || [])[1];
       if (!bid) return;
-      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), orig: ORIG[bid] ? stripTags(ORIG[bid]) : '' };
+      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), orig: stripTags(ORIG[bid] || decAttr((/^<div[^>]*data-orig="([^"]*)"/.exec(blk) || [])[1])) };   // 원문: 따로 받는 파일(data-orig-*.js) 또는 블록의 data-orig 속성(강성민)
       { const nc = casesOf(b.orig).size; if (nc >= 10 && b.orig.length / nc < 60) b.orig = ''; }   // 책 끝의 판례색인이 붙은 블록 — 사건번호 100여 개가 한 줄에 몰린다
       u.blocks.push(b); blockOf[s][uid + '|' + bid] = b;
       lineOf[s][uid + '|' + keyOf(text)] = b;
