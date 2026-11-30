@@ -43,6 +43,16 @@ function sentenceCuts(html) {
   return cuts;
 }
 function reflow(run, isQ) {
+  if (!isQ) {      // 참조 판례 상자 — 원래 블록 경계(판례 하나가 한 블록)를 지키고, 문장 한가운데서 끊긴 블록만 뒤 블록에 잇는다
+    let head = null;
+    run.forEach(b => {
+      const t = b.h.trim();
+      if (!t) { b.h = ''; b.o = hide(b.o); return; }
+      if (head) { head.h = head.h.trim() + ' ' + t; b.h = ''; b.o = hide(b.o); } else { head = b; b.o = show(b.o); }
+      if (SENT_END.test(strip(head.h).trim())) head = null;
+    });
+    return;
+  }
   const whole = run.map(b => b.h.trim()).filter(Boolean).join(' ');
   const cuts = sentenceCuts(whole), sents = []; let at = 0;
   cuts.forEach(c => { sents.push(whole.slice(at, c).trim()); at = c + 1; }); sents.push(whole.slice(at).trim());
@@ -101,7 +111,7 @@ fs.readdirSync(dir).filter(f => /^[^_].*\.json$/.test(f)).sort().forEach(f => {
       let j = i; while (j + 1 < B.length && /^cs-ans-in/.test(clsOf(B[j + 1].o)) && !B[j + 1].b) j++;
       if (j > i) {
         const run = B.slice(i, j + 1), live = run.filter(b => b.h.trim());
-        if (live.slice(0, -1).some(b => !SENT_END.test(strip(b.h).trim()))) { let q = i - 1; while (q >= 0 && !B[q].b && B[q].h != null && hidden(B[q].o)) q--; reflow(run, q >= 0 && /^<span class="cs-exam">/.test(B[q].h || "")); st.runs++; }
+        if (!run.some(b => /cs-sum/.test(b.o)) && live.slice(0, -1).some(b => !SENT_END.test(strip(b.h).trim()))) {   /* 요약을 입힌 묶음은 다시 흘리지 않는다 */ let q = i - 1; while (q >= 0 && !B[q].b && B[q].h != null && hidden(B[q].o)) q--; reflow(run, q >= 0 && /^<span class="cs-exam">/.test(B[q].h || "")); st.runs++; }
       }
       i = j;
     }
@@ -123,6 +133,8 @@ fs.readdirSync(dir).filter(f => /^[^_].*\.json$/.test(f)).sort().forEach(f => {
       if (x.b || !x.h || !x.h.includes('**')) return;
       const n = (x.h.match(/\*\*/g) || []).length;
       if (n % 2 === 0 && !/<span class="cs-hl">[^<]*\*\*/.test(x.h)) { x.h = x.h.replace(/\*\*([^*<]+)\*\*/g, '<span class="cs-hl">$1</span>'); st.stars += n / 2; }
+      // 쪽이 넘어가며 끊긴 강조 — 앞 쪽 끝 「**A」 + 다음 쪽 첫머리 강조 「B」 는 책에서 한 줄의 강조다(헌법 p.158)
+      if ((x.h.match(/\*\*/g) || []).length === 1 && /\*\*[^*<]+ <span class="cs-hl">/.test(x.h)) { x.h = x.h.replace(/\*\*([^*<]+) <span class="cs-hl">/, '<span class="cs-hl">$1 '); st.stars++; }
       if (x.h.includes('**')) st.starLeft++;
     });
     st.hidden += B.filter(x => !x.b && x.h != null && hidden(x.o)).length;
