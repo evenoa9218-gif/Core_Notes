@@ -3,7 +3,7 @@
  {"i":"국거UN36-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN36-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제81조(이행의무의 면제)</strong>","k":"edywtc"},
   {"i":"국거UN36-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 계약의 해제는 손해배상의무를 제외하고 당사자 쌍방을 계약상의 의무로부터 면하게 한다. 해제는 계약상의 분쟁해결조항 또는 해제의 결과 발생하는 당사자의 권리의무를 규율하는 그 밖의 계약조항에 영향을 미치지 아니한다.","k":"1ltt1ne"},
-  {"i":"국거UN36-n013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 계약의 전부 또는 일부를 이행한 당사자는 상대방에게 자신이 계약상 공급 또는 지급한 것의 반환을 청구할 수 있다. 당사자 쌍방이 반환하여야 하는 경우에는 동시에 반환하여야 한다<span class=\"cs-stat\">(동시이행)</span>.","k":"glywjw"}
+  {"i":"국거UN36-n013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 계약의 전부 또는 일부를 이행한 당사자는 상대방에게 자신이 계약상 공급 또는 지급한 것의 반환을 청구할 수 있다. 당사자 쌍방이 반환하여야 하는 경우에는 <span class=\"cs-hl\">동시에 반환</span>하여야 한다<span class=\"cs-stat\">(동시이행)</span>.","k":"glywjw"}
  ]},
  {"i":"국거UN36-006","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2012나29719)</span>","k":"12kmri1"},
  {"i":"국거UN36-007","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"매도인은 제위조 제2항, 제84조 제1항에 따라 매수인에게 선지급된 대금 전액 및 약정된 이자를 반환하여야 한다.","k":"1bzqs57"},
@@ -15,10 +15,10 @@
  {"i":"국거UN36-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 물품의 반환불능 매수인의 계약해제권(제49조), 대체물인도청구권(제46조 제2항)","k":"o3iupf"},
  {"i":"국거UN36-027","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN36-n002","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제82조(물품의 반환불능 - 매수인의 계약해제권(제49조), 대체물인도청구권(제46조 제2항))</strong>","k":"1qkykae"},
-  {"i":"국거UN36-n014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 물품을 수령한 상태와 실질적으로 동일한 상태로 그 물품을 반환할 수 없는 경우에는, 매수인은 계약을 해제<span class=\"cs-stat\">(제49조, 제45조)</span>하거나 매도인에게 대체물을 청구할 권리<span class=\"cs-stat\">(제46조제2항, 제45조)</span>를 상실한다.","k":"jbw1t8"},
-  {"i":"국거UN36-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 제1항은 다음의 경우에는 적용되지 아니한다.","k":"155gz45"},
+  {"i":"국거UN36-n014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 물품을 수령한 상태와 <span class=\"cs-hl\">실질적</span>으로 <span class=\"cs-hl\">동일한 상태</span>로 그 물품을 반환할 수 없는 경우에는, 매수인은 <span class=\"cs-hl\">계약</span>을 <span class=\"cs-hl\">해제</span><span class=\"cs-stat\">(제49조, 제45조)</span>하거나 매도인에게 <span class=\"cs-hl\">대체물</span>을 <span class=\"cs-hl\">청구</span>할 <span class=\"cs-hl\">권리</span><span class=\"cs-stat\">(제46조제2항, 제45조)</span>를 <span class=\"cs-hl\">상실</span>한다.","k":"jbw1t8"},
+  {"i":"국거UN36-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) <span class=\"cs-hl\">제1항</span>은 다음의 경우에는 적용되지 <span class=\"cs-hl\">아니</span>한다.","k":"155gz45"},
   {"i":"국거UN36-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(가) 물품을 반환할 수 없거나 수령한 상태와 실질적으로 동일한 상태로 반환할 수 없는 것이 매수인의 작위 또는 부작위에 기인하지 아니한 경우","k":"xadmz3"},
-  {"i":"국거UN36-n015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(나) 물품의 전부 또는 일부가 제38조<span class=\"cs-stat\">(물품검사의무)</span>에 따른 검사의 결과로 멸실 또는 훼손된 경우","k":"expeh3"},
+  {"i":"국거UN36-n015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(나) 물품의 전부 또는 일부가 <span class=\"cs-hl\">제38조</span><span class=\"cs-stat\">(물품검사의무)</span>에 따른 <span class=\"cs-hl\">검사</span>의 <span class=\"cs-hl\">결과</span>로 멸실 또는 훼손된 경우","k":"expeh3"},
   {"i":"국거UN36-n007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(다) 매수인이 부적합을 발견하였거나 발견하였어야 했던 시점 전에, 물품의 전부 또는 일부가 정상적인 거래과정에서 매각되거나 통상의 용법에 따라 소비 또는 변형된 경우","k":"1q19121"}
  ]},
  {"i":"국거UN36-015","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2012다7811)</span>","k":"14v81we"},
@@ -35,7 +35,7 @@
  {"i":"국거UN36-026","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 대체물청구권의 상실","k":"1i3gor5"},
  {"i":"국거UN36-031","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN36-028","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제83조(대체물청구권의 상실)</strong>","k":"tbsh17"},
-  {"i":"국거UN36-n017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"매수인은, 제82조<span class=\"cs-stat\">(물품의 반환불능)</span>에 따라 계약해제권<span class=\"cs-stat\">(제49조, 제45조)</span> 또는 대체물인도청구권<span class=\"cs-stat\">(제46조제2항, 제45조)</span>을 상실한 경우에도, 계약과 이 협약에 따른 그 밖의 모든 구제권을 보유한다.","k":"ppuaeq"}
+  {"i":"국거UN36-n017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"매수인은, <span class=\"cs-hl\">제82조</span><span class=\"cs-stat\">(물품의 반환불능)</span>에 따라 <span class=\"cs-hl\">계약해제권</span><span class=\"cs-stat\">(제49조, 제45조)</span> 또는 <span class=\"cs-hl\">대체물인도청구권</span><span class=\"cs-stat\">(제46조제2항, 제45조)</span>을 <span class=\"cs-hl\">상실</span>한 경우에도, 계약과 이 협약에 따른 그 밖의 모든 구제권을 <span class=\"cs-hl\">보유</span>한다.","k":"ppuaeq"}
  ]},
  {"i":"국거UN36-030","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 이자와 이의의 반환","k":"1173wzc"},
  {"i":"국거UN36-n008","o":"<div class=\"cs-callout\">","b":[

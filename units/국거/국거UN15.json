@@ -2,7 +2,7 @@
  {"i":"국거UN15-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 권리적합성 - 소유권 그 밖의 제한물권","k":"ht2ry1"},
  {"i":"국거UN15-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN15-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제41조(권리적합성 - 소유권 그 밖의 제한물권) + 제25조 (본질적 계약위반)</strong>","k":"11xweve"},
-  {"i":"국거UN15-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"매수인이 제3자의 권리나 권리주장의 대상이 된 물품을 수령하는 데 동의한 경우를 제외하고, 매도인은 제3자의 권리나 권리주장의 대상이 아닌 물품을 인도하여야 한다. 다만, 그러한 제3자의 권리나 권리주장이 공업소유권 그 밖의 지적재산권에 기초하는 경우에는, 매도인의 의무는 제42조<span class=\"cs-stat\">(권리적합성 - 공업소유권 그 밖에 지적재산권)</span>에 의하여 규율된다.","k":"1o1cmes"}
+  {"i":"국거UN15-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"매수인이 제3자의 권리나 권리주장의 대상이 된 물품을 수령하는 데 동의한 경우를 제외하고, 매도인은 제3자의 권리나 권리주장의 대상이 아닌 물품을 인도하여야 한다. 다만, 그러한 제3자의 권리나 권리주장이 공업소유권 그 밖의 지적재산권에 기초하는 경우에는, 매도인의 의무는 <span class=\"cs-hl\">제42조</span><span class=\"cs-stat\">(권리적합성 - 공업소유권 그 밖에 지적재산권)</span>에 의하여 규율된다.","k":"1o1cmes"}
  ]},
  {"i":"국거UN15-005","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 권리적합성 - 공업소유권 그 밖의 지적재산권","k":"8tvmo9"},
  {"i":"국거UN15-006","o":"<div class=\"cs-callout\">","b":[
@@ -10,15 +10,15 @@
   {"i":"국거UN15-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매도인은, 계약 체결시에 자신이 알았거나 모를 수 없었던 공업소유권 그 밖의 지적재산권에 기초한 제3자의 권리나 권리주장의 대상이 아닌 물품을 인도하여야 한다. 다만, 제3자의 권리나 권리주장이 다음 국가의 법에 의한 공업소유권 그 밖의 지적재산권에 기초한 경우에 한한다.","k":"1pzfge6"},
   {"i":"국거UN15-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(가) 당사자 쌍방이 계약 체결시에 물품이 어느 국가에서 전매되거나 그 밖의 방법으로 사용될 것을 예상하였던 경우에는, 물품이 전매되거나 그 밖의 방법으로 사용될 국가의 법","k":"sbwcni"},
   {"i":"국거UN15-010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(나) 그 밖의 경우에는 매수인이 영업소를 가지는 국가의 법","k":"1t0tb3n"},
-  {"i":"국거UN15-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 제1항의 매도인의 의무는 다음의 경우에는 적용되지 아니한다.","k":"41hr9"},
+  {"i":"국거UN15-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) <span class=\"cs-hl\">제1항</span>의 매도인의 의무는 다음의 경우에는 적용되지 <span class=\"cs-hl\">아니</span>한다.","k":"41hr9"},
   {"i":"국거UN15-012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(가) 매수인이 계약 체결시에 그 권리나 권리주장을 알았거나 모를 수 없었던 경우","k":"iqeob7"},
   {"i":"국거UN15-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(나) 그 권리나 권리주장이 매수인에 의하여 제공된 기술설계, 디자인, 방식 그 밖의 지정에 매도인이 따른 결과로 발생한 경우","k":"jhaf4j"}
  ]},
  {"i":"국거UN15-n007","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 하자통지의무 - 권리부적합","k":"1b89fml"},
  {"i":"국거UN15-015","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN15-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제43조(하자통지의무 - 권리부적합)</strong>","k":"15ckl97"},
-  {"i":"국거UN15-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 제3자의 권리나 권리주장을 알았거나 알았어야 했던 때로부터 합리적인 기간 내에 매도인에게 제3자의 권리나 귄리주장의 성질을 특정하여 통지하지 아니한 경우에는, 매수인은 제41조<span class=\"cs-stat\">(권리적합성 - 소유권 그 밖의 제한물권)</span> 또는 제42조<span class=\"cs-stat\">(권리적합성 - 공업소유권 그 밖에 지적재산권)</span>를 원용할 권리를 상실한다<span class=\"cs-stat\">(통지 해태의 효력)</span>.","k":"1xvrabx"},
-  {"i":"국거UN15-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 매도인이 제3자의 권리나 권리주장 및 그 성질을 알고 있었던 경우에는 제1항을 원용할 수 없다<span class=\"cs-stat\">(매도인의 악의)</span>.","k":"l2xcu"}
+  {"i":"국거UN15-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 제3자의 권리나 권리주장을 알았거나 알았어야 했던 때로부터 합리적인 기간 내에 매도인에게 제3자의 권리나 귄리주장의 성질을 특정하여 <span class=\"cs-hl\">통지</span>하지 <span class=\"cs-hl\">아니</span>한 경우에는, 매수인은 <span class=\"cs-hl\">제41조</span><span class=\"cs-stat\">(권리적합성 - 소유권 그 밖의 제한물권)</span> 또는 <span class=\"cs-hl\">제42조</span><span class=\"cs-stat\">(권리적합성 - 공업소유권 그 밖에 지적재산권)</span>를 <span class=\"cs-hl\">원용할 권리</span>를 <span class=\"cs-hl\">상실한다</span><span class=\"cs-stat\">(통지 해태의 효력)</span>.","k":"1xvrabx"},
+  {"i":"국거UN15-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 매도인이 제3자의 권리나 권리주장 및 그 성질을 알고 있었던 경우에는 <span class=\"cs-hl\">제1항</span>을 원용할 수 <span class=\"cs-hl\">없다</span><span class=\"cs-stat\">(매도인의 악의)</span>.","k":"l2xcu"}
  ]},
  {"i":"국거UN15-n002","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> “ (if, 권·통·본)물품의 부적합을 주장할 권리를 갖는다.","k":"qzkyff"},
  {"i":"국거UN15-022","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"기출 적용 (실전답안)","k":"19x1u2l"},

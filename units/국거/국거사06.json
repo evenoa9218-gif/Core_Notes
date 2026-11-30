@@ -2,23 +2,23 @@
  {"i":"국거사06-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 합의관할","k":"1r8axfe"},
  {"i":"국거사06-003","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사06-n002","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제8조(합의관할) 〔개정 조문〕</strong>","k":"uuv60x"},
-  {"i":"국거사06-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 당사자는 일정한 법률관계로 말미암은 소에 관하여 국제재판관할의 합의(이하 이 조에서 “합의”라 한다)를 할 수 있다. 다만, 합의가 다음 각 호의 어느 하나에 해당하는 경우에는 효력이 없다.","k":"ljsvzy"},
-  {"i":"국거사06-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 합의에 따라 국제재판관할을 가지는 국가의 법(준거법의 지정에 관한 법규를 포함한다)에 따를 때 그 합의가 효력이 없는 경우","k":"1j1pvg9"},
-  {"i":"국거사06-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 합의를 한 당사자가 합의를 할 능력이 없었던 경우","k":"18mjai7"},
-  {"i":"국거사06-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 대한민국의 법령 또는 조약에 따를 때 합의의 대상이 된 소가 합의로 정한 국가가 아닌 다른 국가의 국제재판관할에 전속하는 경우","k":"1x2t9wp"},
-  {"i":"국거사06-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"4. 합의의 효력을 인정하면 소가 계속된 국가의 선량한 풍속이나 그 밖의 사회질서에 명백히 위반되는 경우","k":"1yl1ml4"},
-  {"i":"국거사06-010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 합의는 서면[전보(電報), 전신(電信), 팩스, 전자우편 또는 그 밖의 통신수단에 의하여 교환된 전자적(電子的) 의사표시를 포함한다]으로 하여야 한다.","k":"1dt00qg"},
-  {"i":"국거사06-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 합의로 정해진 관할은 전속적인 것으로 추정한다.","k":"p52p1n"},
+  {"i":"국거사06-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 당사자는 <span class=\"cs-hl\">일정한 법률관계</span>로 말미암은 소에 관하여 국제재판관할의 <span class=\"cs-hl\">합의</span>(이하 이 조에서 “합의”라 한다)를 할 수 있다. 다만, 합의가 다음 각 호의 어느 하나에 해당하는 경우에는 효력이 <span class=\"cs-hl\">없다</span>.","k":"ljsvzy"},
+  {"i":"국거사06-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 합의에 따라 국제재판관할을 가지는 국가의 법(준거법의 지정에 관한 법규를 포함한다)에 따를 때 그 합의가 <span class=\"cs-hl\">효력</span>이 없는 경우","k":"1j1pvg9"},
+  {"i":"국거사06-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 합의를 한 당사자가 합의를 할 <span class=\"cs-hl\">능력</span>이 없었던 경우","k":"18mjai7"},
+  {"i":"국거사06-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 대한민국의 법령 또는 조약에 따를 때 합의의 대상이 된 소가 합의로 정한 국가가 아닌 다른 국가의 국제재판관할에 <span class=\"cs-hl\">전속</span>하는 경우","k":"1x2t9wp"},
+  {"i":"국거사06-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"4. 합의의 효력을 인정하면 소가 계속된 국가의 <span class=\"cs-hl\">선량한 풍속</span>이나 그 밖의 <span class=\"cs-hl\">사회질서</span>에 <span class=\"cs-hl\">명백히 위반</span>되는 경우","k":"1yl1ml4"},
+  {"i":"국거사06-010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 합의는 <span class=\"cs-hl\">서면</span>[전보(電報), 전신(電信), 팩스, 전자우편 또는 그 밖의 통신수단에 의하여 교환된 전자적(電子的) 의사표시를 포함한다]으로 하여야 한다.","k":"1dt00qg"},
+  {"i":"국거사06-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 합의로 정해진 관할은 <span class=\"cs-hl\">전속적</span>인 것으로 추정한다.","k":"p52p1n"},
   {"i":"국거사06-012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 합의가 당사자 간의 계약 조항의 형식으로 되어 있는 경우 계약 중 다른 조항의 효력은 합의 조항의 효력에 영향을 미치지 아니한다.","k":"1js0zzc"},
-  {"i":"국거사06-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"⑤ 당사자 간에 일정한 법률관계로 말미암은 소에 관하여 외국법원을 선택하는 전속적 합의가 있는 경우 법원에 그 소가 제기된 때에는 법원은 해당 소를 각하하여야 한다. 다만, 다음 각 호의 어느 하나에 해당하는 경우에는 그러하지 아니하다.","k":"1xkbppw"},
-  {"i":"국거사06-014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 합의가 제1항 각 호의 사유로 효력이 없는 경우","k":"3pwwfw"},
-  {"i":"국거사06-015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 제9조에 따라 변론관할이 발생하는 경우","k":"1w5h5xg"},
-  {"i":"국거사06-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 합의에 따라 국제재판관할을 가지는 국가의 법원이 사건을 심리하지 아니하기로 하는 경우","k":"4u3vg1"},
-  {"i":"국거사06-017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"4. 합의가 제대로 이행될 수 없는 명백한 사정이 있는 경우","k":"1jzibil"}
+  {"i":"국거사06-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"⑤ 당사자 간에 일정한 법률관계로 말미암은 소에 관하여 외국법원을 선택하는 <span class=\"cs-hl\">전속적 합의</span>가 있는 경우 법원에 그 소가 제기된 때에는 법원은 해당 소를 <span class=\"cs-hl\">각하</span>하여야 한다. 다만, 다음 각 호의 어느 하나에 해당하는 경우에는 그러하지 아니하다.","k":"1xkbppw"},
+  {"i":"국거사06-014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 합의가 <span class=\"cs-hl\">제1항 각 호</span>의 사유로 <span class=\"cs-hl\">효력</span>이 없는 경우","k":"3pwwfw"},
+  {"i":"국거사06-015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. <span class=\"cs-hl\">제9조</span>에 따라 <span class=\"cs-hl\">변론관할</span>이 발생하는 경우","k":"1w5h5xg"},
+  {"i":"국거사06-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 합의에 따라 국제재판관할을 가지는 국가의 법원이 사건을 <span class=\"cs-hl\">심리</span>하지 아니하기로 하는 경우","k":"4u3vg1"},
+  {"i":"국거사06-017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"4. 합의가 제대로 <span class=\"cs-hl\">이행</span>될 수 없는 명백한 사정이 있는 경우","k":"1jzibil"}
  ]},
  {"i":"국거사06-018","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사06-019","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제13조(적용 제외)</strong>","k":"1ucm752"},
-  {"i":"국거사06-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"제24조<span class=\"cs-stat\">(실종)</span>, 제56조부터 제59조까지, 제61조, 제62조<span class=\"cs-stat\">(이상, “친족”)</span>, 제76조제4항<span class=\"cs-stat\">(유언)</span> 및 제89조<span class=\"cs-stat\">(선박소유자의 책임제한)</span>에 따라 국제재판관할이 정하여지는 사건에는 제8조<span class=\"cs-stat\">(합의관할)</span> 및 제9조<span class=\"cs-stat\">(변론관할)</span>를 적용하지 아니한다.","k":"ppr4a4"}
+  {"i":"국거사06-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"제24조<span class=\"cs-stat\">(실종)</span>, 제56조부터 제59조까지, 제61조, 제62조<span class=\"cs-stat\">(이상, “친족”)</span>, 제76조제4항<span class=\"cs-stat\">(유언)</span> 및 제89조<span class=\"cs-stat\">(선박소유자의 책임제한)</span>에 따라 국제재판관할이 정하여지는 사건에는 <span class=\"cs-hl\">제8조</span><span class=\"cs-stat\">(합의관할)</span> 및 제9조<span class=\"cs-stat\">(변론관할)</span>를 적용하지 <span class=\"cs-hl\">아니</span>한다.","k":"ppr4a4"}
  ]},
  {"i":"국거사06-021","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2023. 4. 13. 선고 2017다219232 판결)</span>","k":"kwo98m"},
  {"i":"국거사06-022","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"대한민국 법원의 관할을 배제하고 외국의 법원을 관할법원으로 하는 전속적인 국제관할의합의가 유효하기 위해서는, 당해 사건이 대한민국 법원의 전속관할에 속하지 아니하고 지정된 외국법원이 그 외국법상 당해 사건에 대하여 관할권을 가져야 하는 외에, 당해 사건이 그외국법원에 대하여 합리적인 관련성을 가질 것이 요구되고, 그와 같은 전속적인 관할 합의가 현저하게 불합리하고 불공정하여 공서양속에 반하는 법률행위에 해당하지 않는 한 그 관할합의는 유효하다.","k":"1lq61cr"},
@@ -76,28 +76,28 @@
   {"w":"\n"},
   {"i":"국거사06-n040","o":"<tr>","b":[
    {"i":"국거사06-n041","o":"<td>","h":"조문\n[제8조]","k":"b624sf"},
-   {"i":"국거사06-n042","o":"<td>","h":"요건 X","k":"2vliu5"},
-   {"i":"국거사06-n043","o":"<td>","h":"요건 X","k":"2vliu5"}
+   {"i":"국거사06-n042","o":"<td>","h":"<span class=\"cs-hl\">요건 X</span>","k":"2vliu5"},
+   {"i":"국거사06-n043","o":"<td>","h":"<span class=\"cs-hl\">요건 X</span>","k":"2vliu5"}
   ]},
   {"w":"\n"},
   {"i":"국거사06-n044","o":"<tr>","b":[
    {"i":"국거사06-n045","o":"<td>","h":"판례","k":"33p5h"},
    {"i":"국거사06-n046","o":"<td>","h":"요건 O","k":"2vlitm"},
-   {"i":"국거사06-n047","o":"<td>","h":"요건 X","k":"2vliu5"}
+   {"i":"국거사06-n047","o":"<td>","h":"<span class=\"cs-hl\">요건 X</span>","k":"2vliu5"}
   ]},
   {"w":"\n"}
  ]},
  {"i":"국거사06-n048","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>[참고] 헤이그 재판관할합의협약</strong>","k":"13wex4i"},
  {"i":"국거사06-n049","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사06-n050","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제6조 (당사자들이 합의 대상으로 삼지 않은 법원의 의무)</strong>","k":"otqlfg"},
-  {"i":"국거사06-n051","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"합의한 법원의 국가 이외의 체약국의 모든 법원은, 다음의 경우를 제외하고는 전속적 관할합의가 적용되는 소송절차를 중지하거나 각하하여야 한다.","k":"7xbj0y"},
-  {"i":"국거사06-n052","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"a) 당사자들이 합의한 법원의 국가의 법에 따라 그 합의가 무효인 경우","k":"16zw8l0"},
-  {"i":"국거사06-n053","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"b) 소송 계속된 법원의 국가의 법에 따라 당사자가 합의를 체결할 능력이 없는 경우","k":"1gkddyo"},
-  {"i":"국거사06-n054","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"c) 그 합의의 효력을 인정한다면 명백한 부정의에 이르게 되거나 또는 소송이 계속된 법원의 국가의 공서양속에 명백히 반하는 경우","k":"1n6jlhb"},
-  {"i":"국거사06-n055","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"d) 예외적인 이유로 인하여 그 합의가 합리적으로 이행될 수 없는 경우","k":"lzitde"},
-  {"i":"국거사06-n056","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"e) 당사자들이 합의한 법원이 그 사건을 심리하지 않기로 결정한 경우","k":"lbd6by"}
+  {"i":"국거사06-n051","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"합의한 법원의 국가 이외의 체약국의 모든 법원은, 다음의 경우를 제외하고는 <span class=\"cs-hl\">전속적 관할합의</span>가 적용되는 소송절차를 <span class=\"cs-hl\">중지</span>하거나 <span class=\"cs-hl\">각하</span>하여야 한다.","k":"7xbj0y"},
+  {"i":"국거사06-n052","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"a) 당사자들이 합의한 법원의 국가의 법에 따라 그 합의가 <span class=\"cs-hl\">무효</span>인 경우","k":"16zw8l0"},
+  {"i":"국거사06-n053","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"b) 소송 계속된 법원의 국가의 법에 따라 당사자가 합의를 체결할 <span class=\"cs-hl\">능력</span>이 없는 경우","k":"1gkddyo"},
+  {"i":"국거사06-n054","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"c) 그 합의의 효력을 인정한다면 명백한 <span class=\"cs-hl\">부정의</span>에 이르게 되거나 또는 소송이 계속된 법원의 국가의 <span class=\"cs-hl\">공서양속</span>에 명백히 반하는 경우","k":"1n6jlhb"},
+  {"i":"국거사06-n055","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"d) 예외적인 이유로 인하여 그 합의가 합리적으로 <span class=\"cs-hl\">이행</span>될 수 없는 경우","k":"lzitde"},
+  {"i":"국거사06-n056","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"e) 당사자들이 합의한 법원이 그 사건을 <span class=\"cs-hl\">심리</span>하지 않기로 결정한 경우","k":"lbd6by"}
  ]},
- {"i":"국거사06-n057","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"(“합리적 관련성” 요건 불요는 헤이그 재판관할합의협약 제6조의 입장으로, 우리나라는 본 협약의 체약국은 아님).","k":"15c8sld"},
+ {"i":"국거사06-n057","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"(“합리적 관련성” 요건 불요는 헤이그 재판관할합의협약 제6조의 입장으로, <span class=\"cs-hl\">우리나라는</span> 본 협약의 <span class=\"cs-hl\">체약국은 아님</span>).","k":"15c8sld"},
  {"i":"국거사06-025","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"기출 적용 (실전답안)","k":"19x1u2l"},
  {"i":"국거사06-026","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;strong&gt;Ⅲ. 합의관할&lt;/strong&gt;&lt;br&gt;조문 : 국제재판관할의 합의, 서면주의, 합의관할은 전속적인 것으로 추정(제8조).&lt;br&gt;판례 : 전속적 합의관할의 요건으로 ① 대한민국 법원의 전속관할 아닐 것, ② 외국 법원이 관할권을 가질 것, 공서양속에 반하지 않을 것, 서면주의 외에 합리적 관련성을 요구한다.&lt;br&gt;사안 : 국제사법 제8조는 합리적 관련성을 요구하지 않고, A의 손해배상청구소송은 대한민국 법원의 전속관할이 아니며, 일본 동경은 B의 영업소 소재지이므로 외국 법원에 관할권이 있고, 대한민국의 공서양속에도 반하지 않는다.\">","h":"<span class=\"cs-exam\">제1회 변시 문제1</span> <span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><strong>합의관할</strong> — 국제사법 제8조는 합리적 관련성을 요구하지 않고, A의 손해배상청구소송은 대한민국 법원의 전속관할이 아니며, 일본 동경은 B의 영업소 소재지이므로 외국 법원에 관할권이 있고, 대한민국의 공서양속에도 반하지 않는다.</span>","k":"9o92bo"},
  {"i":"국거사06-n058","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;strong&gt;Ⅳ. 합의관할&lt;/strong&gt;&lt;br&gt;조문 : 국제재판관할의 합의, 서면주의, 합의관할은 전속적인 것으로 추정(제8조).&lt;br&gt;판례 : 전속적 합의관할의 요건으로 ① 대한민국 법원의 전속관할 아닐 것, ② 외국 법원이 관할권을 가질 것, 공서양속에 반하지 않을 것, ① 서면주의 외에 ③ 합리적 관련성을 요구한다.&lt;br&gt;사안 : 2022. 7. 5.부터 시행된 개정 국제사법 적용 전으로, 판례에 따르면 천연가스공급계약과 C국 법원은 “합리적인 관련성&quot;이 없어, C국 법원은 관할권을 갖지 않는다.\">","h":"<span class=\"cs-exam\">제4회 변시 문제1</span> <span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><strong>합의관할</strong> — 2022. 7. 5.부터 시행된 개정 국제사법 적용 전으로, 판례에 따르면 천연가스공급계약과 C국 법원은 “합리적인 관련성\"이 없어, C국 법원은 관할권을 갖지 않는다.</span>","k":"mjw0ch"},

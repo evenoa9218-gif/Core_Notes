@@ -8,7 +8,7 @@
   {"i":"국거UN11-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(나) 계약 체결시 매도인에게 명시적 또는 묵시적으로 알려진 특별한 목적에 맞지 아니한 경우. 다만, 그 상황에서 매수인이 매도인의 기술과 판단을 신뢰하지 아니하였거나 또는 신뢰하는 것이 불합리하였다고 인정되는 경우에는 그러하지 아니하다<span class=\"cs-stat\">(특별목적)</span>.","k":"4rkvvt"},
   {"i":"국거UN11-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(다) 매도인이 견본 또는 모형으로 매수인에게 제시한 물품의 품질을 가지고 있지 아니한 경우<span class=\"cs-stat\">(견본품질)</span>.","k":"1xlvhhf"},
   {"i":"국거UN11-n007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(라) 그러한 물품에 대하여 통상의 방법으로, 통상의 방법이 없는 경우에는 그 물품을 보존하고 보호하는 데 적절한 방법으로 용기에 담겨지거나 포장되어 있지 아니한 경우<span class=\"cs-stat\">(포장)</span>.","k":"ae4nup"},
-  {"i":"국거UN11-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(3) 매수인이 계약 체결시에 물품의 부적합을 알았거나 또는 모를 수 없었던 경우에는, 매도인은 그 부적합에 대하여 제2항의 (가)호 내지 (라)호에 따른 책임을 지지 아니한다<span class=\"cs-stat\">(면책)</span>.","k":"qewr2x"}
+  {"i":"국거UN11-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(3) 매수인이 계약 체결시에 물품의 부적합을 알았거나 또는 모를 수 없었던 경우에는, 매도인은 그 부적합에 대하여 <span class=\"cs-hl\">제2항</span>의 <span class=\"cs-hl\">(가)호</span> 내지 <span class=\"cs-hl\">(라)호</span>에 따른 책임을 지지 아니한다<span class=\"cs-stat\">(면책)</span>.","k":"qewr2x"}
  ]},
  {"i":"국거UN11-011","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2016가합515860)</span>","k":"76sd13"},
  {"i":"국거UN11-012","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"매수인이 물품의 부적합을 발견한 때로부터 합리적인 기간 내에 매도인에게 그 부적합한 성질을 특정하여 통지하지 못한 경우 매수인은 매도인에게 물품의 부적합을 주장할 권리를 상실하므로, 매수인은 이를 이유로 매매계약을 해제할 수 없다.","k":"tfujqq"},
@@ -24,8 +24,8 @@
  {"i":"국거UN11-021","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 하자통지의무 - 물품부적합","k":"eb93ex"},
  {"i":"국거UN11-022","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN11-023","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제39조(하자통지의무 - 물품부적합)</strong>","k":"gvw7eq"},
-  {"i":"국거UN11-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 물품의 부적합을 발견하였거나 발견할 수 있었던 때로부터 합리적인 기간 내에 매도인에게 그 부적합한 성질을 특정하여 통지하지 아니한 경우에는, 매수인은 물품의 부적합을 주장할 권리를 상실한다<span class=\"cs-stat\">(통지 해태의 효력)</span>.","k":"19et4c7"},
-  {"i":"국거UN11-025","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 매수인은 물품이 매수인에게 현실로 교부된 날부터 늦어도 2년 내에 매도인에게 제1항의 통지를 하지 아니한 경우에는, 물품의 부적합을 주장할 권리를 상실한다. 다만, 이 기간제한이 계약상의 보증기간과 양립하지 아니하는 경우에는 그러하지 아니하다.","k":"5mdtvi"}
+  {"i":"국거UN11-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 매수인이 물품의 부적합을 발견하였거나 발견할 수 있었던 때로부터 합리적인 기간 내에 매도인에게 그 부적합한 성질을 특정하여 <span class=\"cs-hl\">통지</span>하지 <span class=\"cs-hl\">아니</span>한 경우에는, 매수인은 <span class=\"cs-hl\">물품의 부적합</span>을 <span class=\"cs-hl\">주장할 권리</span>를 <span class=\"cs-hl\">상실한다</span><span class=\"cs-stat\">(통지 해태의 효력)</span>.","k":"19et4c7"},
+  {"i":"국거UN11-025","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 매수인은 물품이 매수인에게 현실로 교부된 날부터 늦어도 2년 내에 매도인에게 <span class=\"cs-hl\">제1항</span>의 통지를 하지 아니한 경우에는, 물품의 부적합을 주장할 권리를 상실한다. 다만, 이 기간제한이 계약상의 보증기간과 양립하지 아니하는 경우에는 그러하지 아니하다.","k":"5mdtvi"}
  ]},
  {"i":"국거UN11-026","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> (if, 물·검·통·본)물품의 부적합을 주장할 권리를 갖는다.","k":"419t1s"},
  {"i":"국거UN11-n010","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> * [실전답안] 구성상 조문 순서 변경","k":"khcawx"},

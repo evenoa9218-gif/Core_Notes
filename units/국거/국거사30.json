@@ -2,11 +2,11 @@
  {"i":"국거사30-001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 계약의 준거법 - 당사자 자치","k":"134qhjj"},
  {"i":"국거사30-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사30-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제45조(당사자 자치)</strong>","k":"52gxk4"},
-  {"i":"국거사30-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 계약은 당사자가 명시적 또는 묵시적으로 선택한 법에 따른다. 다만, 묵시적인 선택은 계약내용이나 그 밖의 모든 사정으로부터 합리적으로 인정할 수 있는 경우로 한정한다.","k":"1rla13y"},
-  {"i":"국거사30-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 당사자는 계약의 일부에 관하여도 준거법을 선택할 수 있다.","k":"1h66wy6"},
-  {"i":"국거사30-n003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 당사자는 합의에 의하여 이 조 또는 제46조<span class=\"cs-stat\">(준거법 결정 시의 객관적 연결)</span>에 따른 준거법을 변경할 수 있다. 다만, 계약체결 후 이루어진 준거법의 변경은 계약 방식의 유효 여부와 제3자의 권리에 영향을 미치지 아니한다.","k":"1uukpkv"},
-  {"i":"국거사30-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 모든 요소가 오로지 한 국가와 관련이 있음에도 불구하고 당사자가 그 외의 다른 국가의 법을 선택한 경우에 관련된 국가의 강행규정은 적용이 배제되지 아니한다.","k":"1ghlqc0"},
-  {"i":"국거사30-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"⑤ 준거법 선택에 관한 당사자 간 합의의 성립 및 유효성에 관하여는 제49조를 준용한다.","k":"1b55ted"}
+  {"i":"국거사30-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 계약은 당사자가 <span class=\"cs-hl\">명시적</span> 또는 <span class=\"cs-hl\">묵시적</span>으로 <span class=\"cs-hl\">선택한 법</span>에 따른다. 다만, <span class=\"cs-hl\">묵시적</span>인 선택은 계약내용이나 그 밖의 모든 사정으로부터 <span class=\"cs-hl\">합리적</span>으로 인정할 수 있는 경우로 <span class=\"cs-hl\">한정</span>한다.","k":"1rla13y"},
+  {"i":"국거사30-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 당사자는 계약의 <span class=\"cs-hl\">일부</span>에 관하여도 준거법을 선택할 수 있다.","k":"1h66wy6"},
+  {"i":"국거사30-n003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 당사자는 <span class=\"cs-hl\">합의</span>에 의하여 <span class=\"cs-hl\">이 조</span> 또는 <span class=\"cs-hl\">제46조</span><span class=\"cs-stat\">(준거법 결정 시의 객관적 연결)</span>에 따른 준거법을 변경할 수 있다. 다만, 계약체결 후 이루어진 준거법의 변경은 계약 방식의 유효 여부와 제3자의 권리에 영향을 미치지 아니한다.","k":"1uukpkv"},
+  {"i":"국거사30-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 모든 요소가 <span class=\"cs-hl\">오로지</span> 한 국가와 <span class=\"cs-hl\">관련</span>이 있음에도 <span class=\"cs-hl\">불구</span>하고 당사자가 그 외의 다른 국가의 법을 선택한 경우에 관련된 국가의 <span class=\"cs-hl\">강행규정</span>은 적용이 배제되지 <span class=\"cs-hl\">아니</span>한다.","k":"1ghlqc0"},
+  {"i":"국거사30-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"⑤ 준거법 선택에 관한 당사자 간 합의의 성립 및 유효성에 관하여는 <span class=\"cs-hl\">제49조</span>를 준용한다.","k":"1b55ted"}
  ]},
  {"i":"국거사30-009","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> 및 유효성)를 준용한다.","k":"v6803p"},
  {"i":"국거사30-010","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2006나71724)</span>","k":"1livum7"},
@@ -15,12 +15,12 @@
  {"i":"국거사30-013","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 계약의 준거법 - 준거법 결정 시 객관적 연결","k":"1y87pr7"},
  {"i":"국거사30-014","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사30-015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제46조(준거법 결정 시의 객관적 연결)</strong>","k":"12ptyeq"},
-  {"i":"국거사30-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 당사자가 준거법을 선택하지 아니한 경우에 계약은 그 계약과 가장 밀접한 관련이 있는 국가의 법에 따른다.","k":"lzrxrr"},
-  {"i":"국거사30-017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 당사자가 계약에 따라 다음 각 호의 어느 하나에 해당하는 이행을 하여야 하는 경우에는 계약체결 당시 그의 일상거소가 있는 국가의 법(당사자가 법인 또는 단체인 경우에는 주된 사무소가 있는 국가의 법을 말한다)이 가장 밀접한 관련이 있는 것으로 추정한다. 다만, 계약이 당사자의 직업 또는 영업활동으로 체결된 경우에는 당사자의 영업소가 있는 국가의 법이 가장 밀접한 관련이 있는 것으로 추정한다.","k":"jlgdgg"},
-  {"i":"국거사30-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 양도계약의 경우에는 양도인<span class=\"cs-stat\">(해주는쪽)</span>의 이행","k":"mpvgbz"},
-  {"i":"국거사30-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 이용계약의 경우에는 물건 또는 권리를 이용하도록 하는 당사자<span class=\"cs-stat\">(해주는쪽)</span>의 이행","k":"14muzkc"},
-  {"i":"국거사30-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 위임ㆍ도급계약 및 이와 유사한 용역제공계약의 경우에는 용역<span class=\"cs-stat\">(해주는쪽)</span>의 이행","k":"fld9ri"},
-  {"i":"국거사30-021","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 부동산에 대한 권리를 대상으로 하는 계약의 경우에는 부동산이 있는 국가의 법이 가장 밀접한 관련이 있는 것으로 추정한다.","k":"1dzebxu"}
+  {"i":"국거사30-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 당사자가 준거법을 선택하지 <span class=\"cs-hl\">아니</span>한 경우에 계약은 그 계약과 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 국가의 법에 따른다.","k":"lzrxrr"},
+  {"i":"국거사30-017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 당사자가 계약에 따라 다음 각 호의 어느 하나에 해당하는 <span class=\"cs-hl\">이행</span>을 하여야 하는 경우에는 계약체결 당시 그의 <span class=\"cs-hl\">일상거소</span>가 있는 국가의 법(당사자가 법인 또는 단체인 경우에는 <span class=\"cs-hl\">주된 사무소</span>가 있는 국가의 법을 말한다)이 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 것으로 <span class=\"cs-hl\">추정</span>한다. 다만, 계약이 당사자의 직업 또는 영업활동으로 체결된 경우에는 당사자의 <span class=\"cs-hl\">영업소</span>가 있는 국가의 법이 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 것으로 <span class=\"cs-hl\">추정</span>한다.","k":"jlgdgg"},
+  {"i":"국거사30-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. <span class=\"cs-hl\">양도계약</span>의 경우에는 <span class=\"cs-hl\">양도인</span><span class=\"cs-stat\">(해주는쪽)</span><span class=\"cs-hl\">의 이행</span>","k":"mpvgbz"},
+  {"i":"국거사30-n005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. <span class=\"cs-hl\">이용계약</span>의 경우에는 물건 또는 권리를 이용하도록 하는 <span class=\"cs-hl\">당사자</span><span class=\"cs-stat\">(해주는쪽)</span><span class=\"cs-hl\">의 이행</span>","k":"14muzkc"},
+  {"i":"국거사30-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. <span class=\"cs-hl\">위임ㆍ도급계약</span> 및 이와 유사한 <span class=\"cs-hl\">용역제공계약</span>의 경우에는 <span class=\"cs-hl\">용역</span><span class=\"cs-stat\">(해주는쪽)</span><span class=\"cs-hl\">의 이행</span>","k":"fld9ri"},
+  {"i":"국거사30-021","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ <span class=\"cs-hl\">부동산</span>에 대한 권리를 대상으로 하는 계약의 경우에는 부동산이 있는 국가의 법이 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 것으로 <span class=\"cs-hl\">추정</span>한다.","k":"1dzebxu"}
  ]},
  {"i":"국거사30-022","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2012나10751)</span>","k":"10gju1r"},
  {"i":"국거사30-023","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"이 사건 선하증권에 기한 운송인의 계약상 책임의 준거법을 결정함에 있어서, 우선 당사자 자치의 원칙에 따라 당사자가 명시적 또는 묵시적으로 선택한 법이 무엇인지를 결정하고, 당사자의 의사가 분명하지 아니하여 준거법을 선택하였다고 볼 수 없는 경우에는 그 계약과 가장 밀접한 관련이 있는 국가의 법에 의하여야 한다.","k":"gg5l2j"},
@@ -50,11 +50,11 @@
  {"i":"국거사30-047","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 반정의 금지","k":"1jwctec"},
  {"i":"국거사30-048","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사30-049","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제22조(외국법에 따른 대한민국 법의 적용)</strong>","k":"1zjz94"},
-  {"i":"국거사30-050","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 이 법에 따라 외국법이 준거법으로 지정된 경우에 그 국가의 법에 따라 대한민국 법이 적용되어야 할 때에는 대한민국의 법(준거법의 지정에 관한 법규는 제외한다)에 따른다.","k":"1xs847n"},
-  {"i":"국거사30-051","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 다음 각 호의 어느 하나에 해당하는 경우에는 제1항을 적용하지 아니한다.","k":"1mgm8fz"},
-  {"i":"국거사30-052","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 당사자가 합의로 준거법을 선택하는 경우","k":"caj3"},
-  {"i":"국거사30-053","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 이 법에 따라 계약의 준거법이 지정되는 경우","k":"mpqdgg"},
-  {"i":"국거사30-054","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 제73조에 따라 부양의 준거법이 지정되는 경우","k":"x2k1og"},
+  {"i":"국거사30-050","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 이 법에 따라 외국법이 준거법으로 지정된 경우에 그 국가의 법<span class=\"cs-hl\">에 따라 대한민국 법이 적용</span>되어야 할 때에는 대한민국의 법(준거법의 지정에 관한 법규는 제외한다)에 따른다.","k":"1xs847n"},
+  {"i":"국거사30-051","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 다음 각 호의 어느 하나에 해당하는 경우에는 <span class=\"cs-hl\">제1항</span>을 적용하지 <span class=\"cs-hl\">아니</span>한다.","k":"1mgm8fz"},
+  {"i":"국거사30-052","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 당사자가 <span class=\"cs-hl\">합의</span>로 <span class=\"cs-hl\">준거법</span>을 <span class=\"cs-hl\">선택</span>하는 경우","k":"caj3"},
+  {"i":"국거사30-053","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 이 법에 따라 <span class=\"cs-hl\">계약의 준거법</span>이 지정되는 경우","k":"mpqdgg"},
+  {"i":"국거사30-054","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 제73조에 따라 <span class=\"cs-hl\">부양의 준거법</span>이 지정되는 경우","k":"x2k1og"},
   {"i":"국거사30-055","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"4. 제78조제3항에 따라 유언의 방식의 준거법이 지정되는 경우","k":"1tq4ljf"},
   {"i":"국거사30-056","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"5. 제94조에 따라 선적국법이 지정되는 경우","k":"8nd32y"},
   {"i":"국거사30-057","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"6. 그 밖에 제1항을 적용하는 것이 이 법의 준거법 지정 취지에 반하는 경우","k":"1667z7g"}

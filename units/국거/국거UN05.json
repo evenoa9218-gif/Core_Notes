@@ -21,9 +21,9 @@
  {"i":"국거UN05-019","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 청약의 거절 및 새로운 청약 / 변경된 승낙 - 계약 성립 전","k":"eg6rp3"},
  {"i":"국거UN05-020","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN05-021","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제19조(청약의 거절 및 새로운 청약 / 변경된 승낙 - 계약 성립 전)</strong>","k":"19s7gbh"},
-  {"i":"국거UN05-n015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 승낙을 의도하고 있으나, 부가, 제한 그 밖의 변경을 포함하는 청약에 대한 응답 은 청약에 대한 거절이면서 또한 새로운 청약이 된다<span class=\"cs-stat\">(실질적 변경 - 청약의 거절 및 새로운 청약)</span>.","k":"kwzm8j"},
-  {"i":"국거UN05-n016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 승낙을 의도하고 있고, 청약의 조건을 실질적으로 변경하지 아니하는 부가적 조건 또는 상이한 조건을 포함하는 청약에 대한 응답은 승낙이 된다. 다만, 청약자가 부당한 지체없이 그 상위(相違)에 구두로 이의를 제기하거나 그러한 취지의 통지를 발송하는 경우에는 그러하지 아니하다. 청약자가 이의를 제기하지 아니하는 경우에는 승낙에 포함된 변경이 가하여진 청약 조건이 계약 조건이 된다<span class=\"cs-stat\">(비실질적 변경 - 변경된 승낙)</span>.","k":"19cf1vn"},
-  {"i":"국거UN05-n017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(3) 특히 대금, 대금지급, 물품의 품질과 수량, 인도의 장소와 시기, 당사자 일방의 상대방에 대한 책임범위 또는 분쟁해결에 관한 부가적 조건 또는 상이한 조건은 청약 조건을 실질적으로 변경하는 것으로 본다<span class=\"cs-stat\">(실질적 변경의 예시)</span>.","k":"1u23qaf"}
+  {"i":"국거UN05-n015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) 승낙을 의도하고 있으나, 부가, 제한 그 밖의 변경을 포함하는 청약에 대한 응답 은 청약에 대한 <span class=\"cs-hl\">거절</span>이면서 또한 <span class=\"cs-hl\">새로운 청약</span>이 된다<span class=\"cs-stat\">(실질적 변경 - 청약의 거절 및 새로운 청약)</span>.","k":"kwzm8j"},
+  {"i":"국거UN05-n016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 승낙을 의도하고 있고, 청약의 조건을 <span class=\"cs-hl\">실질적으로 변경</span>하지 <span class=\"cs-hl\">아니</span>하는 부가적 조건 또는 상이한 조건을 포함하는 청약에 대한 응답은 승낙이 된다. 다만, 청약자가 부당한 지체없이 그 상위(相違)에 구두로 이의를 제기하거나 그러한 취지의 통지를 발송하는 경우에는 그러하지 아니하다. 청약자가 이의를 제기하지 아니하는 경우에는 승낙에 포함된 변경이 가하여진 청약 조건이 계약 조건이 된다<span class=\"cs-stat\">(비실질적 변경 - 변경된 승낙)</span>.","k":"19cf1vn"},
+  {"i":"국거UN05-n017","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(3) 특히 대금, 대금지급, 물품의 품질과 수량, 인도의 장소와 시기, 당사자 일방의 상대방에 대한 책임범위 또는 분쟁해결에 관한 부가적 조건 또는 상이한 조건은 청약 조건을 <span class=\"cs-hl\">실질적으로 변경</span>하는 것으로 본다<span class=\"cs-stat\">(실질적 변경의 예시)</span>.","k":"1u23qaf"}
  ]},
  {"i":"국거UN05-025","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2012나59871)</span>","k":"y1ihkv"},
  {"i":"국거UN05-026","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"대금지급, 인도의 장소와 시기 등에 대한 부가적 조건 또는 상이한 조건은 청약조건을 실질적으로 변경한 것으로 보고 있으나(제19조 제3항), 위 제19조 제3항이 그에 정한 조건이 변경되는 경우는 항상 실질적 변경이라는 취지라고 보이지는 않으므로 전체적인 사정에 비추어 실질적 변경인지 여부를 평가할 수 있다고 봄이 상당하다.","k":"te5mq2"},
@@ -54,7 +54,7 @@
  {"i":"국거UN05-049","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅴ. 승낙의 회수","k":"6xzbj7"},
  {"i":"국거UN05-n009","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN05-051","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제22조(승낙의 회수)</strong>","k":"17gwz9g"},
-  {"i":"국거UN05-n010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"승낙은 그 효력이 발생하기 전 또는 그와 동시에 회수의 의사표시가 청약자에게 도달하는 경우에는 회수될 수 있다.","k":"3pahxj"}
+  {"i":"국거UN05-n010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"승낙은 그 효력이 발생하기 <span class=\"cs-hl\">전 또는</span> 그와 <span class=\"cs-hl\">동시에</span> 회수의 의사표시가 청약자에게 도달하는 경우에는 회수될 수 있다.","k":"3pahxj"}
  ]},
  {"i":"국거UN05-004","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"},
  {"i":"국거UN05-005","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"},

@@ -2,23 +2,23 @@
  {"i":"국거사38-001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 사무관리","k":"1t8fb5r"},
  {"i":"국거사38-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사38-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제50조(사무관리)</strong>","k":"nn15eh"},
-  {"i":"국거사38-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 사무관리는 그 관리가 행하여진 곳의 법에 따른다. 다만, 사무관리가 당사자 간의 법률관계에 근거하여 행하여진 경우에는 그 법률관계의 준거법에 따른다.","k":"bgwy82"},
-  {"i":"국거사38-n001","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 다른 사람의 채무를 변제함으로써 발생하는 청구권은 그 채무의 준거법에 따른다.","k":"1bw6lo7"}
+  {"i":"국거사38-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 사무관리는 그 <span class=\"cs-hl\">관리가 행하여진 곳의 법</span>에 따른다. 다만, 사무관리가 당사자 간의 법률관계에 근거하여 행하여진 경우에는 그 <span class=\"cs-hl\">법률관계의 준거법</span>에 따른다.","k":"bgwy82"},
+  {"i":"국거사38-n001","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 다른 사람의 채무를 <span class=\"cs-hl\">변제</span>함으로써 발생하는 청구권은 그 <span class=\"cs-hl\">채무의 준거법</span>에 따른다.","k":"1bw6lo7"}
  ]},
  {"i":"국거사38-035","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"기출 적용 (실전답안)","k":"19x1u2l"},
  {"i":"국거사38-n002","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;strong&gt;Ⅲ. 해난구조 보수청구권의 준거법&lt;/strong&gt;&lt;br&gt;조문 : 사무관리(제50조), 해난구조 보구청구권(제96조), 준거법의 사후적합의(제53조)&lt;br&gt;법리 : 해난구조는 사무관리(제50조)의 일종이나, 국제사법은 제96조에 특칙을 두고 있다.&lt;br&gt;사안의 경우 : 공해상에서 카카오호를 구조한 호찌민호의 선적국은 &quot;베트남국&quot;이므로, &quot;베트남국법&quot;이 준거법이 되지만, 사후적으로 준거법 합의가 있었으므로 “대한민국법“이 준거법이 된다.\">","h":"<span class=\"cs-exam\">제9회 변시 문제3</span> <span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><strong>해난구조 보수청구권의 준거법</strong> — 공해상에서 카카오호를 구조한 호찌민호의 선적국은 \"베트남국\"이므로, \"베트남국법\"이 준거법이 되지만, 사후적으로 준거법 합의가 있었으므로 “대한민국법“이 준거법이 된다.</span>","k":"17rjqg9"},
  {"i":"국거사38-010","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 부당이득","k":"7tcnui"},
  {"i":"국거사38-011","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사38-012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제51조(부당이득)</strong>","k":"h4gsd8"},
-  {"i":"국거사38-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"부당이득은 그 이득이 발생한 곳의 법에 따른다. 다만, 부당이득이 당사자 간의 법률관계에 근거한 이행으로부터 발생한 경우에는 그 법률관계의 준거법에 따른다.","k":"1e03yty"}
+  {"i":"국거사38-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"부당이득은 그 <span class=\"cs-hl\">이득이 발생한 곳의 법</span>에 따른다. 다만, 부당이득이 당사자 간의 법률관계에 근거한 이행으로부터 발생한 경우에는 그 <span class=\"cs-hl\">법률관계의 준거법</span>에 따른다.","k":"1e03yty"}
  ]},
  {"i":"국거사38-014","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 불법행위 [사·종·속·불]","k":"dsnt50"},
  {"i":"국거사38-015","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사38-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제52조(불법행위)</strong>","k":"15hj90f"},
-  {"i":"국거사38-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 불법행위는 그 행위를 하거나<span class=\"cs-stat\">(행동지)</span> 그 결과가 발생하는 곳<span class=\"cs-stat\">(결과발생지)</span>의 법에 따른다<span class=\"cs-stat\">(불법행위지법)</span>.","k":"6ajxro"},
-  {"i":"국거사38-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 불법행위를 한 당시 동일한 국가 안에 가해자와 피해자의 일상거소가 있는 경우에는 제1항에도 불구하고 그 국가의 법에 따른다<span class=\"cs-stat\">(공통의 속인법)</span>.","k":"s6d6s6"},
-  {"i":"국거사38-n010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 가해자와 피해자 간에 존재하는 법률관계가 불법행위에 의하여 침해되는 경우에는 제1항 및 제2항에도 불구하고 그 법률관계의 준거법에 따른다<span class=\"cs-stat\">(종속적 연결)</span>.","k":"1g5u3g5"},
-  {"i":"국거사38-020","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 제1항부터 제3항까지의 규정에 따라 외국법이 적용되는 경우에 불법행위로 인한 손해배상청구권은 그 성질이 명백히 피해자의 적절한 배상을 위한 것이 아니거나 그 범위가 본질적으로 피해자의 적절한 배상을 위하여 필요한 정도를 넘을 때에는 인정하지 아니한다.","k":"1uvzqrd"}
+  {"i":"국거사38-n008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 불법행위는 그 <span class=\"cs-hl\">행위를 하거나</span><span class=\"cs-stat\">(행동지)</span> 그 <span class=\"cs-hl\">결과가 발생하</span>는 <span class=\"cs-hl\">곳</span><span class=\"cs-stat\">(결과발생지)</span><span class=\"cs-hl\">의 법</span>에 따른다<span class=\"cs-stat\">(불법행위지법)</span>.","k":"6ajxro"},
+  {"i":"국거사38-n009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 불법행위를 한 <span class=\"cs-hl\">당시 동일한 국가 안</span>에 가해자와 피해자의 <span class=\"cs-hl\">일상거소</span>가 있는 경우에는 <span class=\"cs-hl\">제1항</span>에도 <span class=\"cs-hl\">불구</span>하고 그 국가의 법에 따른다<span class=\"cs-stat\">(공통의 속인법)</span>.","k":"s6d6s6"},
+  {"i":"국거사38-n010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 가해자와 피해자 간에 <span class=\"cs-hl\">존재하는 법률관계</span>가 불법행위에 의하여 침해되는 경우에는 <span class=\"cs-hl\">제1항</span> 및 <span class=\"cs-hl\">제2항</span>에도 <span class=\"cs-hl\">불구</span>하고 그 <span class=\"cs-hl\">법률관계의 준거법</span>에 따른다<span class=\"cs-stat\">(종속적 연결)</span>.","k":"1g5u3g5"},
+  {"i":"국거사38-020","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ <span class=\"cs-hl\">제1항</span>부터 <span class=\"cs-hl\">제3항</span>까지의 규정에 따라 <span class=\"cs-hl\">외국법</span>이 적용되는 경우에 불법행위로 인한 <span class=\"cs-hl\">손해배상청구권</span>은 그 <span class=\"cs-hl\">성질</span>이 명백히 피해자의 <span class=\"cs-hl\">적절한 배상</span>을 위한 것이 <span class=\"cs-hl\">아니</span>거나 그 <span class=\"cs-hl\">범위</span>가 본질적으로 피해자의 <span class=\"cs-hl\">적절한 배상</span>을 위하여 <span class=\"cs-hl\">필요한 정도</span>를 <span class=\"cs-hl\">넘을 때</span>에는 인정하지 <span class=\"cs-hl\">아니</span>한다.","k":"1uvzqrd"}
  ]},
  {"i":"국거사38-021","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> (징벌적 손해배상 인정 지","k":"1kp8hqp"},
  {"i":"국거사38-022","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(82다카1533)</span>","k":"vw6qbu"},
@@ -29,7 +29,7 @@
  {"i":"국거사38-027","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 준거법에 관한 사후적 합의","k":"hv6t89"},
  {"i":"국거사38-028","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사38-029","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제53조(준거법에 관한 사후적 합의)</strong>","k":"1olhm1r"},
-  {"i":"국거사38-030","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"당사자는 제50조부터 제52조까지의 규정에도 불구하고 사무관리ㆍ부당이득ㆍ불법행위가 발생한 후 합의에 의하여 대한민국 법을 그 준거법으로 선택할 수 있다. 다만, 그로 인하여 제3자의 권리에 영향을 미치지 아니한다.","k":"1lkgqfo"}
+  {"i":"국거사38-030","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"당사자는 <span class=\"cs-hl\">제50조</span>부터 <span class=\"cs-hl\">제52조</span>까지의 규정에도 불구하고 사무관리ㆍ부당이득ㆍ불법행위가 발생한 <span class=\"cs-hl\">후 합의</span>에 의하여 <span class=\"cs-hl\">대한민국 법을</span> 그 <span class=\"cs-hl\">준거법으로 선택</span>할 수 있다. 다만, 그로 인하여 제3자의 권리에 영향을 미치지 아니한다.","k":"1lkgqfo"}
  ]},
  {"i":"국거사38-031","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> * 제11회 변시에서는,\"일본국법\"을 준거법으로 사후적 합의한 때이므로, 국제사법 제53조는 적용되지 않는다.","k":"p1puw"},
  {"i":"국거사38-n003","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> * 제14회 변시에서는,\"B국법”을 준거법으로 사후적 합의한 때이므로, 국제사법 제53조는 적용되지 않는다.","k":"1yyymwk"},

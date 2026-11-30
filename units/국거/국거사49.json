@@ -2,8 +2,8 @@
  {"i":"국거사49-001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 혼인 성립의 준거법","k":"mt0yqm"},
  {"i":"국거사49-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사49-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제63조(혼인의 성립)</strong>","k":"j18zel"},
-  {"i":"국거사49-n011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 혼인의 성립요건은 각 당사자에 관하여 그 본국법에 따른다<span class=\"cs-stat\">(실질적 성립요건)</span>.","k":"1ibvhzz"},
-  {"i":"국거사49-n012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 혼인의 방식은 혼인을 한 곳의 법 또는 당사자 중 한쪽의 본국법에 따른다. 다만, 대한민국에서 혼인을 하는 경우에 당사자 중 한쪽이 대한민국 국민인 때에는 대한민국 법에 따른다<span class=\"cs-stat\">(형식적 성립요건)</span>.","k":"79x1ky"}
+  {"i":"국거사49-n011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 혼인의 <span class=\"cs-hl\">성립요건</span>은 <span class=\"cs-hl\">각</span> 당사자에 관하여 그 <span class=\"cs-hl\">본국법</span>에 따른다<span class=\"cs-stat\">(실질적 성립요건)</span>.","k":"1ibvhzz"},
+  {"i":"국거사49-n012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 혼인의 <span class=\"cs-hl\">방식</span>은 <span class=\"cs-hl\">혼인을 한 곳의 법</span> 또는 당사자 중 <span class=\"cs-hl\">한쪽의 본국법</span>에 따른다. 다만, 대한민국<span class=\"cs-hl\">에서</span> 혼인을 하는 경우에 당사자 중 <span class=\"cs-hl\">한쪽</span>이 대한민국 <span class=\"cs-hl\">국민</span>인 때에는 대한민국 법에 따른다<span class=\"cs-stat\">(형식적 성립요건)</span>.","k":"79x1ky"}
  ]},
  {"i":"국거사49-006","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(96도2049)</span>","k":"1x6m71s"},
  {"i":"국거사49-007","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"국제사법 제63조 제2항에 의하면 혼인의 방식은 혼인거행지의 법에 의하도록 되어 있기는 하나, 같은 법 제63조 제1항은 혼인의 성립요건은 각 당사자에 관하여 그 본국법에 의하여 정한다고 규정하고 있으므되 이 사건 혼인이 중국에서 중국의 방식에 의하여 성립되었다 하더라도 혼인의 실질적 성립요건을 구비한 것으로서 유효한지 여부는 부부인 피고인들의본국법인 대한민국 법에 의하여 정하여져야 할 것이다.","k":"1f0f10p"},
@@ -20,34 +20,34 @@
  {"i":"국거사49-022","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 혼인의 일반적 효력","k":"1tyj34u"},
  {"i":"국거사49-023","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사49-024","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제64조(혼인의 일반적 효력)</strong>","k":"haadjy"},
-  {"i":"국거사49-025","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"혼인의 일반적 효력은 다음 각 호의 법의 순위에 따른다.","k":"1eya4xr"},
-  {"i":"국거사49-026","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 부부의 동일한 본국법","k":"1hnkj8b"},
-  {"i":"국거사49-027","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 부부의 동일한 일상거소지법","k":"5am9bg"},
-  {"i":"국거사49-028","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 부부와 가장 밀접한 관련이 있는 곳의 법","k":"1mgea0e"}
+  {"i":"국거사49-025","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"혼인의 일반적 <span class=\"cs-hl\">효력</span>은 다음 각 호의 법의 <span class=\"cs-hl\">순위</span>에 따른다.","k":"1eya4xr"},
+  {"i":"국거사49-026","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 부부의 <span class=\"cs-hl\">동일한 본국법</span>","k":"1hnkj8b"},
+  {"i":"국거사49-027","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 부부의 <span class=\"cs-hl\">동일한 일상거소지법</span>","k":"5am9bg"},
+  {"i":"국거사49-028","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 부부와 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 곳의 법","k":"1mgea0e"}
  ]},
  {"i":"국거사49-029","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 부부재산제","k":"1lsnzl5"},
  {"i":"국거사49-030","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사49-031","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제65조(부부재산제)</strong>","k":"kbtc7f"},
-  {"i":"국거사49-032","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 부부재산제에 관하여는 제64조를 준용한다.","k":"171o6bc"},
-  {"i":"국거사49-033","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 부부가 합의에 의하여 다음 각 호의 어느 하나에 해당하는 법을 선택한 경우 부부재산제는 제1항에도 불구하고 그 법에 따른다. 다만, 그 합의는 날짜와 부부의 기명날인 또는 서명이 있는 서면으로 작성된 경우에만 그 효력이 있다.","k":"sr2nt4"},
-  {"i":"국거사49-034","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 부부 중 한쪽이 국적을 가지는 법","k":"1c11vg7"},
-  {"i":"국거사49-035","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 부부 중 한쪽의 일상거소지법","k":"17xvdx"},
-  {"i":"국거사49-036","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 부동산에 관한 부부재산제에 대해서는 그 부동산의 소재지법","k":"1kjtqst"},
-  {"i":"국거사49-037","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 대한민국에서 행한 법률행위 및 대한민국에 있는 재산에 관하여는 외국법에 따른 부부재산제로써 선의의 제3자에게 대항할 수 없다. 이 경우 외국법에 따를 수 없을 때에 제3자와의 관계에서 부부재산제는 대한민국 법에 따른다.","k":"1uhar9p"},
-  {"i":"국거사49-038","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 제3항에도 불구하고 외국법에 따라 체결된 부부재산계약을 대한민국에서 등기한 경우에는 제3자에게 대항할 수 있다.","k":"g6c4bs"}
+  {"i":"국거사49-032","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 부부재산제에 관하여는 <span class=\"cs-hl\">제64조</span>를 준용한다.","k":"171o6bc"},
+  {"i":"국거사49-033","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 부부가 <span class=\"cs-hl\">합의</span>에 의하여 다음 <span class=\"cs-hl\">각 호</span>의 어느 하나에 해당하는 법을 선택한 경우 부부재산제는 <span class=\"cs-hl\">제1항</span>에도 <span class=\"cs-hl\">불구</span>하고 그 법에 따른다. 다만, 그 합의는 <span class=\"cs-hl\">날짜</span>와 부부의 <span class=\"cs-hl\">기명날인</span> 또는 <span class=\"cs-hl\">서명</span>이 있는 <span class=\"cs-hl\">서면</span>으로 작성된 경우<span class=\"cs-hl\">에만</span> 그 효력이 있다.","k":"sr2nt4"},
+  {"i":"국거사49-034","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 부부 중 <span class=\"cs-hl\">한쪽</span>이 <span class=\"cs-hl\">국적을 가지는 법</span>","k":"1c11vg7"},
+  {"i":"국거사49-035","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 부부 중 <span class=\"cs-hl\">한쪽</span>의 <span class=\"cs-hl\">일상거소지법</span>","k":"17xvdx"},
+  {"i":"국거사49-036","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. <span class=\"cs-hl\">부동산</span>에 관한 부부재산제에 대해서는 그 부동산의 소재지법","k":"1kjtqst"},
+  {"i":"국거사49-037","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 대한민국에서 행한 법률행위 및 대한민국에 있는 재산에 관하여는 <span class=\"cs-hl\">외국법</span>에 따른 부부재산제로써 <span class=\"cs-hl\">선의의 제3자</span>에게 <span class=\"cs-hl\">대항</span>할 수 <span class=\"cs-hl\">없다</span>. 이 경우 외국법에 따를 수 없을 때에 제3자와의 관계에서 부부재산제는 <span class=\"cs-hl\">대한민국 법</span>에 따른다.","k":"1uhar9p"},
+  {"i":"국거사49-038","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ <span class=\"cs-hl\">제3항</span>에도 <span class=\"cs-hl\">불구</span>하고 외국법에 따라 체결된 부부재산계약을 대한민국에서 <span class=\"cs-hl\">등기</span>한 경우에는 제3자에게 대항할 수 있다.","k":"g6c4bs"}
  ]},
  {"i":"국거사49-039","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 이혼의 준거법","k":"1c8q1nh"},
  {"i":"국거사49-040","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사49-041","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제66조(이혼)</strong>","k":"1efn5i8"},
-  {"i":"국거사49-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"이혼에 관하여는 제64조를 준용한다. 다만, 부부 중 한쪽이 대한민국에 일상거소가 있는 대한민국 국민인 경우 이혼은 대한민국 법에 따른다.","k":"xi25sr"}
+  {"i":"국거사49-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"이혼에 관하여는 <span class=\"cs-hl\">제64조</span>를 준용한다. 다만, 부부 중 <span class=\"cs-hl\">한쪽</span>이 대한민국에 <span class=\"cs-hl\">일상거소</span>가 있는 대한민국 <span class=\"cs-hl\">국민</span>인 경우 이혼은 <span class=\"cs-hl\">대한민국 법</span>에 따른다.","k":"xi25sr"}
  ]},
  {"i":"국거사49-n005","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"기출 적용 (실전답안)","k":"19x1u2l"},
  {"i":"국거사49-n006","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;strong&gt;Ⅲ. 이혼의 준거법&lt;/strong&gt;&lt;br&gt;조문 : 이혼의 준거법은 제64조를 준용(제66조), 대한민국 거주 대한민국 국민(제66조 단서), 혼인의 일반적 효력(제64조), 가장 밀접한 관련 본국법(제16조) 등 국제사법 적용된다.&lt;br&gt;사안의 경우 : 원고 乙의 본국법은 혼인하여 10년 정도 생활한 가장 밀접한 관련이 있는 A국의 법이고, 피고 甲의 본국법은 B국의 법이다. 甲과 乙의 동일한 본국법이 없으므로(제64조 제1호), 이혼의 준거법은 국제사법 제64조 제2호의 동일한 일상거소지법인 “대한민국법“이다.\">","h":"<span class=\"cs-exam\">제13회 변시 문제3</span> <span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><strong>이혼의 준거법</strong> — 甲과 乙의 동일한 본국법이 없으므로(제64조 제1호), 이혼의 준거법은 국제사법 제64조 제2호의 동일한 일상거소지법인 “대한민국법“이다.</span>","k":"128bbtt"},
  {"i":"국거사49-046","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅴ. 위자료의 준거법","k":"ycj9vu"},
- {"i":"국거사49-047","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"조문 없음.","k":"glsio9"},
+ {"i":"국거사49-047","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\">조문 없음</span>.","k":"glsio9"},
  {"i":"국거사49-048","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">답안</span> <strong>법리</strong> : 이혼에 따른 부수적인 결과인 “위자료\"와 “재산분할”도 이혼의 준거법에 의한다","k":"2h6fz4"},
  {"i":"국거사49-049","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅵ. 재산분할의 준거법","k":"1hx5ei3"},
- {"i":"국거사49-050","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"조문 없음.","k":"glsio9"},
+ {"i":"국거사49-050","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\">조문 없음</span>.","k":"glsio9"},
  {"i":"국거사49-051","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(95드27138)</span>","k":"3ag7y3"},
  {"i":"국거사49-052","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"재산분할은 이혼에 부수하여 부부간의 재산관계를 조정하는 것이므로, 이혼에 관한 같은 법 제66조의 규정을 적용한다.","k":"shonow"},
  {"i":"국거사49-n007","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">답안</span> <strong>법리</strong> : 재산분할은 이혼에 부수하여 부부간의 재산관계를 조정하는 것으로, 부부재산제의청산이 아니라 이혼의 재산적 효력의 문제이므로, 이혼의 준거법인 국제사법 제66 조를 적용한다.","k":"1tyhx5n"},

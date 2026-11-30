@@ -2,13 +2,13 @@
  {"i":"국거사51-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 혼인 외의 출생자","k":"jgd1tq"},
  {"i":"국거사51-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사51-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제69조(혼인 외의 출생자)</strong>","k":"p9gj5e"},
-  {"i":"국거사51-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 혼인 외의 출생자가 혼인 중의 출생자로 그 지위가 변동되는 경우에 관하여는 그 요건인 사실의 완성 당시 아버지 또는 어머니의 본국법 또는 자녀의 일상거소지법에 따른다.","k":"hu0wra"},
-  {"i":"국거사51-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항의 경우에 아버지 또는 어머니가 그 요건인 사실이 완성되기 전에 사망한 때에는 아버지 또는 어머니의 사망 당시 본국법을 그의 본국법으로 본다.","k":"wvd2ej"}
+  {"i":"국거사51-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 혼인 <span class=\"cs-hl\">외</span>의 출생자가 혼인 <span class=\"cs-hl\">중</span>의 출생자로 그 지위가 <span class=\"cs-hl\">변동</span>되는 경우에 관하여는 그 요건인 사실의 <span class=\"cs-hl\">완성 당시 아버지 또는 어머니의 본국법</span> 또는 <span class=\"cs-hl\">자녀의 일상거소지법</span>에 따른다.","k":"hu0wra"},
+  {"i":"국거사51-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">제1항</span>의 경우에 아버지 또는 어머니가 그 요건인 사실이 완성되기 <span class=\"cs-hl\">전</span>에 사망한 때에는 <span class=\"cs-hl\">아버지 또는 어머니의 사망 당시 본국법</span>을 그의 본국법으로 본다.","k":"wvd2ej"}
  ]},
  {"i":"국거사51-006","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 입양 및 파양","k":"18395e4"},
  {"i":"국거사51-007","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사51-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제70조(입양 및 파양)</strong>","k":"11wuc09"},
-  {"i":"국거사51-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"입양 및 파양은 입양 당시 양부모의 본국법에 따른다.","k":"194drc1"}
+  {"i":"국거사51-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"입양 및 파양은 <span class=\"cs-hl\">입양 당시 양부모의 본국법</span>에 따른다.","k":"194drc1"}
  ]},
  {"i":"국거사51-001","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"}
 ]}

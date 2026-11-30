@@ -2,21 +2,21 @@
  {"i":"국거사24-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 지식재산권 계약의 특별관할","k":"18f8x4q"},
  {"i":"국거사24-003","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사24-n002","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제38조(지식재산권 계약에 관한 소의 특별관할) 〔개정 조문〕</strong>","k":"5egonm"},
-  {"i":"국거사24-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 지식재산권의 양도, 담보권 설정, 사용허락 등의 계약에 관한 소는 다음 각 호의 어느 하나에 해당하는 경우 법원에 제기할 수 있다.","k":"7odwri"},
-  {"i":"국거사24-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 지식재산권이 대한민국에서 보호되거나 사용 또는 행사되는 경우","k":"1y2wij"},
-  {"i":"국거사24-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 지식재산권에 관한 권리가 대한민국에서 등록되는 경우","k":"16ujqxg"},
-  {"i":"국거사24-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에 따른 국제재판관할이 적용되는 소에는 제41조를 적용하지 아니한다.","k":"1qqegxi"}
+  {"i":"국거사24-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 지식재산권의 양도, 담보권 설정, 사용허락 등의 <span class=\"cs-hl\">계약에 관한 소</span>는 다음 <span class=\"cs-hl\">각 호</span>의 어느 하나에 해당하는 경우 법원에 제기할 수 있다.","k":"7odwri"},
+  {"i":"국거사24-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 지식재산권이 대한민국에서 <span class=\"cs-hl\">보호</span>되거나 <span class=\"cs-hl\">사용</span> 또는 <span class=\"cs-hl\">행사</span>되는 경우","k":"1y2wij"},
+  {"i":"국거사24-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 지식재산권에 관한 권리가 대한민국에서 <span class=\"cs-hl\">등록</span>되는 경우","k":"16ujqxg"},
+  {"i":"국거사24-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에 따른 국제재판관할이 적용되는 소에는 <span class=\"cs-hl\">제41조</span>를 적용하지 <span class=\"cs-hl\">아니</span>한다.","k":"1qqegxi"}
  ]},
  {"i":"국거사24-n003","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 지식재산권 침해의 특별관할","k":"3vwrku"},
  {"i":"국거사24-011","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사24-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제39조(지식재산권 침해에 관한 소의 특별관할) 〔개정 조문〕</strong>","k":"1uykm6u"},
-  {"i":"국거사24-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 지식재산권 침해에 관한 소는 다음 각 호의 어느 하나에 해당하는 경우 법원에 제기할 수 있다. 다만, 이 경우 대한민국에서 발생한 결과에 한정한다.","k":"wwpv9s"},
-  {"i":"국거사24-014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 침해행위를 대한민국에서 한 경우","k":"nw28dj"},
-  {"i":"국거사24-015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 침해의 결과가 대한민국에서 발생한 경우","k":"14oxxc0"},
-  {"i":"국거사24-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 침해행위를 대한민국을 향하여 한 경우","k":"hdnq70"},
-  {"i":"국거사24-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에 따라 소를 제기하는 경우 제6조제1항<span class=\"cs-stat\">(관련사건의 관할)</span>을 적용하지 아니한다.","k":"3yvw60"},
-  {"i":"국거사24-018","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 제1항 및 제2항에도 불구하고 지식재산권에 대한 주된 침해행위가 대한민국에서 일어난 경우에는 외국에서 발생하는 결과를 포함하여 침해행위로 인한 모든 결과에 관한 소를 법원에 제기할 수 있다.","k":"nxh6x5"},
-  {"i":"국거사24-n007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 제1항 및 제3항에 따라 소를 제기하는 경우 제44조<span class=\"cs-stat\">(불법행위에 관한 소의 특별관할)</span>를 적용하지 아니한다.","k":"p8ock"}
+  {"i":"국거사24-013","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 지식재산권 <span class=\"cs-hl\">침해에 관한 소</span>는 다음 각 호의 어느 하나에 해당하는 경우 법원에 제기할 수 있다. 다만, 이 경우 대한민국<span class=\"cs-hl\">에서 발생한 결과</span>에 한정한다.","k":"wwpv9s"},
+  {"i":"국거사24-014","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. <span class=\"cs-hl\">침해행위</span>를 대한민국<span class=\"cs-hl\">에서</span> 한 경우","k":"nw28dj"},
+  {"i":"국거사24-015","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. <span class=\"cs-hl\">침해의 결과</span>가 대한민국<span class=\"cs-hl\">에서</span> 발생한 경우","k":"14oxxc0"},
+  {"i":"국거사24-016","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 침해행위를 대한민국<span class=\"cs-hl\">을 향하여</span> 한 경우","k":"hdnq70"},
+  {"i":"국거사24-n006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">제1항</span>에 따라 소를 제기하는 경우 <span class=\"cs-hl\">제6조제1항</span><span class=\"cs-stat\">(관련사건의 관할)</span>을 적용하지 <span class=\"cs-hl\">아니</span>한다.","k":"3yvw60"},
+  {"i":"국거사24-018","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ <span class=\"cs-hl\">제1항</span> 및 <span class=\"cs-hl\">제2항</span>에도 불구하고 지식재산권에 대한 <span class=\"cs-hl\">주된</span> 침해행위가 대한민국에서 일어난 경우에는 외국에서 발생하는 결과를 포함하여 침해행위로 인한 <span class=\"cs-hl\">모</span>든 <span class=\"cs-hl\">결과</span>에 관한 소를 법원에 제기할 수 있다.","k":"nxh6x5"},
+  {"i":"국거사24-n007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ <span class=\"cs-hl\">제1항</span> 및 <span class=\"cs-hl\">제3항</span>에 따라 소를 제기하는 경우 <span class=\"cs-hl\">제44조</span><span class=\"cs-stat\">(불법행위에 관한 소의 특별관할)</span>를 적용하지 <span class=\"cs-hl\">아니</span>한다.","k":"p8ock"}
  ]},
  {"i":"국거사24-017","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"},
  {"i":"국거사24-n005","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"},

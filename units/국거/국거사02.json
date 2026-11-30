@@ -2,12 +2,12 @@
  {"i":"국거사02-001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 국제재판관할의 일반원칙","k":"1ltk8mr"},
  {"i":"국거사02-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사02-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제2조(일반원칙)</strong>","k":"olsxh3"},
-  {"i":"국거사02-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 대한민국 법원(이하 “법원”이라 한다)은 당사자 또는 분쟁이 된 사안이 대한민국과 실질적 관련이 있는 경우에 국제재판관할권을 가진다. 이 경우 법원은 실질적 관련의 유무를 판단할 때에 당사자 간의 공평, 재판의 적정, 신속 및 경제를 꾀한다는 국제재판관할 배분의 이념에 부합하는 합리적인 원칙에 따라야 한다.","k":"19ui2je"},
-  {"i":"국거사02-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 이 법이나 그 밖의 대한민국 법령 또는 조약에 국제재판관할에 관한 규정이 없는 경우 법원은 국내법의 관할 규정을 참작하여 국제재판관할권의 유무를 판단하되, 제1항의 취지에 비추어 국제재판관할의 특수성을 충분히 고려하여야 한다.","k":"1iyf862"}
+  {"i":"국거사02-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 대한민국 법원(이하 “법원”이라 한다)은 당사자 또는 분쟁이 된 사안이 대한민국과 <span class=\"cs-hl\">실질적 관련</span>이 있는 경우에 <span class=\"cs-hl\">국제재판관할권</span>을 가진다. 이 경우 법원은 <span class=\"cs-hl\">실질적 관련</span>의 유무를 판단할 때에 당사자 간의 <span class=\"cs-hl\">공평</span>, 재판의 <span class=\"cs-hl\">적정</span>, <span class=\"cs-hl\">신속</span> 및 <span class=\"cs-hl\">경제</span>를 꾀한다는 국제재판관할 배분의 이념에 부합하는 합리적인 원칙에 따라야 한다.","k":"19ui2je"},
+  {"i":"국거사02-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 이 법이나 그 밖의 대한민국 법령 또는 조약에 국제재판관할에 관한 규정이 없는 경우 법원은 국내법의 관할 규정을 참작하여 국제재판관할권의 유무를 판단하되, 제1항의 취지에 비추어 <span class=\"cs-hl\">국제재판관할의 특수성</span>을 충분히 고려하여야 한다.","k":"1iyf862"}
  ]},
  {"i":"국거사02-006","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> (if “외국적 요소+당사자” or “법률관계\"이 대한민국과 실질적 관련 0 = 국제재판관할 有)","k":"1kxoijz"},
  {"i":"국거사02-007","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> (ex. 제41조(계약에 관한 소의 특별관할), 제42조(소비자계약의 관할), 43조(근로계약의 관할), 제44조(불법행위의 관할))","k":"1u25l2r"},
- {"i":"국거사02-008","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">답안</span> <strong>조문</strong> : 대한민국 법원은 당사자 또는 분쟁이 대한민국과 '실질적 관련'이 있고, 공평 적정·신속·경제 등 더 합리적인 경우. 국제재판관할권을 갖는다(제2조).","k":"aw6d2y"},
+ {"i":"국거사02-008","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">답안</span> <strong>조문</strong> : 대한민국 법원은 당사자 또는 분쟁이 대한민국과 '실질적 관련'이 있고, 공평 적정·신속·경제 등 더 합리적인 경우. 국제재판관할권을 갖는다(<span class=\"cs-hl\">제2조</span>).","k":"aw6d2y"},
  {"i":"국거사02-009","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>역추지설</strong> : 민사소송법의 토지관할규정을 역으로 추지하여, 국내의 재판적이 인정되면 국제재판관할권을 인정하자는 학설이다.","k":"16irups"},
  {"i":"국거사02-010","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>조리설(관할배분설)</strong> : 관할배분설이라고도 불리며, 국제민사소송법의 기본이념인 조리에 의하여 국제재판관할권을 인정하자는 학설이다.","k":"1is0zg0"},
  {"i":"국거사02-011","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>수정역추지설</strong> : 기본적으로 국내 민사소송법의 토지관할을 기준으로 역으로 추지하되, 재판의 적정과 공평, 신속에 반하는 특별한 사정이 있는 경우에는 관할을 부정하자는 학설이다.","k":"y2lhm4"},

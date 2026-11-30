@@ -2,20 +2,20 @@
  {"i":"국거사59-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 행위능력","k":"1r2o0qu"},
  {"i":"국거사59-002","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사59-n002","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제80조(행위능력)</strong>","k":"xrkuz1"},
-  {"i":"국거사59-n003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 환어음, 약속어음 및 수표에 의하여 채무를 부담하는 자의 능력은 그의 본국법에 따른다. 다만, 그 국가의 법이 다른 국가의 법에 따르도록 정한 경우에는 그 다른 국가의 법에 따른다.","k":"1jmnpuf"},
-  {"i":"국거사59-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에 따르면 능력이 없는 자라 할지라도 다른 국가에서 서명을 하고 그 국가의 법에 따라 능력이 있을 때에는 그 채무를 부담할 수 있는 능력이 있는 것으로 본다.","k":"jn94pz"}
+  {"i":"국거사59-n003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 환어음, 약속어음 및 수표에 의하여 <span class=\"cs-hl\">채무</span>를 부담하는 자의 능력은 그의 <span class=\"cs-hl\">본국법</span>에 따른다. 다만, 그 국가의 법이 <span class=\"cs-hl\">다른 국가의 법</span>에 따르도록 정한 경우에는 그 다른 국가의 법에 따른다.","k":"1jmnpuf"},
+  {"i":"국거사59-n004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">제1항</span>에 따르면 <span class=\"cs-hl\">능력이 없는 자</span>라 할지라도 다른 국가에서 <span class=\"cs-hl\">서명</span>을 하고 그 국가의 법에 따라 <span class=\"cs-hl\">능력이 있을 때</span>에는 그 채무를 부담할 수 있는 <span class=\"cs-hl\">능력</span>이 있는 것으로 본다.","k":"jn94pz"}
  ]},
  {"i":"국거사59-001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 수표지급인의 자격","k":"23o6ri"},
  {"i":"국거사59-007","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사59-003","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제81조(수표지급인의 자격)</strong>","k":"9ww9lh"},
-  {"i":"국거사59-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 수표지급인이 될 수 있는 자의 자격은 지급지법에 따른다.","k":"1orzoyn"},
-  {"i":"국거사59-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 지급지법에 따르면 지급인이 될 수 없는 자를 지급인으로 하여 수표가 무효인 경우에도 동일한 규정이 없는 다른 국가에서 한 서명으로부터 생긴 채무의 효력에는 영향을 미치지 아니한다.","k":"15ifjzf"}
+  {"i":"국거사59-004","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 수표지급인이 될 수 있는 자의 <span class=\"cs-hl\">자격</span>은 <span class=\"cs-hl\">지급지법</span>에 따른다.","k":"1orzoyn"},
+  {"i":"국거사59-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">지급지법</span>에 따르면 지급인이 <span class=\"cs-hl\">될 수 없는 자</span>를 지급인으로 하여 수표가 <span class=\"cs-hl\">무효</span>인 경우에도 동일한 규정이 <span class=\"cs-hl\">없는</span> 다른 국가에서 한 <span class=\"cs-hl\">서명</span>으로부터 생긴 채무의 효력에는 영향을 미치지 <span class=\"cs-hl\">아니</span>한다.","k":"15ifjzf"}
  ]},
  {"i":"국거사59-006","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 방식","k":"thjwil"},
  {"i":"국거사59-n005","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사59-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제82조(방식)</strong>","k":"taebqu"},
-  {"i":"국거사59-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 환어음ㆍ약속어음의 어음행위 및 수표행위의 방식은 서명지법에 따른다. 다만, 수표행위의 방식은 지급지법에 따를 수 있다.","k":"1j07pk2"},
-  {"i":"국거사59-010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에서 정한 법에 따를 때 행위가 무효인 경우에도 그 후 행위지법에 따라 행위가 적법한 때에는 그 전 행위의 무효는 그 후 행위의 효력에 영향을 미치지 아니한다.","k":"wp4sfi"},
-  {"i":"국거사59-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 대한민국 국민이 외국에서 한 환어음ㆍ약속어음의 어음행위 및 수표행위의 방식이 행위지법에 따르면 무효인 경우에도 대한민국 법에 따라 적법한 때에는 다른 대한민국 국민에 대하여 효력이 있다.","k":"11xqobm"}
+  {"i":"국거사59-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 환어음ㆍ약속어음의 어음행위 및 수표행위의 <span class=\"cs-hl\">방식</span>은 <span class=\"cs-hl\">서명지법</span>에 따른다. 다만, 수표행위의 <span class=\"cs-hl\">방식</span>은 <span class=\"cs-hl\">지급지법</span>에 따를 수 있다.","k":"1j07pk2"},
+  {"i":"국거사59-010","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">제1항</span>에서 정한 법에 따를 때 행위가 <span class=\"cs-hl\">무효</span>인 경우에도 그 <span class=\"cs-hl\">후 행위지법</span>에 따라 행위가 <span class=\"cs-hl\">적법한 때</span>에는 그 <span class=\"cs-hl\">전</span> 행위의 <span class=\"cs-hl\">무효</span>는 그 <span class=\"cs-hl\">후</span> 행위의 효력에 <span class=\"cs-hl\">영향</span>을 미치지 <span class=\"cs-hl\">아니</span>한다.","k":"wp4sfi"},
+  {"i":"국거사59-011","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 대한민국 <span class=\"cs-hl\">국민</span>이 외국에서 한 환어음ㆍ약속어음의 어음행위 및 수표행위의 방식이 <span class=\"cs-hl\">행위지법</span>에 따르면 <span class=\"cs-hl\">무효</span>인 경우에도 대한민국 법에 따라 <span class=\"cs-hl\">적법한 때</span>에는 다른 대한민국 국민에 대하여 <span class=\"cs-hl\">효력</span>이 있다.","k":"11xqobm"}
  ]}
 ]}

@@ -2,11 +2,11 @@
  {"i":"국거사27-n001","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 계약의 특별관할","k":"7miu3b"},
  {"i":"국거사27-003","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거사27-n002","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제41조(계약에 관한 소의 특별관할) 〔개정 조문〕</strong>","k":"ahjor5"},
-  {"i":"국거사27-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 계약에 관한 소는 다음 각 호의 어느 하나에 해당하는 곳이 대한민국에 있는 경우 법원에 제기할 수 있다.","k":"az3bq4"},
-  {"i":"국거사27-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 물품공급계약의 경우에는 물품인도지","k":"1y6rsj6"},
-  {"i":"국거사27-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 용역제공계약의 경우에는 용역제공지","k":"k69y6p"},
-  {"i":"국거사27-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 물품인도지와 용역제공지가 복수이거나 물품공급과 용역제공을 함께 목적으로 하는 계약의 경우에는 의무의 주된 부분의 이행지","k":"lpj9a0"},
-  {"i":"국거사27-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 제1항에서 정한 계약 외의 계약에 관한 소는 청구의 근거인 의무가 이행된 곳 또는 그 의무가 이행되어야 할 곳으로 계약당사자가 합의한 곳이 대한민국에 있는 경우 법원에 제기할 수 있다.","k":"1siae9d"}
+  {"i":"국거사27-005","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 계약에 관한 소는 다음 <span class=\"cs-hl\">각 호</span>의 어느 하나에 해당하는 곳이 <span class=\"cs-hl\">대한민국에 있는</span> 경우 법원에 제기할 수 있다.","k":"az3bq4"},
+  {"i":"국거사27-006","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"1. 물품공급계약의 경우에는 <span class=\"cs-hl\">물품인도지</span>","k":"1y6rsj6"},
+  {"i":"국거사27-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"2. 용역제공계약의 경우에는 <span class=\"cs-hl\">용역제공지</span>","k":"k69y6p"},
+  {"i":"국거사27-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"3. 물품인도지와 용역제공지가 <span class=\"cs-hl\">복수</span>이거나 물품공급과 용역제공을 <span class=\"cs-hl\">함께</span> 목적으로 하는 계약의 경우에는 의무의 <span class=\"cs-hl\">주된 부분의 이행지</span>","k":"lpj9a0"},
+  {"i":"국거사27-009","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <span class=\"cs-hl\">제1항</span>에서 정한 계약 <span class=\"cs-hl\">외</span>의 계약에 관한 소는 청구의 근거인 의무가 <span class=\"cs-hl\">이행된 곳</span> 또는 그 의무가 <span class=\"cs-hl\">이행되어야 할 곳</span>으로 계약당사자가 <span class=\"cs-hl\">합의</span>한 곳이 <span class=\"cs-hl\">대한민국</span>에 있는 경우 <span class=\"cs-hl\">법원</span>에 제기할 수 있다.","k":"1siae9d"}
  ]},
  {"i":"국거사27-n004","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>2. [제41조] 계약에 관한 “관할” vs [제46조] 계약에 관한 “준거법”</strong>","k":"va0bfi"},
  {"i":"국거사27-n005","o":"<table class=\"sub\">","b":[
@@ -17,8 +17,8 @@
   ]},
   {"w":"\n"},
   {"i":"국거사27-n009","o":"<tr>","b":[
-   {"i":"국거사27-n010","o":"<td>","h":"① 계약에 관한 소는 다음 각 호의 어느 하나에 해당하는 곳이 대한민국에 있는 경우 법원에 제기할 수 있다.\n1. 물품공급계약의 경우에는 물품인도지\n2. 용역제공계약의 경우에는 용역제공지","k":"73vtvj"},
-   {"i":"국거사27-n011","o":"<td>","h":"② 당사자가 계약에 따라 다음 각 호의 어느 하나에 해당하는 이행을 하여야 하는 경우에는 계약체결 당시 그의 일상거소가 있는 국가의 법이 가장 밀접한 관련이 있는 것으로 추정한다.\n1. 양도계약의 경우에는 양도인의 이행\n2. 이용계약의 경우에는 물건 또는 권리를 이용하도록 하는 당사자의 이행\n3. 위임·도급계약 및 이와 유사한 용역제공계약의 경우에는 용역의 이행","k":"1ewrp6b"}
+   {"i":"국거사27-n010","o":"<td>","h":"① 계약에 관한 소는 다음 <span class=\"cs-hl\">각 호</span>의 어느 하나에 해당하는 곳이 <span class=\"cs-hl\">대한민국에</span> 있는 경우 법원에 제기할 수 있다.\n1. <span class=\"cs-hl\">물품공급계약</span>의 경우에는 <span class=\"cs-hl\">물품인도지</span>\n2. <span class=\"cs-hl\">용역제공계약</span>의 경우에는 <span class=\"cs-hl\">용역제공지</span>","k":"73vtvj"},
+   {"i":"국거사27-n011","o":"<td>","h":"② 당사자가 계약에 따라 다음 각 호의 어느 하나에 해당하는 <span class=\"cs-hl\">이행</span>을 하여야 하는 경우에는 계약체결 당시 그의 <span class=\"cs-hl\">일상거소</span>가 있는 국가의 법이 <span class=\"cs-hl\">가장 밀접한 관련</span>이 있는 것으로 <span class=\"cs-hl\">추정</span>한다.\n1. <span class=\"cs-hl\">양도계약</span>의 경우에는 <span class=\"cs-hl\">양도인의 이행</span>\n2. <span class=\"cs-hl\">이용계약</span>의 경우에는 물건 또는 권리를 이용하도록 하는 <span class=\"cs-hl\">당사자의 이행</span>\n3. <span class=\"cs-hl\">위임·도급계약</span> 및 이와 유사한 <span class=\"cs-hl\">용역제공계약</span>의 경우에는 <span class=\"cs-hl\">용역의 이행</span>","k":"1ewrp6b"}
   ]},
   {"w":"\n"}
  ]},
