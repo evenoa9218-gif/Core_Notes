@@ -18,7 +18,12 @@
 //      그 문항이 나온 줄(bid)로 잇는다(D:/_audit/quiz_audit.json — 없으면 이 길만 빠진다).
 //   ③ 5지 ↔ OX 대조표(D:/_mcq/mc5law/match_*.json) — 5지 선지가 어느 OX 지문과 같은 글인지. ①②로 OX 지문이
 //      닿은 줄을 5지 선지가 물려받는다. 없으면 이 길만 빠진다.
-// 민소·형법·형소 본문에는 사건번호가 없다. 형법·형소는 ①로 닿지만 **민소는 닿는 길이 거의 없다** — 지어내지 않는다.
+// 민법·민소·형법·형소는 요약 줄에 사건번호가 거의 없다. 그래서 「원문 펼침」(data-orig-*.js, 블록 → 책 원문)의 사건번호도 쓴다(②).
+//   ④ 손 판정표(tools/bridge_hand.json) — ①②로 못 닿은 문항을, 주제→단원 표로 단원을 좁혀 후보 줄을 뽑은 뒤 **한 건씩 읽어** 맞는 것만 적은 표.
+//      글 닮음 점수로 자르지 않는다(점수 0.4 이상도 열에 한둘은 틀렸다). 후보는 tools/bridge_cand.js 가 뽑는다.
+// 주제→단원 표(tools/topic_units.json)는 선택형의 주제 이름과 암기장 단원을 손으로 짝지은 것이다(민법·민소는 같은 목차라 거의 1:1).
+//   · 한 판례가 여러 단원에 적혀 있을 때 그 문항 주제의 단원 줄을 먼저 고른다.
+//   · 나가는 길(단원 → 기출 5지)은 그 단원 주제의 문항을 먼저 싣는다.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -49,6 +54,9 @@ const MODS = {
   헌법: ['헌법'], 행정법총론: ['행정법강성민', '행정법'], 행정법각론: ['행정법강성민', '행정법'],
 };
 const MATCH_OF = { 민법총칙: '민사', 물권법: '민사', 채권총론: '민사', 채권각론: '민사', 민사소송법: '민사', 형법총론: '형사', 형법각론: '형사', 형사소송법: '형사' };
+const TOPIC = fs.existsSync(path.join(__dirname, 'topic_units.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'topic_units.json'), 'utf8')) : {};
+const topicUnits = (mod, topic) => (TOPIC[mod.replace(/5지$/, '')] || {})[topic] || [];
+const OUT_MAX = 30;        // 나가는 길 한 묶음의 상한 — 넘으면 그 단원과 가장 가까운 문항부터
 const TH_MATCH = 0.5;      // mc5law/build.py 의 TH_E 와 같다 — 그 이상이면 「같은 지문」으로 해설을 붙였다
 
 // ── index.html · build_examlinks.js 와 똑같이 계산해야 같은 줄을 찾는다 ──
@@ -71,11 +79,12 @@ const overlap = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; const [
 
 // ── 암기장 본문 ──────────────────────────────────────────────
 const UNITS = {};          // 과목 → [{ uid, title, blocks: [{ bid, text, key }] }]
+const blockOf = {};        // 과목 → "단원|블록id" → 블록
 const caseIdx = {};        // 과목 → 사건번호 → [{ uid, bid, text }]
 const lineOf = {};         // 과목 → "단원|줄해시" → { uid, bid, text }
 SUBS.forEach(s => {
   const f = path.join(ROOT, SUBJ[s].file), win = {};
-  UNITS[s] = []; caseIdx[s] = {}; lineOf[s] = {};
+  UNITS[s] = []; caseIdx[s] = {}; lineOf[s] = {}; blockOf[s] = {};
   if (!fs.existsSync(f)) return console.log('⚠ ' + s + ': ' + SUBJ[s].file + ' 이 없다');
   vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: win });
   // 「원문 펼침」(data-orig-*.js, 블록 id → 책 원문) — 요약 줄에는 사건번호가 없어도 원문에는 있다. 그 번호로도 잇는다.
@@ -87,7 +96,8 @@ SUBS.forEach(s => {
       const bid = (/^<div[^>]*data-i="([^"]+)"/.exec(blk) || [])[1];
       if (!bid) return;
       const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), orig: ORIG[bid] ? stripTags(ORIG[bid]) : '' };
-      u.blocks.push(b);
+      { const nc = casesOf(b.orig).size; if (nc >= 10 && b.orig.length / nc < 60) b.orig = ''; }   // 책 끝의 판례색인이 붙은 블록 — 사건번호 100여 개가 한 줄에 몰린다
+      u.blocks.push(b); blockOf[s][uid + '|' + bid] = b;
       lineOf[s][uid + '|' + keyOf(text)] = b;
       casesOf(text + ' ' + b.orig).forEach(c => (caseIdx[s][c] = caseIdx[s][c] || []).push(b));
     });
@@ -136,26 +146,35 @@ SUBS.forEach((s, si) => {
 
 // ── ② 사건번호 ─────────────────────────────────────────────
 // 한 판례가 여러 줄에 적혀 있으면 문항 글과 가장 닮은 두 줄만 고른다.
-function byCase(mod, text) {
+function byCase(mod, text, topic) {
+  const home = topicUnits(mod, topic);
   const cs = casesOf(text); if (!cs.size) return [];
   const g = grams(text);
   for (const s of MODS[mod]) {
     const si = SUBS.indexOf(s), seen = new Map();
-    cs.forEach(c => (caseIdx[s][c] || []).forEach(b => { const r = refOf(si, b); if (!seen.has(r)) seen.set(r, Math.max(overlap(grams(b.text), g), b.orig ? overlap(grams(b.orig), g) : 0)); }));
+    cs.forEach(c => (caseIdx[s][c] || []).forEach(b => { const r = refOf(si, b); if (!seen.has(r)) seen.set(r, Math.max(overlap(grams(b.text), g), b.orig ? overlap(grams(b.orig), g) : 0) + (home.includes(b.uid) ? 0.15 : 0)); }));
     if (seen.size) return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([r]) => r);
   }
   return [];
 }
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const HAND = fs.existsSync(path.join(__dirname, 'bridge_hand.json')) ? readJson(path.join(__dirname, 'bridge_hand.json')) : {};
+let handLost = 0;
 const report = [], stat = {};
 Object.keys(MODS).forEach(mod => {
   const f = path.join(MCQ, 'data', mod + '.json'); if (!fs.existsSync(f)) return;
-  const rows = readJson(f), st = stat[mod] = { n: rows.length, link: 0, cas: 0, hit: 0 };
-  rows.forEach(([no, q, , why]) => {
+  const rows = readJson(f), st = stat[mod] = { n: rows.length, link: 0, cas: 0, hand: 0, hit: 0 };
+  const hand = HAND[mod] || {}, si0 = SUBS.indexOf(MODS[mod][0]);
+  rows.forEach(([no, q, , why, topic]) => {
     no = String(no);
     if (oxRef[mod] && oxRef[mod][no]) st.link++;
-    const refs = byCase(mod, (q || '').split('§').pop() + ' ' + (why || ''));
+    const refs = byCase(mod, (q || '').split('§').pop() + ' ' + (why || ''), topic);
     if (refs.length) { st.cas++; refs.forEach(r => addOx(mod, no, r, 2)); }
+    // ④ 손 판정 — 다른 길로 못 닿은 문항만. 줄이 없어졌으면(본문이 바뀌었으면) 버린다.
+    if (hand[no] && !(oxRef[mod] && oxRef[mod][no])) {
+      const [uid, bid] = hand[no].split('|');
+      if (blockOf[MODS[mod][0]][uid + '|' + bid]) { addOx(mod, no, si0 + '|' + uid + '|' + bid, 2); st.hand++; } else handLost++;
+    }
     if (oxRef[mod] && oxRef[mod][no]) st.hit++;
   });
 });
@@ -163,7 +182,8 @@ const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([r]) =
 
 // ── ③ 5지 — 선지·보기마다 ───────────────────────────────────
 const LAB = '①②③④⑤ㄱㄴㄷㄹㅁㅂㅅㅇ';
-const mcRef = {}, out = {};          // out: 과목 → 단원 → 모듈5지 → Set(문항id)
+const mcRef = {}, out = {};          // out: 과목 → 단원 → 모듈5지 → Map(문항id → 점수). 점수 = 주제가 그 단원이면 10 + 그 단원에 닿은 선지 수
+const addOut = (s, uid, m5, qid, w) => { const m = (((out[s] = out[s] || {})[uid] = out[s][uid] || {})[m5] = out[s][uid][m5] || new Map()); m.set(qid, (m.get(qid) || 0) + w); };
 const matchCache = {};
 const matchOf = kind => { if (!(kind in matchCache)) { const f = path.join(MATCH, 'match_' + kind + '.json'); matchCache[kind] = fs.existsSync(f) ? readJson(f) : null; if (!matchCache[kind]) console.log('⚠ ' + f + ' 이 없다 — 5지↔OX 대조 길이 빠진다'); } return matchCache[kind]; };
 Object.keys(MODS).forEach(mod => {
@@ -171,7 +191,9 @@ Object.keys(MODS).forEach(mod => {
   const rows = readJson(f), st = stat[m5] = { n: rows.length, hit: 0, labs: 0, labHit: 0 };
   const match = MATCH_OF[mod] ? matchOf(MATCH_OF[mod]) : null;
   mcRef[m5] = {};
-  rows.forEach(([qid, q, , exp, , choices]) => {
+  rows.forEach(([qid, q, , exp, topic, choices]) => {
+    // 나가는 길 ⓐ 그 단원 주제의 문항(주제→단원 표) — 줄이 닿았는지와 상관없이 그 단원의 기출이다
+    topicUnits(mod, topic).forEach(uid => { const s0 = MODS[mod][0]; if (blockOf[s0] && UNITS[s0].some(u => u.uid === uid)) addOut(s0, uid, m5, qid, 10); });
     const part = {};                                           // 표시 → 그 선지·보기의 글(문제 쪽 + 해설 쪽)
     const put = (l, t) => { if (LAB.includes(l)) part[l] = (part[l] || '') + ' ' + t; };
     ((q || '').split('§')[1] || '').split('\n').forEach(ln => { const m = /^\s*([ㄱ-ㅇ])\s*[.．]\s*(.*)$/.exec(ln); if (m) put(m[1], m[2]); });
@@ -182,14 +204,14 @@ Object.keys(MODS).forEach(mod => {
     Object.keys(part).forEach(l => {
       st.labs++;
       const refs = new Map();
-      byCase(mod, part[l]).forEach(r => refs.set(r, 2));
+      byCase(mod, part[l], topic).forEach(r => refs.set(r, 2));
       const v = match && tm ? match[tm[1] + '|' + (+tm[2]) + '|' + l] : null;
       if (v && v[2] >= TH_MATCH && oxRef[v[0]] && oxRef[v[0]][v[1]]) oxRef[v[0]][v[1]].forEach((w, r) => refs.set(r, Math.max(refs.get(r) || 0, w)));
       if (!refs.size) return;
       st.labHit++;
       const keep = top(refs, 2);
       o[l] = keep.join(';');
-      keep.forEach(r => { const [si, uid] = r.split('|'); const s = SUBS[+si]; (((out[s] = out[s] || {})[uid] = out[s][uid] || {})[m5] = out[s][uid][m5] || new Set()).add(qid); });
+      keep.forEach(r => { const [si, uid] = r.split('|'); addOut(SUBS[+si], uid, m5, qid, 1); });   // ⓑ 선지의 줄이 그 단원에 있는 문항
     });
     if (Object.keys(o).length) { mcRef[m5][qid] = o; st.hit++; }
   });
@@ -248,21 +270,22 @@ Object.keys(oxRef).forEach(mod => {
 Object.keys(mcRef).forEach(m5 => { if (!Object.keys(mcRef[m5]).length) return; mods.push(m5); write(path.join(MCQ, 'data', 'br_' + m5 + '.json'), JSON.stringify(mcRef[m5])); });
 write(path.join(MCQ, 'data', 'br_index.json'), JSON.stringify({ subs: SUBS, mods }));
 const outPlain = {};
-Object.keys(out).forEach(s => { outPlain[s] = {}; Object.keys(out[s]).forEach(u => { outPlain[s][u] = {}; Object.keys(out[s][u]).forEach(m => (outPlain[s][u][m] = [...out[s][u][m]])); }); });
+Object.keys(out).forEach(s => { outPlain[s] = {}; Object.keys(out[s]).forEach(u => { outPlain[s][u] = {}; Object.keys(out[s][u]).forEach(m => (outPlain[s][u][m] = [...out[s][u][m]].map((x, i) => [x[0], x[1], i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, OUT_MAX).map(x => x[0]))); }); });
 write(path.join(ROOT, 'data-bridge.js'), '// tools/build_bridge.js 로 만든다 — 손으로 고치지 말 것\n// { 과목: { 단원: { "<모듈>5지": [문항 id] } } } — 그 단원의 줄이 선지로 나온 기출 5지\nwindow.BRIDGE_OUT = ' + JSON.stringify(outPlain) + ';\n');
 write(path.join(CASE, 'data', 'br_issues.json'), JSON.stringify(Object.assign({ subs: SUBS }, issueRef)));
 
 const pct = (a, b) => (b ? Math.round(a * 100 / b) : 0) + '%';
-const lines = ['선택형 문항 → 암기장 줄   (연결표 = 기출 표시 · 사건 = 사건번호)', '모듈            문항   연결표   사건   닿음'];
-Object.keys(MODS).forEach(m => { const s = stat[m]; if (s) lines.push(m.padEnd(10) + String(s.n).padStart(8) + String(s.link).padStart(8) + String(s.cas).padStart(7) + String(s.hit).padStart(7) + '  ' + pct(s.hit, s.n)); });
+const lines = ['선택형 문항 → 암기장 줄   (연결표 = 기출 표시 · 사건 = 사건번호(본문·원문 펼침·O·X 해설) · 손 = 손 판정표)', '모듈            문항   연결표   사건     손   닿음'];
+Object.keys(MODS).forEach(m => { const s = stat[m]; if (s) lines.push(m.padEnd(10) + String(s.n).padStart(8) + String(s.link).padStart(8) + String(s.cas).padStart(7) + String(s.hand).padStart(7) + String(s.hit).padStart(7) + '  ' + pct(s.hit, s.n)); });
 lines.push('', '5지 문항 → 암기장 줄', '모듈              문항   닿음        선지·보기   닿음');
 Object.keys(MODS).forEach(m => { const s = stat[m + '5지']; if (s) lines.push((m + '5지').padEnd(12) + String(s.n).padStart(8) + String(s.hit).padStart(7) + ' ' + pct(s.hit, s.n).padStart(4) + String(s.labs).padStart(12) + String(s.labHit).padStart(7) + ' ' + pct(s.labHit, s.labs).padStart(4)); });
 lines.push('', '암기장 단원 → 기출 5지 (나가는 길)', '과목          단원   5지 있는 단원   문항(겹침 포함)');
-SUBS.forEach(s => { const o = out[s] || {}; const n = Object.values(o).reduce((a, u) => a + Object.values(u).reduce((x, y) => x + y.size, 0), 0); lines.push(s.padEnd(8) + String(UNITS[s].length).padStart(8) + String(Object.keys(o).length).padStart(12) + String(n).padStart(14)); });
+SUBS.forEach(s => { const o = out[s] || {}; const n = Object.values(o).reduce((a, u) => a + Object.values(u).reduce((x, y) => x + Math.min(y.size, OUT_MAX), 0), 0); lines.push(s.padEnd(8) + String(UNITS[s].length).padStart(8) + String(Object.keys(o).length).padStart(12) + String(n).padStart(14)); });
 lines.push('', '기출 연결표에서 읽은 것', '과목          선택형 줄   사례 줄   줄 못 찾음');
 Object.keys(stLinks).forEach(s => { const v = stLinks[s]; lines.push(s.padEnd(8) + String(v.mcq).padStart(10) + String(v.cases).padStart(9) + String(v.lost).padStart(10)); });
 lines.push('', '사례형 쟁점 → 암기장 줄   (표시 줄 = 그 회차 표시가 달린 줄에서 찾음 · 이름 = 영역 전체에서 쟁점 이름으로 찾음)', '과목      쟁점   이름    회차   표시 달린 회차   쟁점(회차별)   표시 줄   닿음');
 Object.keys(stIssue).forEach(t => { const v = stIssue[t]; lines.push(t.padEnd(6) + String(v.n).padStart(7) + String(v.glob).padStart(7) + String(v.exams).padStart(8) + String(v.examsLinked).padStart(12) + String(v.issues).padStart(14) + String(v.byExam).padStart(10) + String(v.hit).padStart(8) + '  ' + pct(v.hit, v.issues)); });
+if (handLost) lines.push('', '⚠ 손 판정표의 줄 ' + handLost + '개가 본문에 없다(본문이 바뀌었다) — tools/bridge_cand.js 로 다시 뽑아 판정할 것');
 lines.push('', 'O·X 해설 사건번호 ' + auditN + '건 · 파일 ' + Object.entries(sizes).map(([k, v]) => k + ' ' + v).join(' · ') + (DRY ? '  (--dry: 쓰지 않음)' : ''));
 const text = lines.join('\n') + '\n';
 if (!DRY) fs.writeFileSync(path.join(__dirname, 'bridge_report.txt'), text);
