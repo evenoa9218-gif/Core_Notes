@@ -8,7 +8,6 @@
   {"i":"국거UN01-007","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(2) 당사자가 서로 다른 국가에 영업소를 가지고 있다는 사실은, 계약으로부터 또는 계약체결 전이나 그 체결시에 당사자간의 거래나 당사자에 의하여 밝혀진 정보로부터 드러나지 아니하는 경우에는 고려되지 아니한다.","k":"1woksnl"},
   {"i":"국거UN01-008","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(3) 당사자의 국적 또는 당사자나 계약의 민사적ㆍ상사적 성격은 이 협약의 적용 여부를 결정하는 데에 고려되지 아니한다.","k":"1l1d1pd"}
  ]},
- {"i":"국거UN01-009","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"cs-glabel\">메모</span> 1. 적용범위 국제성 물품성 매매계약성","k":"1suewnn"},
  {"i":"국거UN01-010","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. ”성","k":"tic692"},
  {"i":"국거UN01-011","o":"<div class=\"cs-callout\">","b":[
   {"i":"국거UN01-012","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>제2조(물품성)</strong>","k":"p2698f"},
@@ -30,5 +29,6 @@
  {"i":"국거UN01-026","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong> <span class=\"cs-stat\">(2016가합528828)</span>","k":"6v266t"},
  {"i":"국거UN01-n001","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"이 사건 계약에 따라 원고는 0000.00.00.부터 피고에게 밸브 설계와 관련된 기술 및 서비스를 제공하였고, 피고는 0000.00.00.까지의 서비스 비용을 지급하였다. 또한 원고는 0000.00. 00.부터 0000. 00. 00.경까지 이 사건 계약에 따른 밸브 설계와 관련된 밸브 부품을 피고에게공급하였다. 이 사건의 준거법은 독일법으로 정한다. 다만, 대한민국과 독일은 국제물품매매계약에 관한 국제연합 협약에 가입하였고, CISG 제1조 제1항에 의하면, CISG는 해당 국가가 모두 체약국인 경우 영업소가 다른 국가에 소재한 당사자 간의 물품매매계약에 적용되므로, 원고의 청구 중 미지급 물품대금 청구 부분에 관하여는 CISG가 우선 적용된다.","k":"t2v4ms"},
  {"i":"국거UN01-028","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">답안</span> <strong>판례</strong> : 주된 부분이 매매계약이면, 일부 기술·노무 또는 서비스 공급 가능하다.","k":"y6ddn7"},
- {"i":"국거UN01-027","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"}
+ {"i":"국거UN01-027","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"},
+ {"i":"국거UN01-009","o":"<div class=\"cs-li\" style=\"display:none\">","h":"","k":"45h"}
 ]}
