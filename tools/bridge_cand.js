@@ -25,6 +25,9 @@ if (fs.existsSync('D:/_audit/quiz_audit.json')) JSON.parse(fs.readFileSync('D:/_
 const S = {
   민법: ['data-civil.js', 'CIVIL_UNITS', 'data-orig-civil.js', ['민법총칙', '물권법', '채권총론', '채권각론']],
   민사소송법: ['data-minso.js', 'MINSO_UNITS', 'data-orig-minso.js', ['민사소송법']],
+  // 공법은 원문 파일이 따로 없다 — 블록의 data-orig 속성에 실려 있다
+  헌법: ['data-const.js', 'CONST_UNITS', null, ['헌법']],
+  행정법: ['data-admin-kang.js', 'ADMIN_KANG_UNITS', null, ['행정법총론', '행정법각론']],
 };
 const only = process.argv[2] && S[process.argv[2]] ? process.argv[2] : null, TH = +(process.argv[3] || 0.25);
 const cut = (t, n) => t.length > n ? t.slice(0, n) + '…' : t;
@@ -32,11 +35,13 @@ for (const s in S) {
   if (only && s !== only) continue;
   const [f, k, of, mods] = S[s];
   const win = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), { window: win });
-  const w2 = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, of), 'utf8'), { window: w2 }); const O = w2.ORIG || {};
+  const w2 = {}; if (of) vm.runInNewContext(fs.readFileSync(path.join(ROOT, of), 'utf8'), { window: w2 }); const O = w2.ORIG || {};
+  const decA = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const B = [], byUnit = {};
   win[k].forEach(([uid, , html]) => ((html || '').match(RE) || []).forEach(b => {
     const bid = (/data-i="([^"]+)"/.exec(b) || [])[1]; if (!bid) return;
-    const text = strip(b); let orig = O[bid] ? strip(O[bid]).replace(/^p\.[\d~]+/, '') : '';
+    const text = strip(b); const da = (/^<div[^>]*data-orig="([^"]*)"/.exec(b) || [])[1];
+    let orig = O[bid] ? strip(O[bid]).replace(/^p\.[\d~]+/, '') : da ? strip(decA(da)).replace(/^p\.[\d~]+/, '') : '';
     const nc = (orig.match(CASE_RE) || []).length; if (nc >= 10 && orig.length / nc < 60) orig = '';
     if (/^<div class="cs-h/.test(b) || /^(박승수|로사정|강성민|정선균) ?\d+ ?—/.test(text)) return;
     const o = { uid, bid, text, orig, gt: grams(text), ga: grams(text + ' ' + orig + ' ' + (AUD[s + '|' + bid] || []).join(' ')), art: artOf(text + ' ' + orig) };

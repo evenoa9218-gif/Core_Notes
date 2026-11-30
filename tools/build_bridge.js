@@ -208,6 +208,8 @@ Object.keys(MODS).forEach(mod => {
       byCase(mod, part[l], topic).forEach(r => refs.set(r, 2));
       const v = match && tm ? match[tm[1] + '|' + (+tm[2]) + '|' + l] : null;
       if (v && v[2] >= TH_MATCH && oxRef[v[0]] && oxRef[v[0]][v[1]]) oxRef[v[0]][v[1]].forEach((w, r) => refs.set(r, Math.max(refs.get(r) || 0, w)));
+      const same = !match && oxRef[mod] && oxRef[mod][qid + '.' + l];   // 공법 — O·X 문항이 곧 이 선지(id = 문항id.표시)
+      if (same) same.forEach((w, r) => refs.set(r, Math.max(refs.get(r) || 0, w)));
       if (!refs.size) return;
       st.labHit++;
       const keep = top(refs, 2);
