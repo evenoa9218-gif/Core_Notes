@@ -357,6 +357,20 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-card[data-choice="X"] .q-v-o{display:none}
 .q-card[data-choice="O"] .q-v-x{display:none}
 .q-card[data-state="ask"] .q-src{display:none}
+/* 문항 제한시간 — 켜져 있고 풀 문항이 남았으면 지금 문항 한 장만 보이고 초가 거꾸로 간다 (2026-11-30) */
+.q-tbar{display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--chip);font:600 12px Pretendard,sans-serif;color:var(--ink-soft)}
+.q-panel[data-timed="1"] .q-tbar{display:flex}
+.q-panel[data-timed="1"][data-hascur="1"] .q-card:not([data-cur]){display:none}
+.q-tpos{white-space:nowrap}
+.q-tgauge{flex:1;height:5px;border-radius:3px;background:var(--line-10);overflow:hidden}
+.q-tfill{height:100%;width:100%;background:var(--accent);border-radius:3px}
+.q-tsec{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-tbar[data-low="1"] .q-tfill{background:var(--ox-x)}
+.q-tbar[data-low="1"] .q-tsec{color:var(--red)}
+.q-tnext{display:none;padding:7px 16px;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-weight:700;white-space:nowrap}
+.q-tbar[data-done="1"] .q-tnext{display:block}
+.q-tbar[data-done="1"] .q-tgauge{visibility:hidden}
+.q-card[data-choice="T"] .q-verdict,.q-card[data-choice="T"] .q-accept{display:none}
 
 /* 진도 표시(✓ 완료 · △ 약점) — 위의 「하는 일」 단추(네모)와 다른 기능이라 알약 모양에 제 색을 준다.
    꺼져 있으면 옅은 바탕(인라인 바탕이 --surface 일 때), 켜면 템플릿이 주는 꽉 찬 색이 그대로 보인다. */
@@ -1076,16 +1090,18 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 
 <sc-if value="{{ quizOpen }}" hint-placeholder-val="{{ false }}">
 <div class="q-modal" style="position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:10" onClick="{{ toggleQuiz }}">
-<div class="q-panel" style="width:100%;max-width:720px;max-height:76vh;overflow-y:auto;overflow-x:hidden;background:var(--surface);border-radius:18px 18px 0 0;padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 40px var(--scrim-2)" onClick="{{ stop }}">
+<div class="q-panel" data-timed="{{ timedAttr }}" style="width:100%;max-width:720px;max-height:76vh;overflow-y:auto;overflow-x:hidden;background:var(--surface);border-radius:18px 18px 0 0;padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 40px var(--scrim-2)" onClick="{{ stop }}">
 <div style="display:flex;align-items:center;gap:10px"><div style="width:3px;height:14px;border-radius:2px;background:var(--accent)"></div><div style="font:700 15px Pretendard,sans-serif;color:var(--ink);letter-spacing:-.3px">{{ deckTitle }}</div><div style="flex:1"></div><div class="q-score" style="font:500 11.5px Pretendard,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ quizScore }}</div><sc-if value="{{ hasStepNote }}" hint-placeholder-val="{{ false }}"><div style="font:600 11px Pretendard,sans-serif;color:var(--accent-ink);white-space:nowrap">{{ stepNote }}</div></sc-if><div role="button" tabIndex="0" style="width:26px;height:26px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);cursor:pointer;flex:none" aria-label="암기 확인 닫기" onClick="{{ toggleQuiz }}">✕</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ quizAllBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ quizAllInk }}" onClick="{{ showAll }}">{{ quizAllLabel }}</div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ quizWrongBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ quizWrongInk }}" onClick="{{ showWrong }}">{{ quizWrongLabel }}</div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-soft)" onClick="{{ shuffle }}">{{ shuffleLabel }}</div>
+<div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ timedBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ timedInk }}" onClick="{{ toggleTimed }}">{{ timedLabel }}</div>
 <div style="flex:1"></div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-faint)" onClick="{{ resetQuiz }}">기록 지우고 다시</div>
 </div>
 <div style="font:400 12px/1.6 Pretendard,sans-serif;color:var(--ink-faint)">{{ deckHint }}</div>
+<div class="q-tbar"><div class="q-tpos"></div><div class="q-tgauge"><div class="q-tfill"></div></div><div class="q-tsec"></div><div class="q-tnext" role="button" tabIndex="0" onClick="{{ timedNext }}">다음 ▶</div></div>
 <sc-if value="{{ quizEmpty }}" hint-placeholder-val="{{ false }}">
 <div style="padding:26px 0;text-align:center;font:400 12.5px Pretendard,sans-serif;color:var(--ink-fainter)">{{ quizEmptyText }}</div>
 </sc-if>
@@ -2359,6 +2375,10 @@ const CZNO = {
 // 푼 기록. 맞았는지 틀렸는지를 남겨야 오답이 쌓이고, 틀린 것만 다시 볼 수 있다.
 // 문항 id 는 본문 글자에서 뽑으므로 노션에서 줄 순서가 바뀌어도 기록이 따라간다.
 const OX_KEY = 'lawmj_ox_v1';
+// 문항 제한시간(초). 사례는 제한 없이 걸린 시간만 잰다. 끄면 예전처럼 목록으로 푼다.
+const TL_KEY = 'lawmj_tl';
+const TL = { ox: 20, cz: 40 };
+const tlOn = () => { try { return localStorage.getItem(TL_KEY) !== '0'; } catch (e) { return true; } };
 const OX = {
   data: null,
   load() {
@@ -3246,11 +3266,28 @@ class Component extends DCLogic {
       this.setState(Object.assign({ shown:{}, peek:{} }, s));
     });
 
+    document.addEventListener('visibilitychange', () => {
+      const t = this._tl;
+      if (!t || t.done) return;
+      if (document.hidden) { if (!t.paused) { t.used += Date.now() - t.t0; t.paused = true; } }
+      else if (t.paused) { t.t0 = Date.now(); t.paused = false; }
+    });
+
     // 단축키 — 매일 쓰는 앱인데 키보드로 닿을 데가 없었다.
     window.addEventListener('keydown', e => {
       const el = e.target || {};
       const tag = (el.tagName || '').toLowerCase();
       const typing = tag === 'input' || tag === 'textarea' || el.isContentEditable;
+      // 제한시간 덱 — o·x 로 답하고 Enter(→·스페이스)로 다음. 단추에 초점이 있으면 단추 처리에 맡긴다.
+      if (this.state.quizOpen && this._tl && !typing && !e.metaKey && !e.ctrlKey && !e.altKey
+          && !(el.getAttribute && el.getAttribute('role') === 'button')) {
+        const cur = document.querySelector('.q-card[data-cur]'), k = e.key;
+        if (cur && this._tl.done && (k === 'Enter' || k === 'ArrowRight' || k === ' ')) { e.preventDefault(); this.timedNext(); return; }
+        if (cur && !this._tl.done && cur.dataset.badge !== '빈칸' && cur.dataset.badge !== '사례') {
+          const pick = (k === 'o' || k === 'O' || k === 'ㅐ') ? 0 : (k === 'x' || k === 'X' || k === 'ㅌ') ? 1 : -1;
+          if (pick >= 0) { const b = cur.querySelectorAll('.q-ask .q-ox')[pick]; if (b) { e.preventDefault(); b.click(); } return; }
+        }
+      }
       if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         this.setState({ view:'toc', mark:null, quizOpen:false });
@@ -3534,6 +3571,7 @@ class Component extends DCLogic {
 
   // 이 런타임은 componentDidUpdate 에 prevProps 만 넘긴다 — 직전 화면은 직접 들고 비교한다.
   componentDidUpdate() {
+    this.timedSync();
     // 교재가 여럿인 과목은 속 과목 이름(행정법강성민)이 아니라 칩 이름(행정법)을 쓴다
     const t = brandOf(this.state.track, this.state.subject) + ' — 변호사시험 '
       + (BOOK_OF[this.state.subject] || this.state.subject);
@@ -4231,8 +4269,109 @@ class Component extends DCLogic {
   // m = 채점 뒤 카드에 남길 글(「내 답 — …」「짚은 논점 3/5 …」). 다시 열어도 같은 글이 나오게 기록에 둔다.
   record(card, ok, a, m) {
     const plan = nextDue(ok, OX.streak(card.id));
-    OX.set(card.id, { a: a, ok: ok, m: m, k: card.kind || 'ox', n: plan.n, due: plan.due,
-                      s: this.state.subject, u: card.unit || ((findTopic(topicsOf(this.state.subject), this.state.chapter) || {}).title) || '', t: Date.now() });
+    const rec = { a: a, ok: ok, m: m, k: card.kind || 'ox', n: plan.n, due: plan.due,
+                  s: this.state.subject, u: card.unit || ((findTopic(topicsOf(this.state.subject), this.state.chapter) || {}).title) || '', t: Date.now() };
+    // 제한시간을 켜고 푼 문항은 걸린 초를 남긴다 — 인출 속도
+    const tl = this._tl;
+    if (tl && tl.id === card.id && !tl.done) { tl.sec = Math.round(this.timedMs() / 100) / 10; tl.done = true; rec.sec = tl.sec; }
+    OX.set(card.id, rec);
+  }
+
+  // ── 문항 제한시간 ────────────────────────────────────────────────
+  // 켜져 있으면 덱을 한 장씩 낸다. 지금 문항(_tl)만 보이고 초가 거꾸로 간다.
+  // 시간은 Date 로 잰다(틱을 세면 창이 가려진 동안 어긋난다). 창이 가려지면 재던 시간도 멈춘다.
+  // 시간이 다 되면 그 한 문항만 오답으로 남기고 「다음」을 기다린다 — 자리를 비운 사이 덱이 줄줄이 틀리지 않게.
+  timedSync() {
+    const panel = document.querySelector('.q-panel');
+    if (!panel || panel.dataset.timed !== '1') {
+      if (panel) { panel.dataset.hascur = ''; [].forEach.call(panel.querySelectorAll('.q-card[data-cur]'), c => c.removeAttribute('data-cur')); }
+      this.timedStop();
+      return;
+    }
+    const cards = [].slice.call(panel.querySelectorAll('.q-card'));
+    let cur = this._tl ? cards.find(c => c.dataset.qid === this._tl.id) : null;
+    if (!cur) {
+      this._tl = null;
+      cur = cards.find(c => c.dataset.state === 'ask') || null;
+      if (cur) this.timedStart(cur);
+    }
+    cards.forEach(c => { if (c === cur) c.setAttribute('data-cur', '1'); else c.removeAttribute('data-cur'); });
+    panel.dataset.hascur = cur ? '1' : '';
+    this.timedPaint();
+  }
+
+  timedStart(el) {
+    const badge = el.dataset.badge;
+    const lim = badge === '빈칸' ? TL.cz : badge === '사례' ? 0 : TL.ox;
+    this._tl = { id: el.dataset.qid, lim: lim, t0: Date.now(), used: 0, done: false, paused: !!document.hidden };
+    if (!this._tlT) this._tlT = setInterval(() => this.timedTick(), 200);
+    const box = el.querySelector('.q-czin, .q-casein');
+    if (box) setTimeout(() => { try { box.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+
+  timedStop() { clearInterval(this._tlT); this._tlT = null; this._tl = null; }
+
+  timedMs() { const t = this._tl; return t ? t.used + (t.paused ? 0 : Date.now() - t.t0) : 0; }
+
+  timedTick() {
+    const t = this._tl;
+    if (!t || t.done || t.paused) return;
+    if (t.lim && this.timedMs() >= t.lim * 1000) { this.timedExpire(); return; }
+    this.timedPaint();
+  }
+
+  timedPaint() {
+    const bar = document.querySelector('.q-tbar');
+    const panel = bar && bar.closest('.q-panel');
+    if (!panel || panel.dataset.timed !== '1') return;
+    const cards = [].slice.call(panel.querySelectorAll('.q-card'));
+    const left = cards.filter(c => c.dataset.state === 'ask').length;
+    const pos = bar.querySelector('.q-tpos'), sec = bar.querySelector('.q-tsec'), fill = bar.querySelector('.q-tfill');
+    const t = this._tl;
+    if (!t) {
+      bar.dataset.done = ''; bar.dataset.low = '';
+      pos.textContent = cards.length ? '다 풀었습니다 — 아래에서 다시 볼 수 있습니다' : '';
+      sec.textContent = ''; fill.style.width = '0%';
+      return;
+    }
+    const curEl = cards.find(c => c.dataset.qid === t.id);
+    const done = t.done || !!(curEl && curEl.dataset.state !== 'ask');
+    bar.dataset.done = done ? '1' : '';
+    pos.textContent = '남은 문항 ' + left;
+    if (done) { sec.textContent = t.sec != null ? t.sec + '초' : ''; bar.dataset.low = ''; return; }
+    const ms = this.timedMs();
+    if (t.lim) {
+      const rem = Math.max(0, t.lim * 1000 - ms);
+      sec.textContent = Math.ceil(rem / 1000) + '초';
+      fill.style.width = (rem / (t.lim * 10)) + '%';
+      bar.dataset.low = rem <= 5000 ? '1' : '';
+    } else {
+      sec.textContent = Math.floor(ms / 1000) + '초';
+      fill.style.width = '100%'; bar.dataset.low = '';
+    }
+  }
+
+  // 시간 초과 — 고른 답 자리에 'T' 를 남긴다(다시 열어도 「시간 초과」로 보이게)
+  timedExpire() {
+    const t = this._tl, q = t && this._deckQ && this._deckQ[t.id];
+    const el = document.querySelector('.q-card[data-cur]');
+    if (!t || !q || !el) { if (t) t.done = true; return; }
+    const box = el.querySelector('.q-czin, .q-casein');
+    const typed = ((box && box.value) || '').trim();
+    const m = '시간 초과 (' + t.lim + '초)' + (q.kind === 'cz' ? ' — 적던 답: ' + (typed || '(비워 둠)') : '');
+    this.record(q, false, 'T', m);
+    const mine = el.querySelector('.q-mine');
+    if (mine) mine.textContent = m;
+    el.dataset.state = 'wrong'; el.dataset.choice = 'T';
+    this.paintScore();
+    this.timedPaint();
+  }
+
+  timedNext() {
+    this._tl = null;
+    this.timedSync();
+    const panel = document.querySelector('.q-panel');
+    if (panel) panel.scrollTop = 0;
   }
 
   // 빈칸·사례 — 적은 글을 채점한다
@@ -4272,6 +4411,7 @@ class Component extends DCLogic {
     const r = OX.get(card.id) || {};
     OX.reset([card.id]);          // 틀림으로 끊긴 간격을 되돌린다
     this.record(card, true, r.a || '', r.m || '');
+    if (r.sec != null) { const n2 = OX.get(card.id); if (n2) { n2.sec = r.sec; OX.save(); } }
     this.paintCard(e, { state:'right', choice:'' });
   }
 
@@ -4281,6 +4421,8 @@ class Component extends DCLogic {
     const box = el && el.querySelector('.q-czin, .q-casein');
     if (box) box.value = '';
     this.paintCard(e, { state:'ask', choice:'' });
+    if (this._tl && el && this._tl.id === el.dataset.qid) this._tl = null;
+    this.timedSync();
   }
 
   // 누른 자리에서 가장 가까운 카드 한 장만 고쳐 칠한다.
@@ -4291,6 +4433,7 @@ class Component extends DCLogic {
     card.dataset.state = v.state;
     card.dataset.choice = v.choice || '';
     this.paintScore();
+    this.timedPaint();
   }
 
   // 머리글의 「n 맞음 · n 틀림 · n 남음」도 세어 다시 쓴다
@@ -4299,7 +4442,10 @@ class Component extends DCLogic {
     if (!box) return;
     const cards = [].slice.call(document.querySelectorAll('.q-card'));
     const n = st => cards.filter(c => c.dataset.state === st).length;
-    box.textContent = n('right') + ' 맞음 · ' + n('wrong') + ' 틀림 · ' + n('ask') + ' 남음';
+    const secs = cards.filter(c => c.dataset.state !== 'ask')
+      .map(c => (OX.get(c.dataset.qid) || {}).sec).filter(v => v != null);
+    box.textContent = n('right') + ' 맞음 · ' + n('wrong') + ' 틀림 · ' + n('ask') + ' 남음'
+      + (secs.length ? ' · 평균 ' + (Math.round(secs.reduce((a, b) => a + b, 0) / secs.length * 10) / 10) + '초' : '');
   }
 
   markProg(id, kind) { if (id) { PROG.toggle(id, kind); this.forceUpdate(); } }
@@ -4686,6 +4832,10 @@ class Component extends DCLogic {
       deck = deck.slice().sort((x, y) => (hash32(x.id + seed) < hash32(y.id + seed) ? -1 : 1));
     }
 
+    const timed = tlOn();
+    this._deckQ = {};
+    if (st.quizOpen) deck.forEach(q => { this._deckQ[q.id] = q; });
+    const secs = allCards.map(c => (recOf(c) || {}).sec).filter(v => v != null);
     const quizCards = (pass ? deck : deck.slice(0, FIRST_QUIZ)).map(q => {
       const r = recOf(q);
       const cz = q.kind === 'cz', sa = q.kind === 'case';
@@ -4961,7 +5111,8 @@ class Component extends DCLogic {
       quizLabel: '암기 확인 ' + allCards.length,
       deckHint: deckKind === 'case'
         ? '답안 구성(논점·조문·결론)을 적고 채점을 누르면 모범답안의 논점(또는 핵심 용어)을 몇 개 짚었는지 센다. 모자라면 오답으로 남는다.'
-        : 'O·X 는 고르면 바로 채점한다. 빈칸은 들어갈 말을 적고 Enter(또는 채점). 띄어쓰기·괄호 속 조문은 안 본다. 틀린 것은 오답으로 남는다.',
+        : 'O·X 는 고르면 바로 채점합니다. 빈칸은 들어갈 말을 적고 Enter(또는 채점). 띄어쓰기·괄호 속 조문은 보지 않습니다. 틀린 것은 오답으로 남습니다.'
+          + (timed ? ' 제한시간 — O·X ' + TL.ox + '초 · 빈칸 ' + TL.cz + '초, 넘기면 오답입니다.' : ''),
       deckTitle: deckKind === 'due' ? '오늘 볼 것' : deckKind === 'case' ? ('사례형 — ' + curTitle) : ('암기 확인 — ' + curTitle),
       hasStepNote: deckKind === 'due' && !!stepsNote(),
       dueCount: todo.length, hasDue: todo.length > 0,
@@ -4973,7 +5124,14 @@ class Component extends DCLogic {
       hasCaseDeck: unitCases.length > 0,
       caseLabel: '사례형 ' + unitCases.length,
       openCases: () => this.setState({ deck:'case', quizOpen:true, quizFilter:'all' }),
-      quizScore: rightN + ' 맞음 · ' + wrongN + ' 틀림 · ' + (allCards.length - rightN - wrongN) + ' 남음',
+      quizScore: rightN + ' 맞음 · ' + wrongN + ' 틀림 · ' + (allCards.length - rightN - wrongN) + ' 남음'
+        + (secs.length ? ' · 평균 ' + (Math.round(secs.reduce((a, b) => a + b, 0) / secs.length * 10) / 10) + '초' : ''),
+      timedAttr: timed ? '1' : '0',
+      timedLabel: timed ? '제한시간 켬' : '제한시간 끔',
+      timedBg: timed ? 'var(--accent-soft)' : 'var(--surface)',
+      timedInk: timed ? 'var(--accent-ink)' : 'var(--ink-soft)',
+      toggleTimed: () => { try { localStorage.setItem(TL_KEY, timed ? '0' : '1'); } catch (e) {} this._tl = null; this.forceUpdate(); },
+      timedNext: e => { if (e) e.stopPropagation(); this.timedNext(); },
       quizEmpty: quizCards.length === 0,
       quizEmptyText: st.quizFilter === 'wrong' ? '틀린 문항이 없다.' : '이 단원에는 O·X 결론이 없다.',
       quizAllBg: st.quizFilter === 'all' ? 'var(--accent-soft)' : 'var(--surface)',
