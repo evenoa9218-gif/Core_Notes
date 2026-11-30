@@ -181,6 +181,44 @@ Object.keys(MODS).forEach(mod => {
 });
 const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([r]) => r);
 
+// ── ⑤ 줄을 못 찾은 문항 → 단원 ────────────────────────────────
+// 암기장에 그 지문을 받을 줄이 없어도(헌법은 지문의 2/3가 그렇다) 「어느 단원을 다시 볼지」는 남긴다.
+// 주제→단원 표(topic_units.json)가 있는 모듈만. 주제의 단원이 여럿이면 지문 글이 가장 많이 겹치는 단원 —
+// 그 주제 단원들 가운데 드문 2글자 묶음일수록 크게 친다(어느 단원에나 있는 말은 가르는 힘이 없다).
+// 표에 적는 꼴은 줄과 같되 블록 id 자리가 비어 있다: "과목번호|단원|"
+const unitGram = {};
+const gramsOfUnit = (s0, uid) => {
+  const k = s0 + '|' + uid;
+  if (!unitGram[k]) { const u = UNITS[s0].find(x => x.uid === uid); unitGram[k] = grams(u ? u.title + ' ' + u.blocks.map(b => b.text).join(' ') : ''); }
+  return unitGram[k];
+};
+const bestUnit = (mod, text, topic) => {
+  const s0 = MODS[mod.replace(/5지$/, '')][0];
+  const us = topicUnits(mod, topic).filter(uid => UNITS[s0] && UNITS[s0].some(u => u.uid === uid));
+  if (!us.length) return null;
+  if (us.length === 1) return us[0];
+  const g = grams(text), sets = us.map(uid => gramsOfUnit(s0, uid));
+  let best = us[0], bs = 0;
+  us.forEach((uid, i) => {
+    let sc = 0;
+    g.forEach(x => { if (sets[i].has(x)) { let df = 0; sets.forEach(t => { if (t.has(x)) df++; }); sc += 1 / df; } });
+    if (sc > bs) { bs = sc; best = uid; }
+  });
+  return best;
+};
+const unitRef = {};        // 모듈 → 문항 → "과목번호|단원|"
+Object.keys(MODS).forEach(mod => {
+  const f = path.join(MCQ, 'data', mod + '.json'); if (!fs.existsSync(f) || !TOPIC[mod]) return;
+  const si0 = SUBS.indexOf(MODS[mod][0]), st = stat[mod];
+  st.unit = 0; unitRef[mod] = {};
+  readJson(f).forEach(([no, q, , why, topic]) => {
+    no = String(no);
+    if (oxRef[mod] && oxRef[mod][no]) return;
+    const uid = bestUnit(mod, (q || '').split('§').pop() + ' ' + (why || ''), topic);
+    if (uid) { unitRef[mod][no] = si0 + '|' + uid + '|'; st.unit++; }
+  });
+});
+
 // ── ③ 5지 — 선지·보기마다 ───────────────────────────────────
 const LAB = '①②③④⑤ㄱㄴㄷㄹㅁㅂㅅㅇ';
 const mcRef = {}, out = {};          // out: 과목 → 단원 → 모듈5지 → Map(문항id → 점수). 점수 = 주제가 그 단원이면 10 + 그 단원에 닿은 선지 수
@@ -217,6 +255,17 @@ Object.keys(MODS).forEach(mod => {
       keep.forEach(r => { const [si, uid] = r.split('|'); addOut(SUBS[+si], uid, m5, qid, 1); });   // ⓑ 선지의 줄이 그 단원에 있는 문항
     });
     if (Object.keys(o).length) { mcRef[m5][qid] = o; st.hit++; }
+    // 줄이 없는 선지·보기 → 단원. 공법은 O·X 문항이 곧 이 선지라 거기서 고른 단원을 그대로 쓴다.
+    if (TOPIC[mod]) {
+      const si0 = SUBS.indexOf(MODS[mod][0]), uo = {};
+      Object.keys(part).forEach(l => {
+        if (o[l]) return;
+        const same = !match && unitRef[mod] && unitRef[mod][qid + '.' + l];
+        const uid = same ? same.split('|')[1] : bestUnit(mod, part[l], topic);
+        if (uid) uo[l] = si0 + '|' + uid + '|';
+      });
+      if (Object.keys(uo).length) { mcRef[m5][qid] = Object.assign(mcRef[m5][qid] || {}, uo); st.unitLabs = (st.unitLabs || 0) + Object.keys(uo).length; }
+    }
   });
 });
 
@@ -267,6 +316,7 @@ const sizes = {}, mods = [];
 const write = (f, body) => { sizes[path.basename(f)] = kb(body); if (!DRY) fs.writeFileSync(f, body); };
 Object.keys(oxRef).forEach(mod => {
   const o = {}; Object.keys(oxRef[mod]).forEach(no => (o[no] = top(oxRef[mod][no], 2).join(';')));
+  Object.keys(unitRef[mod] || {}).forEach(no => { if (!o[no]) o[no] = unitRef[mod][no]; });   // 줄이 없으면 단원
   if (!Object.keys(o).length) return;
   mods.push(mod); write(path.join(MCQ, 'data', 'br_' + mod + '.json'), JSON.stringify(o));
 });
@@ -280,6 +330,8 @@ write(path.join(CASE, 'data', 'br_issues.json'), JSON.stringify(Object.assign({ 
 const pct = (a, b) => (b ? Math.round(a * 100 / b) : 0) + '%';
 const lines = ['선택형 문항 → 암기장 줄   (연결표 = 기출 표시 · 사건 = 사건번호(본문·원문 펼침·O·X 해설) · 손 = 손 판정표)', '모듈            문항   연결표   사건     손   닿음'];
 Object.keys(MODS).forEach(m => { const s = stat[m]; if (s) lines.push(m.padEnd(10) + String(s.n).padStart(8) + String(s.link).padStart(8) + String(s.cas).padStart(7) + String(s.hand).padStart(7) + String(s.hit).padStart(7) + '  ' + pct(s.hit, s.n)); });
+lines.push('', '줄을 못 찾은 문항 → 단원   (주제→단원 표가 있는 모듈만 · 단원 = 줄은 없어도 「이 단원」이라고는 알려 준다)', '모듈            문항     줄   단원   줄+단원');
+Object.keys(MODS).forEach(m => { const s = stat[m]; if (s && s.unit != null) lines.push(m.padEnd(10) + String(s.n).padStart(8) + String(s.hit).padStart(7) + String(s.unit).padStart(7) + '  ' + pct(s.hit + s.unit, s.n)); });
 lines.push('', '5지 문항 → 암기장 줄', '모듈              문항   닿음        선지·보기   닿음');
 Object.keys(MODS).forEach(m => { const s = stat[m + '5지']; if (s) lines.push((m + '5지').padEnd(12) + String(s.n).padStart(8) + String(s.hit).padStart(7) + ' ' + pct(s.hit, s.n).padStart(4) + String(s.labs).padStart(12) + String(s.labHit).padStart(7) + ' ' + pct(s.labHit, s.labs).padStart(4)); });
 lines.push('', '암기장 단원 → 기출 5지 (나가는 길)', '과목          단원   5지 있는 단원   문항(겹침 포함)');

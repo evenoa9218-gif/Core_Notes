@@ -12,6 +12,17 @@
 행정법총론         2466       0   1605    426   2031  82%
 행정법각론          349       0    221     84    305  87%
 
+줄을 못 찾은 문항 → 단원   (주제→단원 표가 있는 모듈만 · 단원 = 줄은 없어도 「이 단원」이라고는 알려 준다)
+모듈            문항     줄   단원   줄+단원
+민법총칙           303    212     91  100%
+물권법            508    430     78  100%
+채권총론           462    372     90  100%
+채권각론           358    278     80  100%
+민사소송법          850    403    405  95%
+헌법            2913    979   1906  99%
+행정법총론         2466   2031    435  100%
+행정법각론          349    305     44  100%
+
 5지 문항 → 암기장 줄
 모듈              문항   닿음        선지·보기   닿음
 민법총칙5지           165    147  89%         774    245  32%
@@ -52,4 +63,4 @@
 형사법       550    236      57          56           819        93     446  54%
 공법        424    228      57          54           727        63     485  67%
 
-O·X 해설 사건번호 660건 · 파일 br_채권총론.json 13KB · br_물권법.json 16KB · br_채권각론.json 10KB · br_민법총칙.json 7KB · br_형법총론.json 25KB · br_형법각론.json 48KB · br_형사소송법.json 41KB · br_민사소송법.json 14KB · br_헌법.json 33KB · br_행정법총론.json 85KB · br_행정법각론.json 13KB · br_민법총칙5지.json 9KB · br_물권법5지.json 18KB · br_채권총론5지.json 17KB · br_채권각론5지.json 12KB · br_민사소송법5지.json 16KB · br_형법총론5지.json 36KB · br_형법각론5지.json 50KB · br_형사소송법5지.json 46KB · br_헌법5지.json 32KB · br_행정법총론5지.json 80KB · br_행정법각론5지.json 12KB · br_index.json 0KB · data-bridge.js 131KB · br_issues.json 41KB
+O·X 해설 사건번호 660건 · 파일 br_채권총론.json 15KB · br_물권법.json 18KB · br_채권각론.json 12KB · br_민법총칙.json 9KB · br_형법총론.json 25KB · br_형법각론.json 48KB · br_형사소송법.json 41KB · br_민사소송법.json 25KB · br_헌법.json 80KB · br_행정법총론.json 95KB · br_행정법각론.json 14KB · br_민법총칙5지.json 20KB · br_물권법5지.json 31KB · br_채권총론5지.json 29KB · br_채권각론5지.json 21KB · br_민사소송법5지.json 48KB · br_형법총론5지.json 36KB · br_형법각론5지.json 50KB · br_형사소송법5지.json 46KB · br_헌법5지.json 72KB · br_행정법총론5지.json 89KB · br_행정법각론5지.json 13KB · br_index.json 0KB · data-bridge.js 131KB · br_issues.json 41KB

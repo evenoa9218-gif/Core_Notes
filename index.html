@@ -257,6 +257,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-ring{width:16px;height:16px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,transparent 4.5px,#000 5px);mask:radial-gradient(circle,transparent 4.5px,#000 5px)}
 .q-ring-txt{font:500 11px Pretendard,sans-serif;color:var(--ink-faint)}
 .q-unk{font:700 11px Pretendard,sans-serif;color:var(--ox-x,#d9534f)}
+.q-um{margin-left:8px;font-weight:600}
 /* 암기 확인 카드 — 색과 상태를 CSS 로 내린 이유 (2026-09-15)
    O·X 를 한 번 누를 때마다 앱 전체가 다시 그려져 실측 86ms 가 걸렸다.
    한 단원에 120번을 누르는 자리라 폰에서는 이게 그대로 굼뜸으로 느껴진다.
@@ -940,7 +941,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div class="q-tag" style="background:{{ g.bg }};color:{{ g.color }}">{{ g.text }}</div>
 </sc-for>
 </div>
-<div class="q-tcard-prog"><div class="q-ring" style="background:conic-gradient(var(--accent) {{ c.ring }}, var(--rule) 0)"></div><span class="q-ring-txt">{{ c.ringTxt }}</span><sc-if value="{{ c.hasUnk }}" hint-placeholder-val="{{ false }}"><span class="q-unk">모름 {{ c.unk }}</span></sc-if></div>
+<div class="q-tcard-prog"><div class="q-ring" style="background:conic-gradient(var(--accent) {{ c.ring }}, var(--rule) 0)"></div><span class="q-ring-txt">{{ c.ringTxt }}</span><sc-if value="{{ c.hasUnk }}" hint-placeholder-val="{{ false }}"><span class="q-unk">모름 {{ c.unk }}</span></sc-if><sc-if value="{{ c.hasUm }}" hint-placeholder-val="{{ false }}"><span class="q-unk q-um" title="선택형에서 틀렸지만 암기장에 맞는 줄이 없는 문항 수입니다">선택형 오답 {{ c.um }}</span></sc-if></div>
 </div>
 </sc-for>
 </div>
@@ -980,6 +981,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div class="q-t-done" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;cursor:pointer;background:{{ doneBg }};border:1px solid {{ doneBorder }};font-weight:600;font-size:11px;color:{{ doneColor }}" onClick="{{ toggleDone }}">✓ 완료</div>
 <div class="q-t-weak" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;cursor:pointer;background:{{ weakBg }};border:1px solid {{ weakBorder }};font-weight:600;font-size:11px;color:{{ weakColor }}" onClick="{{ toggleWeak }}">△ 약점</div>
 </sc-if>
+<sc-if value="{{ hasUm }}" hint-placeholder-val="{{ false }}"><div class="q-t-um" role="button" tabIndex="0" title="선택형에서 틀렸지만 암기장에 맞는 줄이 없는 문항 수입니다. 이 단원을 다시 보신 뒤 누르면 지워집니다." style="padding:5px 10px;border-radius:7px;cursor:pointer;background:var(--surface);border:1px solid var(--ox-x,#d9534f);font-weight:600;font-size:11px;color:var(--ox-x,#d9534f)" onClick="{{ clearUm }}">{{ umLabel }}</div></sc-if>
 <sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div class="q-t-quiz" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;background:var(--accent-soft);font-weight:600;font-size:11px;color:var(--accent-ink);cursor:pointer" onClick="{{ toggleQuiz }}">{{ quizLabel }}</div></sc-if>
 <sc-if value="{{ hasCaseDeck }}" hint-placeholder-val="{{ false }}"><div class="q-t-case" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--accent);font-weight:600;font-size:11px;color:var(--accent-ink);cursor:pointer" onClick="{{ openCases }}">{{ caseLabel }}</div></sc-if>
 </div>
@@ -2391,12 +2393,40 @@ const INBOX_KEY = 'lawmj_inbox_v1', ORDER_KEY = 'lawmj_order_v1';
 const MCQ_PAGE = { 민법총칙:'', 물권법:'', 채권총론:'', 채권각론:'', 민사소송법:'',
   형법총론:'criminal.html', 형법각론:'criminal.html', 형사소송법:'criminal.html',
   헌법:'public-law.html', 행정법총론:'public-law.html', 행정법각론:'public-law.html' };
+// 선택형에서 틀렸는데 암기장에 그 지문을 받을 「줄」이 없는 문항 — 단원만 안다(헌법은 지문의 2/3가 그렇다).
+// 줄에 ? 를 찍을 수 없으니 그 단원 제목에 「선택형 오답 N」을 띄운다. 같은 문항을 또 틀려도 한 번만 센다.
+//   { 단원id: { s:과목, q:[문항…], t } }   지우는 것은 사람이 한다(단원 머리의 표시를 누르면).
+const UMISS_KEY = 'lawmj_umiss_v1';
+const UMISS = {
+  data: null,
+  load() {
+    if (this.data) return this.data;
+    try { this.data = JSON.parse(localStorage.getItem(UMISS_KEY)) || {}; } catch (e) { this.data = {}; }
+    return this.data;
+  },
+  save() { try { localStorage.setItem(UMISS_KEY, JSON.stringify(this.data)); } catch (e) {} },
+  add(list) {
+    const d = this.load(); let n = 0;
+    (list || []).forEach(x => {
+      if (!x || x.b || !x.u || !x.s || !x.q) return;
+      const r = d[x.u] || (d[x.u] = { s: x.s, q: [] });
+      if (r.q.indexOf(x.q) >= 0) return;
+      r.q.push(x.q); if (r.q.length > 99) r.q.shift();
+      r.t = x.t || Date.now(); n++;
+    });
+    if (n) this.save();
+    return n;
+  },
+  n(unit) { const r = this.load()[unit]; return r ? r.q.length : 0; },
+  clear(unit) { const d = this.load(); if (d[unit]) { delete d[unit]; this.save(); } }
+};
+// 받은 것을 줄(「모름」)과 단원(「선택형 오답」)으로 갈라 적는다 → { line, unit }
 function drainInbox() {
   let a = [];
   try { a = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]') || []; } catch (e) {}
-  if (!a.length) return 0;
+  if (!a.length) return { line: 0, unit: 0 };
   try { localStorage.removeItem(INBOX_KEY); } catch (e) {}
-  return BLK.incoming(a);
+  return { line: BLK.incoming(a), unit: UMISS.add(a) };
 }
 // 그 단원의 줄이 선지로 나온 기출 5지 — 문항이 가장 많은 모듈 하나 { mod, ids }
 function outOf(subj, unit) {
@@ -3292,8 +3322,12 @@ class Component extends DCLogic {
     setupExamPopover();
     // 선택형·사례형에서 돌아온 「모름」을 받는다 — 열 때 한 번, 다른 앱에 갔다 돌아올 때마다.
     const takeInbox = () => {
-      const n = drainInbox();
-      if (n) { this.say('선택형·사례형에서 틀린 줄 ' + n + '개를 「모름」으로 표시했습니다.'); this.forceUpdate(); }
+      const r = drainInbox();
+      if (r.line || r.unit) {
+        this.say([r.line ? '선택형·사례형에서 틀린 줄 ' + r.line + '개를 「모름」으로 표시했습니다.' : '',
+                  r.unit ? '맞는 줄이 없는 선택형 오답 ' + r.unit + '개는 단원 제목에 표시했습니다.' : ''].filter(Boolean).join(' '));
+        this.forceUpdate();
+      }
     };
     takeInbox();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) takeInbox(); });
@@ -4705,6 +4739,7 @@ class Component extends DCLogic {
       round: '',
       pct: pctOf(t.id),
       ring: ringOf(t.id).ring, ringTxt: ringOf(t.id).ringTxt, unk: ringOf(t.id).unk, hasUnk: ringOf(t.id).unk > 0,
+      um: UMISS.n(t.id), hasUm: UMISS.n(t.id) > 0,          // 줄을 못 찾은 선택형 오답(단원만 안다)
       tags: (t.tags || []).slice(0, 3).map(x => Object.assign({ text: x }, this.tagStyle(/^§|\d/.test(x) ? 'grey' : 'chip'))),
       open: () => this.openChapter(t.id)
     }));
@@ -5245,6 +5280,10 @@ class Component extends DCLogic {
       weakBorder: crimTopic && stateOf(crimTopic.id) === 'weak' ? 'transparent' : 'var(--line-10)',
       weakColor: crimTopic && stateOf(crimTopic.id) === 'weak' ? '#fff' : 'var(--ink-soft)',
       toggleWeak: () => this.markProg(crimTopic && crimTopic.id, 'weak'),
+      // 줄을 못 찾은 선택형 오답 — 단원만 안다. 다시 본 뒤 누르면 지운다.
+      hasUm: !!crimTopic && UMISS.n(crimTopic.id) > 0,
+      umLabel: crimTopic ? '선택형 오답 ' + UMISS.n(crimTopic.id) + ' ✕' : '',
+      clearUm: () => { if (crimTopic) { UMISS.clear(crimTopic.id); this.say('이 단원의 선택형 오답 표시를 지웠습니다.'); this.forceUpdate(); } },
       prev: () => this.step(-1), next: () => this.step(1),
       prevTitle: !list.length ? '' : idx > 0 ? list[idx - 1].title : list[list.length - 1].title,
       nextTitle: !list.length ? '' : idx >= 0 && idx < list.length - 1 ? list[idx + 1].title : list[0].title
