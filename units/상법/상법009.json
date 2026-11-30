@@ -1,0 +1,11 @@
+{"id":"상법009","t":"Ⅱ. 상업등기의 효력","cat":"제1편 상법총칙 · 제4장 상업등기","lv":1,"tg":["p.13-13"],"b":[
+ {"i":"ch018219","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 소극적 효력","k":"10jvrxf"},
+ {"i":"cb018238","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"등기할 사항을 등기하지 않으면 선의의 제3자에게 대항하지 못한다(제37조 제1항).<span class=\"cs-stat\">(모의 21)</span>","k":"li5fui"},
+ {"i":"cb018254","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"제3자의 선의란 등기 대상인 사항에 대해 알지 못하는 것이며 등기 여부를 알지 못했다는 것이 아니다. 상대방은 선의, 무중과실이어야 한다.","k":"1m9lxfj"},
+ {"i":"ch018292","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 적극적 효력","k":"1mkfgod"},
+ {"i":"cb018311","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"등기한 후라도 제3자가 정당한 사유로 인하여 이를 알지 못한 때에는 선의의 제3자에게 대항하지 못한다(제37조).<span class=\"cs-stat\">(모의 21)</span>","k":"17fi9q4"},
+ {"i":"ch018348","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 적용범위","k":"3sd4io"},
+ {"i":"cb018367","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\">등기의 일반적 효력과 관련된 선의의</span> 제3자란 대등한 지위에서 하는 거래상대방을 말하므로, 조세 부과 처분을 하는 국가는 <span class=\"cs-hl\">제3자라 할 수</span> 없다<span class=\"cs-stat\">(대판 1978.12.26. 78누167)</span>.<span class=\"cs-stat\">(모의 19, 24)</span>","k":"1h6e1jj"},
+ {"i":"cb018399","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\">회사등기에는 공신력이 인정되지 않으므로,</span> 부실등기인 <span class=\"cs-hl\">합자회사의 사원 지분등기를 믿고 사원의 지분을 양수하였다 하여 그 지분을 양수한 것으로는 될</span> 수 없다<span class=\"cs-stat\">(대판 1996.10.29. 96다19321)</span>.","k":"15y4niz"},
+ {"i":"cb018430","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\">법인등기부에 이사 또는 감사로 등재되어</span> 있는 경우에는 특단의 사정이 없는 한 정당한 절차에 의하여 선임된 <span class=\"cs-hl\">적법한 이사 또는 감사로</span> 추정된다<span class=\"cs-stat\">(대판 1991.12.27. 91다4409,4416)</span>.<span class=\"cs-stat\">(변호 15, 모의 24)</span>","k":"1l6thvw"}
+]}

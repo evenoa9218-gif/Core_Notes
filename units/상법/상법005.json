@@ -1,0 +1,17 @@
+{"id":"상법005","t":"Ⅰ. 상호의 선정, 가등기, 양도 및 폐지","cat":"제1편 상법총칙 · 제3장 상호","lv":1,"tg":["p.9-9"],"b":[
+ {"i":"ch014149","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 상호의 선정과 사용","k":"z2e8rb"},
+ {"i":"cb014168","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상인은 그 성명 기타의 명칭으로 상호를 정할 수 있다(제18조).","k":"1rxfrr2"},
+ {"i":"cb014185","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"회사가 아니면 상호에 회사임을 표시하는 문자를 사용하지 못하며, 회사의 영업을 양수한 경우에도 같다(제20조).<span class=\"cs-stat\">(모의 23, 24)</span>","k":"114ow64"},
+ {"i":"cb014217","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"회사는 여러 영업을 하더라도 하나의 상호만 사용해야 한다.<span class=\"cs-stat\">(변호 12, 17, 모의 23, 24)</span>","k":"3icsok"},
+ {"i":"cb014233","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"동일한 영업에는 단일상호를 사용하여야 한다(제21조 제1항).","k":"17y8ra0"},
+ {"i":"ch014256","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 상호가 등기","k":"10lzrtt"},
+ {"i":"cb014275","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상호가등기는 자연인에게는 허용되지 않는다.<span class=\"cs-stat\">(변호 17, 모의 24(2))</span>","k":"12afwyq"},
+ {"i":"cb014291","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"유한책임회사, 주식회사 또는 유한회사를 설립하고자 할 때에는 본점의 소재지를 관할하는 등기소에 상호의 가등기를 신청할 수 있다(제22조의2 제1항).<span class=\"cs-stat\">(변호 13, 24, 모의 17, 18, 23, 24)</span>","k":"j3mxf4"},
+ {"i":"cb014323","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"회사는 상호나 목적 또는 상호와 목적을 변경하고자 할 때에는 본점의 소재지를 관할하는 등기소에 상호의 가등기를 신청할 수 있다(제22조의2 제2항).<span class=\"cs-stat\">(변호 17, 23, 모의 17, 18, 24)</span>","k":"n3g96p"},
+ {"i":"cb014354","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"회사는 본점을 이전하고자 할 때에는 이전할 곳을 관할하는 등기소에 상호의 가등기를 신청할 수 있다(제22조의2 제3항).","k":"auve0l"},
+ {"i":"cb014386","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상호의 가등기는 제22조의 적용에 있어서는 상호의 등기로 본다(제22조의2 제4항).<span class=\"cs-stat\">(모의 18)</span> 즉 제22조의 등기배척권은 인정되나 제23조 제4항의 부정목적 추정은 인정되지 않는다.","k":"r7z0h0"},
+ {"i":"ch014424","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 상호의 양도와 폐지","k":"ojyz98"},
+ {"i":"cb014442","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상호는 영업을 폐지하거나 영업과 함께하는 경우에 한하여 양도 가능하다(제25조 제1항).<span class=\"cs-stat\">(변호 17, 25, 모의 17, 18, 20)</span> 사실상의 폐업도 영업의 폐지에 해당한다<span class=\"cs-stat\">(대판 1988.1.19. 87다카1295)</span>.<span class=\"cs-stat\">(변호 23)</span>","k":"1yp76d1"},
+ {"i":"cb014474","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상호 양도는 등기하지 아니하면 제3자(선악 불문)에게 대항하지 못한다(제25조 제2항).<span class=\"cs-stat\">(모의 18, 24(2))</span>","k":"1gz7jkz"},
+ {"i":"cb014505","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"상호를 등기한 자가 정당한 사유 없이 2년간 상호를 사용하지 않는 경우 이를 폐지한 것으로 본다(제26조).<span class=\"cs-stat\">(모의 17, 18)</span>","k":"114622c"}
+]}

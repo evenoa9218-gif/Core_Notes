@@ -1220,7 +1220,8 @@ const DATA_FILES = {
   행정법: 'data-admin.js',
   행정법강성민: 'data-admin-kang.js',
   최신판례: 'data-choipan.js',
-  국제거래법: 'data-intl.js'
+  국제거래법: 'data-intl.js',
+  상법: 'data-comm.js'
 };
 
 // 한 과목에 교재가 둘 이상일 수 있다 — 과목 칩은 하나로 두고 그 안에서 고른다.
@@ -1261,7 +1262,9 @@ const DATASETS = {
   최신판례: { key:'CHOIPAN_UNITS', label:'정연석 최신 민사판례(2026)', unit:'판례',
          cats: () => window.CHOIPAN_CATS_DATA || [] },
   국제거래법: { key:'INTL_UNITS', label:'장용준 국제거래법 필살기', unit:'논점',
-         cats: () => window.INTL_CATS_DATA || [] }
+         cats: () => window.INTL_CATS_DATA || [] },
+  상법: { key:'COMM_UNITS', label:'공태용 핵심상법의 맥(2026)', unit:'논점',
+         cats: () => window.COMM_CATS_DATA || [] }
 };
 
 function stripTags(s) {
@@ -1731,7 +1734,7 @@ function anchoredOf(id, html, ver) { outlineOf(id, html, ver); return ANCHORED[i
 //
 // 저장은 Worker 를 거친다(worker/). 저장소가 public 이라 쓰기 토큰을 여기 둘 수 없다.
 const UNIT_DIR = { 민법:'민법', 민사소송법:'민소', 형법:'형법', 형사소송법:'형소',
-                   헌법:'헌법', 행정법:'행정법', 최신판례:'최판', 국제거래법:'국거' };
+                   헌법:'헌법', 행정법:'행정법', 최신판례:'최판', 국제거래법:'국거', 상법:'상법' };
 const DRAFT_KEY = 'lawmj_draft_v1';
 // 저장 서버(worker/). 배포하면 https://core-notes-writer.<계정>.workers.dev 같은 주소가 나온다.
 // 비어 있으면 저장 단추가 꺼진 채로 둔다 — 고치기 자체는 기기 안에서 그대로 된다.
@@ -3261,7 +3264,7 @@ const LASTBY = {
 
 // 첫 화면 — 과목 번들 폴더(units/…). 진도는 data-cards.js 의 CARD_SUBJ·CARD_N 과 블록 기록으로 잰다
 const HOME_DIR = { 민법:'민법', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
-  헌법:'헌법', 행정법:'행정법', 행정법강성민:'행정법강성민', 국제거래법:'국거' };
+  헌법:'헌법', 행정법:'행정법', 행정법강성민:'행정법강성민', 국제거래법:'국거', 상법:'상법' };
 const TRACK_DOT = { 민사법:'#d9a3b0', 형사법:'#9dbcd4', 공법:'#8aa89c', 선택법:'#c9b27c' };
 // 목표 회독 수 — 오늘 분량의 분자. 1~5, 기본 2.
 const FINAL_DAYS = 30;   // 이 날수 안쪽이면 첫 화면에 「직전 정리」를 꺼내 둔다

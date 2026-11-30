@@ -20,6 +20,8 @@ const SUBJ = {
   최판:   ['data-choipan.js', 'CHOIPAN_UNITS'],
   // 국제거래법(장용준 필살기) — D:\_intluild_units.py 가 단원을 짓는다
   국거:   ['data-intl.js', 'INTL_UNITS'],
+  // 상법(공태용 핵심상법의 맥) — D:/_comm 의 book.py·write_units.js 가 단원을 짓는다
+  상법:   ['data-comm.js', 'COMM_UNITS'],
 };
 
 const closeOf = open => '</' + /^<([a-z]+)/.exec(open)[1] + '>';

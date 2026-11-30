@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SUBJ = ['민법', '헌법', '행정법', '행정법강성민', '형법', '형소', '민소', '최판'];
+const SUBJ = ['민법', '헌법', '행정법', '행정법강성민', '형법', '형소', '민소', '최판', '상법'];
 const EXTRA = ['국거'];   // 카드 경계는 아직 안 만들고 진도 분모만 준다
 
 const MIN = 300;    // 이보다 짧으면 다음 것을 붙인다 — 「Ⅰ. 의의」 한 줄 카드를 막는다

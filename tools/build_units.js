@@ -27,6 +27,7 @@ const SUBJ = {
   민소:   ['data-minso.js',   'MINSO_UNITS'],
   최판:   ['data-choipan.js', 'CHOIPAN_UNITS'],
   국거:   ['data-intl.js', 'INTL_UNITS'],
+  상법:   ['data-comm.js', 'COMM_UNITS'],
 };
 
 // ── 파서 ──────────────────────────────────────────────────────
