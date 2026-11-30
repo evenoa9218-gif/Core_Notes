@@ -32,11 +32,11 @@ const DRY = process.argv.includes('--dry');
 // 암기장 과목(앱이 쓰는 이름) — 순서가 곧 과목번호다. 뒤에만 덧붙일 것(전달함에 번호가 아니라 이름을 싣지만 표는 번호를 쓴다).
 const SUBS = ['민법', '민사소송법', '최신판례', '형법', '형사소송법', '헌법', '행정법강성민', '행정법'];
 const SUBJ = {
-  민법: { file: 'data-civil.js', key: 'CIVIL_UNITS', links: 'civil' },
-  민사소송법: { file: 'data-minso.js', key: 'MINSO_UNITS' },
+  민법: { file: 'data-civil.js', key: 'CIVIL_UNITS', links: 'civil', orig: 'data-orig-civil.js' },
+  민사소송법: { file: 'data-minso.js', key: 'MINSO_UNITS', orig: 'data-orig-minso.js' },
   최신판례: { file: 'data-choipan.js', key: 'CHOIPAN_UNITS' },
-  형법: { file: 'data-crim.js', key: 'CRIM_GAKRON_CONCEPT', links: 'crim' },
-  형사소송법: { file: 'data-crimpro.js', key: 'CRIMPRO_UNITS', links: 'crimpro' },
+  형법: { file: 'data-crim.js', key: 'CRIM_GAKRON_CONCEPT', links: 'crim', orig: 'data-orig-crim.js' },
+  형사소송법: { file: 'data-crimpro.js', key: 'CRIMPRO_UNITS', links: 'crimpro', orig: 'data-orig-crimpro.js' },
   헌법: { file: 'data-const.js', key: 'CONST_UNITS', links: 'const' },
   행정법강성민: { file: 'data-admin-kang.js', key: 'ADMIN_KANG_UNITS', links: 'admin-kang' },
   행정법: { file: 'data-admin.js', key: 'ADMIN_UNITS', links: 'admin' },
@@ -78,15 +78,18 @@ SUBS.forEach(s => {
   UNITS[s] = []; caseIdx[s] = {}; lineOf[s] = {};
   if (!fs.existsSync(f)) return console.log('⚠ ' + s + ': ' + SUBJ[s].file + ' 이 없다');
   vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: win });
+  // 「원문 펼침」(data-orig-*.js, 블록 id → 책 원문) — 요약 줄에는 사건번호가 없어도 원문에는 있다. 그 번호로도 잇는다.
+  let ORIG = {}; const fo = SUBJ[s].orig && path.join(ROOT, SUBJ[s].orig);
+  if (fo && fs.existsSync(fo)) { const w2 = {}; vm.runInNewContext(fs.readFileSync(fo, 'utf8'), { window: w2 }); ORIG = w2.ORIG || {}; }
   (win[SUBJ[s].key] || []).forEach(([uid, title, html]) => {
     const u = { uid, title, blocks: [] };
     ((html || '').match(BLOCK_RE) || []).forEach(blk => {
       const bid = (/^<div[^>]*data-i="([^"]+)"/.exec(blk) || [])[1];
       if (!bid) return;
-      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk) };
+      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), orig: ORIG[bid] ? stripTags(ORIG[bid]) : '' };
       u.blocks.push(b);
       lineOf[s][uid + '|' + keyOf(text)] = b;
-      casesOf(text).forEach(c => (caseIdx[s][c] = caseIdx[s][c] || []).push(b));
+      casesOf(text + ' ' + b.orig).forEach(c => (caseIdx[s][c] = caseIdx[s][c] || []).push(b));
     });
     UNITS[s].push(u);
   });
@@ -138,7 +141,7 @@ function byCase(mod, text) {
   const g = grams(text);
   for (const s of MODS[mod]) {
     const si = SUBS.indexOf(s), seen = new Map();
-    cs.forEach(c => (caseIdx[s][c] || []).forEach(b => { const r = refOf(si, b); if (!seen.has(r)) seen.set(r, overlap(grams(b.text), g)); }));
+    cs.forEach(c => (caseIdx[s][c] || []).forEach(b => { const r = refOf(si, b); if (!seen.has(r)) seen.set(r, Math.max(overlap(grams(b.text), g), b.orig ? overlap(grams(b.orig), g) : 0)); }));
     if (seen.size) return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([r]) => r);
   }
   return [];
