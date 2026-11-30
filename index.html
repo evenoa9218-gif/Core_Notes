@@ -1080,6 +1080,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div role="button" tabIndex="0" aria-label="맨 위로" title="맨 위로" style="padding:5px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--line-10);font:500 11.5px Pretendard,sans-serif;color:var(--ink-faint);cursor:pointer;flex:none" onClick="{{ toTop }}">↑</div>
 <div style="flex:1"></div>
 <sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" onClick="{{ toggleQuiz }}">이 장 판례 {{ caseCount }}개 O/X</div></sc-if>
+<sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" title="이 단원의 줄이 선지로 나온 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
 <a href="/MCQ/" class="q-mcq" title="선택형 앱으로" style="padding:9px 14px;border-radius:9px;font-weight:600;font-size:11.5px;color:#fff;background:var(--accent);cursor:pointer;white-space:nowrap;text-decoration:none;flex:none">선택형 →</a>
 <div role="button" tabIndex="0" class="q-step" style="font:500 11.5px Pretendard,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ next }}"><span class="q-navlabel">{{ nextTitle }}</span> ›</div>
 </div>
@@ -1097,6 +1098,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ quizWrongBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ quizWrongInk }}" onClick="{{ showWrong }}">{{ quizWrongLabel }}</div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-soft)" onClick="{{ shuffle }}">{{ shuffleLabel }}</div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ timedBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ timedInk }}" onClick="{{ toggleTimed }}">{{ timedLabel }}</div>
+<sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--chip);border:1px solid var(--line-10);font-weight:600;font-size:11px;color:var(--ink-soft)" title="이 단원의 줄이 선지로 나온 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
 <div style="flex:1"></div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-faint)" onClick="{{ resetQuiz }}">기록 지우고 다시</div>
 </div>
@@ -1630,6 +1632,7 @@ function setupExamPopover() {
         (i === 0 ? '<nav class="xp-tabs"><button data-xp="q" class="' + (tab === 'q' ? 'on' : '') + '">문제</button>' +
           '<button data-xp="a" class="' + (tab === 'a' ? 'on' : '') + '">답안 구성</button></nav>' : '') +
         '<div class="xp-body">' + body + '</div>' +
+        (r.site === '사례형' ? '<a class="xp-go" href="' + esc(r.url + (r.url.indexOf('?') < 0 ? '?' : '&') + 'drill=1') + '" target="_blank" rel="noopener">쟁점만 뽑아 보기 ↗</a> ' : '') +
         '<a class="xp-go" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.site) + ' 사이트에서 풀어 보기 ↗</a>' +
         '</section>';
     }).join('');
@@ -2377,6 +2380,28 @@ const CZNO = {
 const OX_KEY = 'lawmj_ox_v1';
 // 문항 제한시간(초). 사례는 제한 없이 걸린 시간만 잰다. 끄면 예전처럼 목록으로 푼다.
 const TL_KEY = 'lawmj_tl';
+// ── 네 앱 사이 주고받기 — 같은 주소 아래라 localStorage 를 같이 쓴다 ──
+//   INBOX_KEY  선택형 오답 · 사례형에서 빠뜨린 쟁점이 「이 줄」이라고 보내온다 → 그 줄을 「모름(?)」으로 찍는다.
+//   ORDER_KEY  암기장이 선택형에 「이 단원 기출 5지를 시간 재고 풀겠다」고 넘긴다(선택형이 읽고 지운다).
+//   어느 줄·어느 문항인지는 tools/build_bridge.js 가 만든 표가 정한다(기출 연결표 + 사건번호).
+const INBOX_KEY = 'lawmj_inbox_v1', ORDER_KEY = 'lawmj_order_v1';
+const MCQ_PAGE = { 민법총칙:'', 물권법:'', 채권총론:'', 채권각론:'', 민사소송법:'',
+  형법총론:'criminal.html', 형법각론:'criminal.html', 형사소송법:'criminal.html',
+  헌법:'public-law.html', 행정법총론:'public-law.html', 행정법각론:'public-law.html' };
+function drainInbox() {
+  let a = [];
+  try { a = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]') || []; } catch (e) {}
+  if (!a.length) return 0;
+  try { localStorage.removeItem(INBOX_KEY); } catch (e) {}
+  return BLK.incoming(a);
+}
+// 그 단원의 줄이 선지로 나온 기출 5지 — 문항이 가장 많은 모듈 하나 { mod, ids }
+function outOf(subj, unit) {
+  const o = ((window.BRIDGE_OUT || {})[subj] || {})[unit];
+  if (!o) return null;
+  const mod = Object.keys(o).sort((a, b) => o[b].length - o[a].length)[0];
+  return mod ? { mod: mod, ids: o[mod] } : null;
+}
 const TL = { ox: 20, cz: 40 };
 const tlOn = () => { try { return localStorage.getItem(TL_KEY) !== '0'; } catch (e) { return true; } };
 const OX = {
@@ -2810,6 +2835,33 @@ const BLK = {
     return hit;
   },
 
+  // 다른 앱(선택형 오답 · 사례형에서 빠뜨린 쟁점)이 보내온 줄을 「모름(?)」으로 찍는다.
+  // 회독 날짜는 더하지 않는다 — 읽은 것이 아니다. ☆ 는 사람이 고른 것이라 그대로 둔다.
+  // q 는 「한 줄만 찍힌 상태」라는 표시다. 표시는 카드(줄 묶음) 단위라 한 줄만 ? 이면 카드의 ? 단추에
+  // 불이 안 들어온다 — 그 단원을 열 때 spread 가 카드 전체로 편다(카드 경계는 그려 봐야 안다).
+  incoming(list) {
+    const d = this.load(); let n = 0;
+    (list || []).forEach(x => {
+      if (!x || !x.b || !x.u || !x.s) return;
+      const r = d[x.b] || (d[x.b] = { s: x.s, u: x.u, n: 0, d: [] });
+      if (r.m === '★' || r.m === '?') return;
+      r.m = '?'; r.q = 1; n++;
+    });
+    if (n) { this.byUnit.cache = null; this.ver = (this.ver || 0) + 1; this.save(); }
+    return n;
+  },
+  spread(subj, unit, bids) {
+    const d = this.load();
+    if (!bids.some(b => d[b] && d[b].q)) return false;
+    bids.forEach(b => {
+      const r = d[b] || (d[b] = { s: subj, u: unit, n: 0, d: [] });
+      delete r.q;
+      if (r.m !== '★') r.m = '?';
+    });
+    this.byUnit.cache = null; this.ver = (this.ver || 0) + 1; this.save();
+    return true;
+  },
+
   // 묶음의 표시 — 전부 같아야 그 표시다. 섞여 있으면 빈 값(아무 단추도 안 켜진다)
   markAll(bids) {
     if (!bids || !bids.length) return '';
@@ -3235,6 +3287,14 @@ class Component extends DCLogic {
 
   componentDidMount() {
     setupExamPopover();
+    // 선택형·사례형에서 돌아온 「모름」을 받는다 — 열 때 한 번, 다른 앱에 갔다 돌아올 때마다.
+    const takeInbox = () => {
+      const n = drainInbox();
+      if (n) { this.say('선택형·사례형에서 틀린 줄 ' + n + '개를 「모름」으로 표시했습니다.'); this.forceUpdate(); }
+    };
+    takeInbox();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) takeInbox(); });
+    window.addEventListener('pageshow', takeInbox);
     // 읽다 만 묶음이 있으면 이어 간다. 타이머는 시각으로 세므로 새로고침해도
     // 남은 시간이 그대로다 — 쉬었다 치지 않는다(실제로 흐른 시간이 맞다).
     if (RUN.get()) this.tickSession();
@@ -3872,6 +3932,7 @@ class Component extends DCLogic {
     migrateProg(unit, subj, root);      // 옛 단원 진도(완료·약점)를 블록으로 내린다
 
     cardGroups(unit, root).forEach(g => {
+      BLK.spread(subj, unit, g.bids);     // 다른 앱에서 돌아온 「?」(한 줄)를 카드 전체로 편다
       // 묶음의 첫 줄 바로 앞에 끼운다. 울타리(callout·details)가 그 줄에서
       // 시작하면 울타리 **밖**에 둔다 — 안에 넣으면 상자 속에 단추가 갇힌다.
       let node = g.el;
@@ -4208,6 +4269,7 @@ class Component extends DCLogic {
     // 기출 연결까지 담는다 — 없으면 지하철에서 표시를 눌러도 상자가 비어 있다.
     // 날것으로는 10MB 지만 보내는 쪽에서 눌러 주니 실제로는 2MB 남짓이다.
     out.push('data-examlinks.js');
+    out.push('data-bridge.js');
     Object.keys(window.EXAM_SUBJECTS || {}).forEach(k => out.push('data-examlinks-' + window.EXAM_SUBJECTS[k] + '.js'));
     return out;
   }
@@ -4553,6 +4615,7 @@ class Component extends DCLogic {
         this.forceUpdate();
       });
     };
+    if (!window.__dataState['data-bridge.js']) window.__loadData('data-bridge.js', () => this.forceUpdate());
     if (window.__dataState['data-examlinks.js'] === 'done') loadXl();
     else window.__loadData('data-examlinks.js', loadXl);
     const dataLoading = !!dataFile && window.__dataState[dataFile] === 'loading';
@@ -4739,6 +4802,7 @@ class Component extends DCLogic {
     }
     const caseBlocks = crimTopic ? (unitHtml.match(/<details class="cs-case"/g) || []).length : 0;
     this._memoUnit = crimTopic ? crimTopic.id : '';
+    const outSet = crimTopic ? outOf(st.subject, crimTopic.id) : null;
     const page = crimTopic
       ? { eyebrow: (crimParts.find(p => p.topics.indexOf(crimTopic) > -1) || {}).name + ' · ' + crimTopic.id,
           pageNo: crimTopic.id, caseCount: crimCards.length, quizCount: 0,
@@ -5107,6 +5171,15 @@ class Component extends DCLogic {
         this.setState({ fold: !open });
       },
       hasQuiz: quizCards.length > 0, hasLinkedQuiz: !!(page && page.quizCount),
+      // 나가는 길 — 이 단원의 줄이 선지로 나온 기출 5지를 선택형에서 시간 재고 푼다
+      hasOut: !!outSet, outLabel: outSet ? '기출 5지 ' + outSet.ids.length + '문 ↗' : '',
+      goOut: () => {
+        if (!outSet) return;
+        try { localStorage.setItem(ORDER_KEY, JSON.stringify({ to: 'mcq', mod: outSet.mod, ids: outSet.ids,
+          label: '암기장 ' + this._memoUnit + (crimTopic && crimTopic.title ? ' ' + crimTopic.title : ''), at: Date.now() })); } catch (e) { return; }
+        const url = '/MCQ/' + (MCQ_PAGE[outSet.mod.replace(/5지$/, '')] || '');
+        if (!window.open(url, '_blank')) location.href = url;
+      },
       quizOpen: st.quizOpen, quizCards, quizTotal: allCards.length,
       quizLabel: '암기 확인 ' + allCards.length,
       deckHint: deckKind === 'case'

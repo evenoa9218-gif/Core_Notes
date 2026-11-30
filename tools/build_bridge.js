@@ -1,0 +1,266 @@
+// 네 앱을 잇는 대응표를 만든다 — 「나가는 길」(암기장 단원 → 그 단원 기출 5지)과
+// 「돌아오는 길」(선택형 오답·사례형에서 빠뜨린 쟁점 → 암기장 그 줄의 「?」).
+//
+//   node tools/build_bridge.js            → 아래 세 곳에 쓴다 + tools/bridge_report.txt
+//   node tools/build_bridge.js --dry      → 재기만 한다(쓰지 않는다)
+//
+//   ../MCQ_check/data/br_<모듈>.json      선택형 문항 → 암기장 줄.  OX: { 문항id: "과목번호|단원|블록;…" }
+//                                         5지: { 문항id: { "①": "…", "ㄱ": "…" } }  (선지·보기마다)
+//   ../MCQ_check/data/br_index.json       { subs: [암기장 과목 이름], mods: [표가 있는 모듈] }
+//   data-bridge.js                        window.BRIDGE_OUT = { 과목: { 단원: { "<모듈>5지": [문항id] } } }
+//   ../CASE_Practice/data/br_issues.json  { 회차id: { 쟁점id: "과목번호|단원|블록;…" }, subs: [...] }
+//
+// 줄을 찾는 열쇠는 셋이다. 위에서부터 믿을 만하다.
+//   ① 기출 연결표(data-examlinks-*.js) — 본문의 기출 표시(「변25」「객빈」)가 가리키는 선택형 지문·사례 회차.
+//      표시가 그 줄에 직접 달려 있으므로 가장 확실하다. 형법·형소 선택형과 전 과목 사례형이 이 길로 온다.
+//   ② 사건번호 — 줄에 적힌 판례 번호와 문항 해설의 판례 번호가 같으면 잇는다. 공법 본문에는 번호가 있고
+//      (강성민 985줄 · 류정모 349줄 · 헌법 290줄), 민법·최판은 본문에는 없지만 **O·X 문항 해설**에는 있어
+//      그 문항이 나온 줄(bid)로 잇는다(D:/_audit/quiz_audit.json — 없으면 이 길만 빠진다).
+//   ③ 5지 ↔ OX 대조표(D:/_mcq/mc5law/match_*.json) — 5지 선지가 어느 OX 지문과 같은 글인지. ①②로 OX 지문이
+//      닿은 줄을 5지 선지가 물려받는다. 없으면 이 길만 빠진다.
+// 민소·형법·형소 본문에는 사건번호가 없다. 형법·형소는 ①로 닿지만 **민소는 닿는 길이 거의 없다** — 지어내지 않는다.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.join(__dirname, '..');
+const firstDir = (...ds) => ds.find(d => d && fs.existsSync(d)) || ds[ds.length - 1];
+const MCQ = firstDir(process.env.MCQ_DIR, path.join(ROOT, '..', 'MCQ_check'), path.join(ROOT, '..', 'MCQ'));
+const CASE = firstDir(process.env.CASE_DIR, path.join(ROOT, '..', 'CASE_Practice'));
+const AUDIT = process.env.QUIZ_AUDIT || 'D:/_audit/quiz_audit.json';
+const MATCH = process.env.MC5_MATCH || 'D:/_mcq/mc5law';
+const DRY = process.argv.includes('--dry');
+
+// 암기장 과목(앱이 쓰는 이름) — 순서가 곧 과목번호다. 뒤에만 덧붙일 것(전달함에 번호가 아니라 이름을 싣지만 표는 번호를 쓴다).
+const SUBS = ['민법', '민사소송법', '최신판례', '형법', '형사소송법', '헌법', '행정법강성민', '행정법'];
+const SUBJ = {
+  민법: { file: 'data-civil.js', key: 'CIVIL_UNITS', links: 'civil' },
+  민사소송법: { file: 'data-minso.js', key: 'MINSO_UNITS' },
+  최신판례: { file: 'data-choipan.js', key: 'CHOIPAN_UNITS' },
+  형법: { file: 'data-crim.js', key: 'CRIM_GAKRON_CONCEPT', links: 'crim' },
+  형사소송법: { file: 'data-crimpro.js', key: 'CRIMPRO_UNITS', links: 'crimpro' },
+  헌법: { file: 'data-const.js', key: 'CONST_UNITS', links: 'const' },
+  행정법강성민: { file: 'data-admin-kang.js', key: 'ADMIN_KANG_UNITS', links: 'admin-kang' },
+  행정법: { file: 'data-admin.js', key: 'ADMIN_UNITS', links: 'admin' },
+};
+// 선택형 모듈 → 어느 암기장 과목의 줄로 돌아가나(앞이 먼저. 앞에서 닿으면 뒤는 보지 않는다 — 같은 오답이 두 과목에 「?」를 남기지 않게)
+const MODS = {
+  민법총칙: ['민법', '최신판례'], 물권법: ['민법', '최신판례'], 채권총론: ['민법', '최신판례'], 채권각론: ['민법', '최신판례'],
+  민사소송법: ['민사소송법', '최신판례'],
+  형법총론: ['형법'], 형법각론: ['형법'], 형사소송법: ['형사소송법'],
+  헌법: ['헌법'], 행정법총론: ['행정법강성민', '행정법'], 행정법각론: ['행정법강성민', '행정법'],
+};
+const MATCH_OF = { 민법총칙: '민사', 물권법: '민사', 채권총론: '민사', 채권각론: '민사', 민사소송법: '민사', 형법총론: '형사', 형법각론: '형사', 형사소송법: '형사' };
+const TH_MATCH = 0.5;      // mc5law/build.py 의 TH_E 와 같다 — 그 이상이면 「같은 지문」으로 해설을 붙였다
+
+// ── index.html · build_examlinks.js 와 똑같이 계산해야 같은 줄을 찾는다 ──
+const stripTags = s => (s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+function hash32(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const keyOf = t => hash32((t || '').replace(/\s+/g, ''));
+const BLOCK_RE = /<div class="cs-(?:h|li|ans-in)[^"]*"[^>]*>[\s\S]*?<\/div>/g;
+
+// 사건번호 — 「2019다12345」「2011헌바129」「99도1234」. 사건부호가 아닌 것(「10년 5월」)을 줍지 않게 부호를 정해 둔다.
+const CASE_RE = /(?<![0-9])((?:19|20)?\d{2})\s?(헌[가-힣]|[가-힣]{1,2})\s?(\d{1,7})(?![0-9])/g;
+const SIGNS = new Set('다 나 가 마 므 도 노 고 모 두 누 구 무 그 스 으 카 재다 재나 재두 재도 다카 누카 도카 추 수 초 헌가 헌나 헌다 헌라 헌마 헌바 헌사 헌아 오 감도 전도 초기 재누 재므 카기 카담 카합 가합 가단 느 브 즈 준재'.split(' '));
+function casesOf(t) {
+  const out = new Set(); let m; CASE_RE.lastIndex = 0;
+  while ((m = CASE_RE.exec(t || ''))) if (SIGNS.has(m[2]) && m[3].length >= 2) out.add(m[1] + m[2] + m[3]);
+  return out;
+}
+const norm = s => (s || '').replace(/[^가-힣A-Za-z0-9]/g, '');
+const grams = s => { const n = norm(s), g = new Set(); for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2)); return g; };
+const overlap = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; const [s, l] = a.size < b.size ? [a, b] : [b, a]; s.forEach(x => { if (l.has(x)) n++; }); return n / s.size; };
+
+// ── 암기장 본문 ──────────────────────────────────────────────
+const UNITS = {};          // 과목 → [{ uid, title, blocks: [{ bid, text, key }] }]
+const caseIdx = {};        // 과목 → 사건번호 → [{ uid, bid, text }]
+const lineOf = {};         // 과목 → "단원|줄해시" → { uid, bid, text }
+SUBS.forEach(s => {
+  const f = path.join(ROOT, SUBJ[s].file), win = {};
+  UNITS[s] = []; caseIdx[s] = {}; lineOf[s] = {};
+  if (!fs.existsSync(f)) return console.log('⚠ ' + s + ': ' + SUBJ[s].file + ' 이 없다');
+  vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: win });
+  (win[SUBJ[s].key] || []).forEach(([uid, title, html]) => {
+    const u = { uid, title, blocks: [] };
+    ((html || '').match(BLOCK_RE) || []).forEach(blk => {
+      const bid = (/^<div[^>]*data-i="([^"]+)"/.exec(blk) || [])[1];
+      if (!bid) return;
+      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk) };
+      u.blocks.push(b);
+      lineOf[s][uid + '|' + keyOf(text)] = b;
+      casesOf(text).forEach(c => (caseIdx[s][c] = caseIdx[s][c] || []).push(b));
+    });
+    UNITS[s].push(u);
+  });
+});
+// O·X 문항 해설의 사건번호 → 그 문항이 나온 줄
+let auditN = 0;
+if (fs.existsSync(AUDIT)) {
+  JSON.parse(fs.readFileSync(AUDIT, 'utf8')).forEach(c => {
+    if (!c.bid || !caseIdx[c.subj]) return;
+    const b = { uid: c.unit, bid: c.bid, text: (c.text || '') + ' ' + (c.why || '') };
+    casesOf(b.text).forEach(k => { (caseIdx[c.subj][k] = caseIdx[c.subj][k] || []).push(b); auditN++; });
+  });
+} else console.log('⚠ ' + AUDIT + ' 이 없다 — 민법·최판은 O·X 해설 사건번호 길이 빠진다');
+
+// ── ① 기출 연결표 ───────────────────────────────────────────
+const oxRef = {};          // 모듈 → 문항 → Map("과목번호|단원|블록" → 점수)
+const examLines = {};      // 사례 회차id → [{ si, b }]   (그 회차 표시가 달린 줄)
+const addOx = (mod, no, ref, w) => { const m = ((oxRef[mod] = oxRef[mod] || {})[no] = oxRef[mod][no] || new Map()); m.set(ref, Math.max(m.get(ref) || 0, w)); };
+const refOf = (si, b) => si + '|' + b.uid + '|' + b.bid;
+[';', '|'].forEach(ch => SUBS.forEach(s => UNITS[s].forEach(u => { if ((u.uid + u.blocks.map(b => b.bid).join('')).includes(ch)) throw new Error('단원·블록 id 에 구분자 ' + ch + ' 가 들어 있다: ' + u.uid); })));
+const stLinks = {};
+SUBS.forEach((s, si) => {
+  const slug = SUBJ[s].links; if (!slug) return;
+  const f = path.join(ROOT, 'data-examlinks-' + slug + '.js'); if (!fs.existsSync(f)) return;
+  const win = {}; vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: win });
+  const L = win.EXAM_LINKS || {}, R = win.EXAM_REFS || {}, M = win.EXAM_MCQ || {};
+  const st = stLinks[s] = { mcq: 0, cases: 0, lost: 0 };
+  Object.keys(L).forEach(k => {
+    const p = k.split('|'), b = lineOf[s][p[0] + '|' + p[1]];
+    if (!b) { st.lost++; return; }
+    L[k].forEach(e => {
+      if (e.none) return;
+      const r = R[e.r]; if (!r) return;
+      if (r.site === '선택형') {
+        // 연결표는 「내용이 가장 가까운 지문」을 셋까지 든다. 첫째만 그 줄의 지문으로 본다 — 둘째·셋째는 옆 줄의 지문인 일이 많다.
+        const it = M[(r.items || [])[0]]; if (!it) return;
+        addOx(it.mod, String(it.no), refOf(si, b), 3); st.mcq++;
+      } else if (r.site === '사례형' && !e.alt) {
+        (examLines[r.examId] = examLines[r.examId] || []).push({ si, b, group: r.group, sure: !!e.sure }); st.cases++;
+      }
+    });
+  });
+});
+
+// ── ② 사건번호 ─────────────────────────────────────────────
+// 한 판례가 여러 줄에 적혀 있으면 문항 글과 가장 닮은 두 줄만 고른다.
+function byCase(mod, text) {
+  const cs = casesOf(text); if (!cs.size) return [];
+  const g = grams(text);
+  for (const s of MODS[mod]) {
+    const si = SUBS.indexOf(s), seen = new Map();
+    cs.forEach(c => (caseIdx[s][c] || []).forEach(b => { const r = refOf(si, b); if (!seen.has(r)) seen.set(r, overlap(grams(b.text), g)); }));
+    if (seen.size) return [...seen].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([r]) => r);
+  }
+  return [];
+}
+const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const report = [], stat = {};
+Object.keys(MODS).forEach(mod => {
+  const f = path.join(MCQ, 'data', mod + '.json'); if (!fs.existsSync(f)) return;
+  const rows = readJson(f), st = stat[mod] = { n: rows.length, link: 0, cas: 0, hit: 0 };
+  rows.forEach(([no, q, , why]) => {
+    no = String(no);
+    if (oxRef[mod] && oxRef[mod][no]) st.link++;
+    const refs = byCase(mod, (q || '').split('§').pop() + ' ' + (why || ''));
+    if (refs.length) { st.cas++; refs.forEach(r => addOx(mod, no, r, 2)); }
+    if (oxRef[mod] && oxRef[mod][no]) st.hit++;
+  });
+});
+const top = (m, n) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([r]) => r);
+
+// ── ③ 5지 — 선지·보기마다 ───────────────────────────────────
+const LAB = '①②③④⑤ㄱㄴㄷㄹㅁㅂㅅㅇ';
+const mcRef = {}, out = {};          // out: 과목 → 단원 → 모듈5지 → Set(문항id)
+const matchCache = {};
+const matchOf = kind => { if (!(kind in matchCache)) { const f = path.join(MATCH, 'match_' + kind + '.json'); matchCache[kind] = fs.existsSync(f) ? readJson(f) : null; if (!matchCache[kind]) console.log('⚠ ' + f + ' 이 없다 — 5지↔OX 대조 길이 빠진다'); } return matchCache[kind]; };
+Object.keys(MODS).forEach(mod => {
+  const m5 = mod + '5지', f = path.join(MCQ, 'data', m5 + '.json'); if (!fs.existsSync(f)) return;
+  const rows = readJson(f), st = stat[m5] = { n: rows.length, hit: 0, labs: 0, labHit: 0 };
+  const match = MATCH_OF[mod] ? matchOf(MATCH_OF[mod]) : null;
+  mcRef[m5] = {};
+  rows.forEach(([qid, q, , exp, , choices]) => {
+    const part = {};                                           // 표시 → 그 선지·보기의 글(문제 쪽 + 해설 쪽)
+    const put = (l, t) => { if (LAB.includes(l)) part[l] = (part[l] || '') + ' ' + t; };
+    ((q || '').split('§')[1] || '').split('\n').forEach(ln => { const m = /^\s*([ㄱ-ㅇ])\s*[.．]\s*(.*)$/.exec(ln); if (m) put(m[1], m[2]); });
+    const boxed = Object.keys(part).length > 0;                // 보기(ㄱㄴㄷ) 문제면 선지는 조합일 뿐이다
+    if (!boxed) (choices || []).forEach(([l, t]) => put(l, t));
+    (exp || '').split('\n').forEach(ln => { const m = /^▸\s*([①-⑤ㄱ-ㅇ])\s*(?:\([OX○×]\))?\s*(.*)$/.exec(ln); if (m && part[m[1]] != null) put(m[1], m[2]); });
+    const tm = /^(.*)-(\d+)$/.exec(qid), o = {};
+    Object.keys(part).forEach(l => {
+      st.labs++;
+      const refs = new Map();
+      byCase(mod, part[l]).forEach(r => refs.set(r, 2));
+      const v = match && tm ? match[tm[1] + '|' + (+tm[2]) + '|' + l] : null;
+      if (v && v[2] >= TH_MATCH && oxRef[v[0]] && oxRef[v[0]][v[1]]) oxRef[v[0]][v[1]].forEach((w, r) => refs.set(r, Math.max(refs.get(r) || 0, w)));
+      if (!refs.size) return;
+      st.labHit++;
+      const keep = top(refs, 2);
+      o[l] = keep.join(';');
+      keep.forEach(r => { const [si, uid] = r.split('|'); const s = SUBS[+si]; (((out[s] = out[s] || {})[uid] = out[s][uid] || {})[m5] = out[s][uid][m5] || new Set()).add(qid); });
+    });
+    if (Object.keys(o).length) { mcRef[m5][qid] = o; st.hit++; }
+  });
+});
+
+// ── 사례형: 쟁점 → 줄 ──────────────────────────────────────
+// 기출 연결표의 사례 표시는 **회차까지만** 안다(그 줄이 어느 쟁점인지는 모른다). 그래서
+//   ⓐ 그 회차 표시가 달린 줄 가운데 쟁점 이름(레지스트리 label·aliases)이 든 줄 — 가장 확실하다
+//   ⓑ 없으면 그 법 영역 암기장 전체에서 쟁점 이름이 든 줄 — 제목 줄(cs-h)을 먼저, 짧은 줄을 먼저
+// 순으로 찾는다. 레지스트리의 cases[] 는 회차 단위로 뭉쳐 있어(취득시효 쟁점에 민소 판례가 달려 있다) 쓰지 않는다.
+const TRACK = { 민사법: ['민법', '민사소송법', '최신판례'], 형사법: ['형법', '형사소송법'], 공법: ['헌법', '행정법강성민', '행정법'] };
+const issueRef = { '*': {} }, stIssue = {};
+const namesOf = is => { const a = [is.label].concat(is.aliases || []); return [...new Set(a.concat(a.map(n => n.replace(/\(.*?\)/g, ''))).map(norm).filter(n => n.length >= 4))]; };
+Object.keys(TRACK).forEach(track => {
+  const fi = path.join(CASE, 'data', 'issues_' + track + '.json'), fx = path.join(CASE, 'data', track, 'index.json');
+  if (!fs.existsSync(fi) || !fs.existsSync(fx)) return;
+  const issues = {}; (readJson(fi).issues || []).forEach(i => (issues[i.id] = i));
+  const st = stIssue[track] = { n: Object.keys(issues).length, glob: 0, exams: 0, examsLinked: 0, issues: 0, byExam: 0, hit: 0 };
+  // ⓑ 영역 전체 — 과목은 TRACK 순서대로(강성민이 류정모보다 먼저). 같은 과목 안에서 고른다(두 과목에 「?」를 남기지 않게).
+  const pool = TRACK[track].map(s => ({ si: SUBS.indexOf(s), rows: [].concat(...UNITS[s].map(u => u.blocks)).map(b => ({ b, t: norm(b.text) })) }));
+  Object.values(issues).forEach(is => {
+    const names = namesOf(is); if (!names.length) return;
+    for (const { si, rows } of pool) {
+      const hits = [];
+      rows.forEach(({ b, t }) => { if (t.length > 400) return; const n = names.find(x => t.includes(x)); if (n) hits.push([b, (b.head ? 2 : 0) + n.length / Math.max(t.length, 1)]); });
+      if (hits.length) { issueRef['*'][is.id] = hits.sort((a, b) => b[1] - a[1]).slice(0, 2).map(([b]) => refOf(si, b)).join(';'); st.glob++; break; }
+    }
+  });
+  (readJson(fx).exams || []).forEach(ex => {
+    st.exams++;
+    const lines = examLines[ex.id] || []; if (lines.length) st.examsLinked++;
+    const o = {};
+    (ex.issueIds || []).forEach(id => {
+      const is = issues[id]; if (!is) return;
+      st.issues++;
+      const names = namesOf(is);
+      const sc = lines.map(({ si, b }) => { const t = norm(b.title + ' ' + b.text); const n = names.find(x => t.includes(x)); return [refOf(si, b), n ? n.length : 0]; })
+        .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+      const keep = [...new Set(sc.map(x => x[0]))].slice(0, 2);
+      if (keep.length) { o[id] = keep.join(';'); st.byExam++; }
+      if (keep.length || issueRef['*'][id]) st.hit++;
+    });
+    if (Object.keys(o).length) issueRef[ex.id] = o;
+  });
+});
+
+// ── 쓰기 ───────────────────────────────────────────────────
+const kb = s => (Buffer.byteLength(s, 'utf8') / 1024).toFixed(0) + 'KB';
+const sizes = {}, mods = [];
+const write = (f, body) => { sizes[path.basename(f)] = kb(body); if (!DRY) fs.writeFileSync(f, body); };
+Object.keys(oxRef).forEach(mod => {
+  const o = {}; Object.keys(oxRef[mod]).forEach(no => (o[no] = top(oxRef[mod][no], 2).join(';')));
+  if (!Object.keys(o).length) return;
+  mods.push(mod); write(path.join(MCQ, 'data', 'br_' + mod + '.json'), JSON.stringify(o));
+});
+Object.keys(mcRef).forEach(m5 => { if (!Object.keys(mcRef[m5]).length) return; mods.push(m5); write(path.join(MCQ, 'data', 'br_' + m5 + '.json'), JSON.stringify(mcRef[m5])); });
+write(path.join(MCQ, 'data', 'br_index.json'), JSON.stringify({ subs: SUBS, mods }));
+const outPlain = {};
+Object.keys(out).forEach(s => { outPlain[s] = {}; Object.keys(out[s]).forEach(u => { outPlain[s][u] = {}; Object.keys(out[s][u]).forEach(m => (outPlain[s][u][m] = [...out[s][u][m]])); }); });
+write(path.join(ROOT, 'data-bridge.js'), '// tools/build_bridge.js 로 만든다 — 손으로 고치지 말 것\n// { 과목: { 단원: { "<모듈>5지": [문항 id] } } } — 그 단원의 줄이 선지로 나온 기출 5지\nwindow.BRIDGE_OUT = ' + JSON.stringify(outPlain) + ';\n');
+write(path.join(CASE, 'data', 'br_issues.json'), JSON.stringify(Object.assign({ subs: SUBS }, issueRef)));
+
+const pct = (a, b) => (b ? Math.round(a * 100 / b) : 0) + '%';
+const lines = ['선택형 문항 → 암기장 줄   (연결표 = 기출 표시 · 사건 = 사건번호)', '모듈            문항   연결표   사건   닿음'];
+Object.keys(MODS).forEach(m => { const s = stat[m]; if (s) lines.push(m.padEnd(10) + String(s.n).padStart(8) + String(s.link).padStart(8) + String(s.cas).padStart(7) + String(s.hit).padStart(7) + '  ' + pct(s.hit, s.n)); });
+lines.push('', '5지 문항 → 암기장 줄', '모듈              문항   닿음        선지·보기   닿음');
+Object.keys(MODS).forEach(m => { const s = stat[m + '5지']; if (s) lines.push((m + '5지').padEnd(12) + String(s.n).padStart(8) + String(s.hit).padStart(7) + ' ' + pct(s.hit, s.n).padStart(4) + String(s.labs).padStart(12) + String(s.labHit).padStart(7) + ' ' + pct(s.labHit, s.labs).padStart(4)); });
+lines.push('', '암기장 단원 → 기출 5지 (나가는 길)', '과목          단원   5지 있는 단원   문항(겹침 포함)');
+SUBS.forEach(s => { const o = out[s] || {}; const n = Object.values(o).reduce((a, u) => a + Object.values(u).reduce((x, y) => x + y.size, 0), 0); lines.push(s.padEnd(8) + String(UNITS[s].length).padStart(8) + String(Object.keys(o).length).padStart(12) + String(n).padStart(14)); });
+lines.push('', '기출 연결표에서 읽은 것', '과목          선택형 줄   사례 줄   줄 못 찾음');
+Object.keys(stLinks).forEach(s => { const v = stLinks[s]; lines.push(s.padEnd(8) + String(v.mcq).padStart(10) + String(v.cases).padStart(9) + String(v.lost).padStart(10)); });
+lines.push('', '사례형 쟁점 → 암기장 줄   (표시 줄 = 그 회차 표시가 달린 줄에서 찾음 · 이름 = 영역 전체에서 쟁점 이름으로 찾음)', '과목      쟁점   이름    회차   표시 달린 회차   쟁점(회차별)   표시 줄   닿음');
+Object.keys(stIssue).forEach(t => { const v = stIssue[t]; lines.push(t.padEnd(6) + String(v.n).padStart(7) + String(v.glob).padStart(7) + String(v.exams).padStart(8) + String(v.examsLinked).padStart(12) + String(v.issues).padStart(14) + String(v.byExam).padStart(10) + String(v.hit).padStart(8) + '  ' + pct(v.hit, v.issues)); });
+lines.push('', 'O·X 해설 사건번호 ' + auditN + '건 · 파일 ' + Object.entries(sizes).map(([k, v]) => k + ' ' + v).join(' · ') + (DRY ? '  (--dry: 쓰지 않음)' : ''));
+const text = lines.join('\n') + '\n';
+if (!DRY) fs.writeFileSync(path.join(__dirname, 'bridge_report.txt'), text);
+console.log(text);
