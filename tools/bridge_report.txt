@@ -50,6 +50,6 @@
 과목      쟁점   이름    회차   표시 달린 회차   쟁점(회차별)   표시 줄   닿음
 민사법       480    232     506          27          2475        14    2130  86%
 형사법       550    236      57          56           819        93     446  54%
-공법        424    224      57          54           727        63     481  66%
+공법        424    227      57          54           727        63     484  67%
 
 O·X 해설 사건번호 660건 · 파일 br_채권총론.json 13KB · br_물권법.json 16KB · br_채권각론.json 10KB · br_민법총칙.json 7KB · br_형법총론.json 25KB · br_형법각론.json 48KB · br_형사소송법.json 41KB · br_민사소송법.json 13KB · br_헌법.json 17KB · br_행정법총론.json 71KB · br_행정법각론.json 10KB · br_민법총칙5지.json 9KB · br_물권법5지.json 18KB · br_채권총론5지.json 17KB · br_채권각론5지.json 12KB · br_민사소송법5지.json 16KB · br_형법총론5지.json 36KB · br_형법각론5지.json 50KB · br_형사소송법5지.json 46KB · br_헌법5지.json 17KB · br_행정법총론5지.json 68KB · br_행정법각론5지.json 10KB · br_index.json 0KB · data-bridge.js 105KB · br_issues.json 41KB
