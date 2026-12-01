@@ -297,6 +297,66 @@ Object.keys(TRACK).forEach(track => {
       if (hits.length) { issueRef['*'][is.id] = hits.sort((a, b) => b[1] - a[1]).slice(0, 2).map(([b]) => refOf(si, b)).join(';'); st.glob++; break; }
     }
   });
+  // ⓒ 이름이 줄에 통째로 없는 쟁점 — 이름이 짧거나(「상계」「유치권」「공갈죄」: 넉 자 미만은 위에서 뺐다) 풀어 쓴 이름(「채권양도의대항요건」)이다.
+  //   ① 단원 제목이 곧 쟁점 이름인 단원을 찾아(제목 = 이름 / 이름+죄 / 이름이 제목으로 시작) 그 단원에서 이름과 가장 닮은 줄 둘
+  //   ② 그래도 없으면 영역 전체에서 이름의 글자쌍이 80% 넘게 든 줄(다섯 자 넘는 이름만) — 제목 줄·그 이름의 단원을 먼저
+  //   손으로 정한 것은 tools/issue_hand.json { 쟁점 이름: "" (보내지 않음) | "@단원id" (그 단원에서 고름) } — 위 규칙들보다 먼저다
+  const IHAND = fs.existsSync(path.join(__dirname, 'issue_hand.json')) ? readJson(path.join(__dirname, 'issue_hand.json')) : {};
+  const allNames = is => { const a = [is.label].concat(is.aliases || []); return [...new Set(a.concat(a.map(n => n.replace(/\(.*?\)/g, ''))).map(norm).filter(n => n.length >= 2))]; };
+  pool.forEach(p => { p.units = UNITS[SUBS[p.si]].map(u => ({ u, ut: norm(u.title) })); });
+  const gOf = r => r.g || (r.g = grams(r.t));
+  const names0 = is => is.label.replace(/[(].*?[)]/g, '');
+  st.title = 0; st.fuzzy = 0;
+  Object.values(issues).forEach(is => {
+    // 손 지정 — "" 보내지 않음 · "@단원" 그 단원에서 이름과 가장 닮은 줄 둘(블록 id 가 바뀌어도 따라간다).
+    // 열쇠는 쟁점 이름, 영역마다 다르게 하려면 「형사법:기판력」. 그 영역에 없는 단원이면 손 지정을 건너뛰고 아래 규칙으로 간다.
+    const hv = (track + ':' + is.label) in IHAND ? IHAND[track + ':' + is.label] : IHAND[is.label];
+    if (hv === '') { delete issueRef['*'][is.id]; return; }
+    if (hv && hv[0] === '@') { const uid = hv.slice(1); let hit = null;
+      for (const p of pool) { const x = p.units.find(o => o.u.uid === uid); if (x) { hit = [p.si, x.u]; break; } }
+      if (hit) {
+        const ng0 = grams(names0(is));
+        const rows = hit[1].blocks.filter(b => !b.link && norm(b.text).length <= 400 && norm(b.text).length >= 4)
+          .map((b, i) => [b, overlap(ng0, grams(b.text)) * 3 + (b.head ? 1 : 0) - i * 0.001]).sort((a, b) => b[1] - a[1]).slice(0, 2);
+        if (rows.length) { issueRef['*'][is.id] = rows.map(([b]) => refOf(hit[0], b)).join(';'); st.hand = (st.hand || 0) + 1;
+          if (process.env.ISSUE_DUMP) console.log('H', is.label, '→', uid, hit[1].title, '|', rows.map(([b]) => b.text.slice(0, 40)).join(' ‖ '));
+          return; }
+      }
+    }
+    if (issueRef['*'][is.id]) return;
+    const names = allNames(is); if (!names.length) return;
+    const ng = grams(names[0]);
+    // ① 단원 제목
+    let bestU = null, bu = 0, bsi = 0;
+    for (const p of pool) {
+      p.units.forEach(({ u, ut }) => { if (ut.length < 2) return;
+        let sc = 0;
+        names.forEach(n => { if (ut === n || ut === n + '죄' || ut + '죄' === n) sc = Math.max(sc, 3); else if (n.length > ut.length && n.startsWith(ut) && ut.length >= 3) sc = Math.max(sc, 2); });
+        if (sc > bu) { bu = sc; bestU = u; bsi = p.si; } });
+      if (bestU) break;
+    }
+    if (bestU) {
+      const rows = bestU.blocks.filter(b => !b.link && norm(b.text).length <= 400 && norm(b.text).length >= 4)
+        .map((b, i) => [b, overlap(ng, grams(b.text)) * 3 + (b.head ? 1 : 0) - i * 0.001]).sort((a, b) => b[1] - a[1]).slice(0, 2);
+      if (rows.length) { issueRef['*'][is.id] = rows.map(([b]) => refOf(bsi, b)).join(';'); st.title++; st.glob++;
+        if (process.env.ISSUE_DUMP) console.log('T', is.label, '→', bestU.uid, bestU.title, '|', rows.map(([b]) => b.text.slice(0, 40)).join(' ‖ '));
+        return; }
+    }
+    // ② 글자쌍
+    const long = names.filter(n => n.length >= 5); if (!long.length) return;
+    for (const p of pool) {
+      const hits = [];
+      p.rows.forEach(r => { if (r.t.length > 400 || r.t.length < 6 || r.b.link) return;
+        let cov = 0; long.forEach(n => { const g = grams(n); let c = 0; const rg = gOf(r); g.forEach(x => { if (rg.has(x)) c++; }); cov = Math.max(cov, c / g.size); });
+        if (cov < 0.8) return;
+        const ut = norm(r.b.title || ''), own = ut.length >= 3 && long.some(x => x.includes(ut));
+        hits.push([r.b, cov + (own ? 0.5 : 0) + (r.b.head ? 0.2 : 0) - r.t.length / 4000]); });
+      if (hits.length) { const top2 = hits.sort((a, b) => b[1] - a[1]).slice(0, 2);
+        issueRef['*'][is.id] = top2.map(([b]) => refOf(p.si, b)).join(';'); st.fuzzy++; st.glob++;
+        if (process.env.ISSUE_DUMP) console.log('F', is.label, '→', top2[0][0].uid, top2[0][0].title, '|', top2.map(([b]) => b.text.slice(0, 44)).join(' ‖ '));
+        break; }
+    }
+  });
   (readJson(fx).exams || []).forEach(ex => {
     st.exams++;
     const lines = examLines[ex.id] || []; if (lines.length) st.examsLinked++;
