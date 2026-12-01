@@ -1,0 +1,18 @@
+{"id":"상법014","t":"Set 014 유질계약","cat":"제2편 상행위","lv":1,"tg":["p.37-37"],"b":[
+ {"i":"ct047000","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-exam\">변호 21 사례</span>"},
+ {"i":"ch047089","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 상사 유질계약의 허용","k":"kun3ke"},
+ {"i":"cb047111","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.37&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;상행위로 인한 채권을 담보하는 질권에는 유질계약이 가능하다(제59조).&lt;span class=&quot;cs-exam&quot;&gt;모의 13, 19 선택&lt;/span&gt; 민법상 유질계약은 금지되나(민법 제339조), 상법상 유질계약은 허용된다. 상행위로 인하여 생긴 채권을 담보하기 위한 질권에는 유질을 허용함으로써 상사채권의 담보를 강화하여 상거래의 원활을 도모하는 것을 취지로 한다.&lt;/span&gt;\">","h":"<strong>상사 유질계약의 허용</strong> (제59조 · 민법 제339조 · 모의 13, 19 선택)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">상행위로 인한 채권을 담보하는 질권에는 유질계약 가능(제59조) — 민법상 유질계약은 금지(민법 제339조)</span><span class=\"cs-sl cs-sb\">취지 : 상사채권의 담보 강화 → 상거래의 원활</span>","k":"18qgauu"},
+ {"i":"ch047181","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 질권설정자가 상인이 아니어도 가능","k":"14kw9ff"},
+ {"i":"cb047200","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.37&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;判例는 &lt;span class=&quot;cs-hl&quot;&gt;“유질약정은 피담보채권이 상행위로 인한 채권이면&lt;/span&gt; 충분하고, 질권설정자가 상인이어야 하는 것은 아니다. 또한, 일방적 상행위로 생긴 채권을 담보하기 위한 질권에도 유질약정을 허용한 상법 제59조가 적용된다”&lt;span class=&quot;cs-stat&quot;&gt;(2017다207499)&lt;/span&gt;고 본다.&lt;span class=&quot;cs-exam&quot;&gt;변호 20, 모의 20 선택&lt;/span&gt;&lt;/span&gt;\">","h":"<strong>질권설정자가 상인이 아닌 경우</strong> <span class=\"cs-stat\">(제59조 · 2017다207499 · 변호 20, 모의 20 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">유질약정은 피담보채권이 상행위로 인한 채권이면</span> 충분 — 질권설정자가 상인일 필요 없음</span><span class=\"cs-sl cs-sb\">일방적 상행위로 생긴 채권을 담보하는 질권에도 상법 제59조 적용</span>","k":"1pw4yx0"},
+ {"i":"ch047256","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 별도 유질약정의 존재","k":"1rso1jd"},
+ {"i":"cb047274","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"유질계약이 인정되려면 그에 관하여 <span class=\"cs-hl\">별도의 명시적 또는 묵시적인 약정이 존재해야</span> 한다<span class=\"cs-stat\">(2007다11996)</span>.<span class=\"cs-exam\">변호 20, 모의 20 선택</span>","k":"vx47aw"},
+ {"i":"cg047325","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-exam\">기출사례분석 · 변호 21 사례</span>","k":"14z57b0"},
+ {"i":"ci047347","o":"<div class=\"cs-ans-in\">","h":"甲 회사는 건설경기 불황으로 자금 사정이 나빠지자 2020. 초경 乙 은행으로부터 30억 원의 대출을 받았다. A는 甲 회사의 乙 은행에 대한 대출채무의 담보로 자신이 소유한 甲 회사 주식 30만 주에 대하여 근질권을 설정하는 계약을 체결하였는데, 그 계약의 주요 내용으로 乙 은행은 적당하다고 인정되는 방법과 시기, 가격으로 담보주식을 임의 처분하여 그 취득금을 충당하거나 피담보채무의 변제에 갈음하여 담보주식을 취득할 수 있는 것으로 규정하였다. A와 乙 은행 사이의 근질권설정계약에 포함된 유질약정은 유효한가?","k":"jwltdv"},
+ {"i":"cg047454","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">사례포인트</span>","k":"1kc3pnp"},
+ {"i":"ci047471","o":"<div class=\"cs-ans-in\">","h":"피담보채권인 乙 은행의 대출금 채권이 상행위로 인한 채권에 해당한다는 점을 검토하고 질권설정자 A가 상인이 아니어도 유질이 가능하고, 명시적인 유질약정이 존재한다는 점을 기재하여야 한다.","k":"1dilvxi"},
+ {"i":"cg047533","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">목차 구성</span>","k":"8bggvt"},
+ {"i":"ci047550","o":"<div class=\"cs-ans-in\">","h":"<b>1. 상사 유질약정의 의의</b>","k":"1k9gjfz"},
+ {"i":"ci047566","o":"<div class=\"cs-ans-in\">","h":"<b>2. 상사 유질약정의 요건</b>","k":"1y6g03w"},
+ {"i":"ci047582","o":"<div class=\"cs-ans-in\">","h":"① 대출금 채권의 상사채권(질권설정자 상인자격 요부 포함) ② 유질약정의 존재","k":"1llox81"},
+ {"i":"ci047598","o":"<div class=\"cs-ans-in\">","h":"<b>3. 사안의 해결</b>","k":"h46u0w"}
+]}

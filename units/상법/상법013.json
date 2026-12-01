@@ -1,0 +1,45 @@
+{"id":"상법013","t":"Set 013 일반상사유치권","cat":"제2편 상행위","lv":1,"tg":["p.35-36"],"b":[
+ {"i":"ct045000","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-exam\">변호 26, 모의 21 사례</span>"},
+ {"i":"ch045577","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 의의","k":"th62h7"},
+ {"i":"cb045596","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.35&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;상인 간의 상행위로 인한 채권이 변제기에 있는 때에는 채권자는 변제를 받을 때까지 그 채무자에 대한 상행위로 인하여 자기가 점유하고 있는 채무자 소유 물건 또는 유가증권을 유치할 수 있다(제58조 본문). 그러나 당사자 간에 다른 약정이 있으면 그러하지 아니하다(제58조 단서). 민법상 유치권과 달리 견련관계를 요구하지 않음으로써 상인 간의 거래에서 용이하게 유치권이 성립할 수 있도록 하는데 그 취지가 있다.&lt;/span&gt;\">","h":"<strong>일반상사유치권의 의의</strong> (제58조)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">상인 간 상행위로 인한 채권이 변제기에 있으면 채무자에 대한 상행위로 점유하는 채무자 소유 물건·유가증권 유치 가능(제58조 본문)</span><span class=\"cs-sl cs-sb\">당사자 간 다른 약정이 있으면 불성립(제58조 단서)</span><span class=\"cs-sl cs-sb\">취지 : 민법상 유치권과 달리 견련관계를 요구하지 않아 상인 간 거래에서 쉽게 성립</span>","k":"1g1hmlu"},
+ {"i":"ch046126","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 요건 [쌍상/변/소/꼴불견]","k":"7z43qr"},
+ {"i":"ch046151","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 당사자 쌍방 상인 <span class=\"cs-exam\">변호 26, 모의 21, 23, 24 선택</span>","k":"2pj57f"},
+ {"i":"cb046168","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"채권자와 채무자 쌍방이 모두 상인이어야 한다. 피담보채권 성립 시점과 유치물 점유 개시시점에 상인이어야 한다.","k":"36t3sl"},
+ {"i":"ch046205","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 상행위로 인한 채권 및 변제기 도래 <span class=\"cs-exam\">변호 14, 모의 14, 16, 17, 21, 24 선택</span>","k":"vy9mnb"},
+ {"i":"cb046222","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"상행위로 인한 채권의 변제기가 도래하여야 한다. 채권자가 제3자로부터 양수한 채권인 경우에는 상사유치권이 성립되지 않는다.","k":"12t58l"},
+ {"i":"ch046259","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 채무자 소유물 <span class=\"cs-exam\">변호 14, 21, 모의 14, 16, 17, 19, 21, 22, 23 선택</span>","k":"if7qtx"},
+ {"i":"cb046277","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"목적물은 채무자 소유 물건 또는 유가증권이어야 한다. 상사유치권의 대상이 되는 물건에는 부동산도 포함된다<span class=\"cs-stat\">(2012다39769)</span>.","k":"qbk2af"},
+ {"i":"ch046314","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"4. 개별적 견련성 불요 <span class=\"cs-exam\">변호 13, 14, 모의 14, 16, 19(2), 21, 22, 23, 24, 25 선택</span>","k":"65gfu3"},
+ {"i":"ch046337","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"5. 반대특약의 부존재","k":"c4dqrm"},
+ {"i":"cb046355","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"당사자 간의 특약으로 상사유치권의 성립을 배제할 수 있다(제58조 단서). 이러한 특약은 묵시적으로 할 수 있다<span class=\"cs-stat\">(2012다37176)</span>.<span class=\"cs-exam\">변호 14, 모의 16, 17, 21 선택</span><span class=\"cs-exam\">모의 21 사례</span>","k":"7znjg0"},
+ {"i":"ch046394","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 효력 - 민법 적용","k":"y2qrbc"},
+ {"i":"cb046413","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.36&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;상법은 상사유치권의 효력에 대해서는 별도로 규정하고 있지 않으므로, 상사유치권의 효력에 대해서는 민법 규정이 적용된다. 判例는 ① &lt;span class=&quot;cs-hl&quot;&gt;“선행저당권이 설정되어 있는 상태에서 상사유치권이 성립한 경우,&lt;/span&gt; 상사유치권자는 채무자 및 그 이후 채무자로부터 부동산을 양수하거나 제한물권을 설정받는 자에게는 대항할 수 있지만, &lt;span class=&quot;cs-hl&quot;&gt;선행저당권자 또는 선행저당권에 기한 임의경매절차에서 부동산을 취득한 매수인에 대해서는 상사유치권으로 대항할&lt;/span&gt; 수 없다”&lt;span class=&quot;cs-stat&quot;&gt;(2010다57350)&lt;/span&gt;. &lt;span class=&quot;cs-exam&quot;&gt;변호 14, 21, 모의 14, 16, 17, 21, 22, 23, 24 선택&lt;/span&gt;&lt;/span&gt;\">","h":"<strong>선행저당권과 상사유치권</strong> <span class=\"cs-stat\">(2010다57350 · 변호 14, 21, 모의 14, 16, 17, 21, 22, 23, 24 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">효력은 민법 규정에 따름</span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">선행저당권이 설정되어 있는 상태에서 상사유치권이 성립한 경우,</span> 채무자 및 그 이후 양수인·제한물권자에게는 대항 가능</span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">선행저당권자 또는 선행저당권에 기한 임의경매절차에서 부동산을 취득한 매수인에 대해서는 상사유치권으로 대항할</span> 수 없음</span>","k":"28a7af"},
+ {"i":"cb046506","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.36&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;② &lt;span class=&quot;cs-hl&quot;&gt;“일반상사유치권자 또한 민법상 유치권자와 마찬가지로 채권 전부의 변제를 받을 때까지 유치물 전부에 권리를 행사할&lt;/span&gt; 수 있고, 유치물은 피담보채권 전부를 담보하고, &lt;span class=&quot;cs-hl&quot;&gt;유치권의 불가분성은 목적물이 분할&lt;/span&gt; 가능하거나 수 &lt;span class=&quot;cs-hl&quot;&gt;개의 물건인 경우에도&lt;/span&gt; 적용된다”&lt;span class=&quot;cs-stat&quot;&gt;(2018다301350)&lt;/span&gt;고 본다.&lt;/span&gt;\">","h":"<strong>상사유치권의 불가분성</strong> <span class=\"cs-stat\">(2018다301350)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">일반상사유치권자 또한 민법상 유치권자와 마찬가지로 채권 전부의 변제를 받을 때까지 유치물 전부에 권리를 행사할</span> 수 있음 — 유치물은 피담보채권 전부를 담보</span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">유치권의 불가분성은 목적물이 분할</span> 가능하거나 수 <span class=\"cs-hl\">개의 물건인 경우에도</span> 적용</span>","k":"1djnnjj"},
+ {"i":"ch046560","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 특별상사유치권 <span class=\"cs-exam\">변호 13, 14, 모의 14, 16, 17, 23, 24 선택</span>","k":"opy4al"},
+ {"i":"cx046575","o":"<table class=\"sub\">","b":[
+  {"i":"cx046575r0","o":"<tr>","b":[
+   {"i":"cx046575r0c0","o":"<th>","h":"","k":"45h"},
+   {"i":"cx046575r0c1","o":"<th>","h":"일반 상사유치권","k":"fgoig"},
+   {"i":"cx046575r0c2","o":"<th>","h":"민사유치권","k":"1kqm6kh"},
+   {"i":"cx046575r0c3","o":"<th>","h":"운송인·운송주선인","k":"tpqege"},
+   {"i":"cx046575r0c4","o":"<th>","h":"대리상","k":"2dg7uw"},
+   {"i":"cx046575r0c5","o":"<th>","h":"위탁매매인","k":"1skou7s"}
+  ]},
+  {"i":"cx046575r1","o":"<tr>","b":[
+   {"i":"cx046575r1c0","o":"<td>","h":"채무자소유","k":"vaiaw9"},
+   {"i":"cx046575r1c1","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx046575r1c2","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx046575r1c3","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx046575r1c4","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx046575r1c5","o":"<td>","h":"×","k":"3sz6"}
+  ]},
+  {"i":"cx046575r2","o":"<tr>","b":[
+   {"i":"cx046575r2c0","o":"<td>","h":"견련성","k":"2hgwsw"},
+   {"i":"cx046575r2c1","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx046575r2c2","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx046575r2c3","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx046575r2c4","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx046575r2c5","o":"<td>","h":"×","k":"3sz6"}
+  ]}
+ ]}
+]}
