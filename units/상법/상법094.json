@@ -1,0 +1,52 @@
+{"id":"상법094","t":"Set 094 위법행위유지청구권","cat":"제3편 회사법","lv":1,"tg":["p.216-217"],"b":[
+ {"i":"ch226350","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 의의","k":"th62h7"},
+ {"i":"cb226369","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.216&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;이사가 법령 또는 정관에 위반한 행위를 하여 이로 인하여 회사에 회복할 수 없는 손해가 생길 염려가 있는 경우, 감사 또는 발행주식의 총수의 1% 이상에 해당하는 주식을 가진 주주는 회사를 위하여 이사에 대하여 그 행위를 유지할 것을 청구할 수 있다(제402조).&lt;span class=&quot;cs-exam&quot;&gt;변호 14, 모의 16, 25 선택&lt;/span&gt; 회사의 이익을 위한 공익권 성격을 가진 사전적 구제수단에 해당한다.&lt;/span&gt;\">","h":"<strong>위법행위유지청구권의 의의</strong> (제402조 · 변호 14, 모의 16, 25 선택)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">법령·정관 위반행위로 회사에 회복할 수 없는 손해가 생길 염려가 있는 경우</span><span class=\"cs-sl cs-sb\">감사 또는 1% 이상 주주가 회사를 위하여 이사에게 행위 유지 청구(제402조)</span><span class=\"cs-sl cs-sb\">공익권 성격의 사전적 구제수단</span>","k":"11zld7r"},
+ {"i":"ch226439","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 요건","k":"th6qa2"},
+ {"i":"ch226463","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 법령 또는 정관에 위반한 이사의 행위","k":"116jtay"},
+ {"i":"cb226471","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"이사가 법령 또는 정관에 위반한 행위를 하여야 한다. 선관주의의무에 위반한 행위를 하는 경우도 포함된다는 것이 통설의 견해이다. 이사의 행위는 법률행위, 사실행위, 불법행위 모두 포함한다.","k":"budvh9"},
+ {"i":"ch226518","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 회사에 회복할 수 없는 손해가 생길 염려","k":"1ltmj37"},
+ {"i":"cb226535","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"회복할 수 없는 손해인지는 사회통념에 따라 판단한다. 유지청구에 있어서 손해는 회사의 손해를 말하므로, 주주가 아닌 회사에 회복할 수 없는 손해가 발생할 염려가 있어야 한다.","k":"1n2do28"},
+ {"i":"ch226572","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 청구권자","k":"3ze7r9"},
+ {"i":"ch226593","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 소수주주","k":"10mb5gh"},
+ {"i":"cb226611","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.216&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;발행주식 총수의 1% 이상의 주식을 보유한 소수주주는 유지청구권을 행사할 수 있다(제402조).&lt;span class=&quot;cs-exam&quot;&gt;변호 14 선택&lt;/span&gt; 상장회사는 6개월 전부터 계속하여 0.05% 이상 또는 자본금 1천억 원 이상의 회사는 0.025% 이상을 보유한 소수주주로 비율이 낮아진다(제542조의6 제5항). 발행주식 총수에는 의결권 없는 주식도 포함된다. 1% 주식 보유는 다른 주주와 합산하여 보유하면 되고, 1% 주식 보유요건은 유지청구 당시에만 충족되면 된다(통설).&lt;/span&gt;\">","h":"<strong>청구권자 — 소수주주</strong> (제402조 · 제542조의6 · 변호 14 선택)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">발행주식 총수 1% 이상 보유 주주(제402조)</span><span class=\"cs-sl cs-sb\">상장회사는 6개월 전부터 계속하여 0.05%(자본금 1천억 원 이상은 0.025%) 이상(제542조의6 제5항)</span><span class=\"cs-sl cs-sb\">의결권 없는 주식 포함, 합산 보유 가능, 유지청구 당시에만 충족하면 됨(통설)</span>","k":"j3l2lq"},
+ {"i":"ch227121","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 감사, 감사위원회","k":"g5umn6"},
+ {"i":"cb227138","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"감사 또는 감사위원회도 유지청구권자이다(제402조, 제415조의2 제7항).<span class=\"cs-exam\">변호 14 선택</span> 유지청구의 사유가 존재함에도 감사 또는 감사위원회가 이를 게을리 하면 임무해태에 해당된다.","k":"d4okdj"},
+ {"i":"ch227175","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"4. 행사방법","k":"1w28d3a"},
+ {"i":"cb227193","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.217&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;이사에 대한 위법행위유지청구권은 소에 의할 수도 있고, 소 이외의 방법으로 이사에 대한 의사표시로 할 수도 있다.&lt;span class=&quot;cs-exam&quot;&gt;모의 16 선택&lt;/span&gt; 해당 이사가 이에 응하지 않는 경우, 이사를 피고로 하여 유지청구의 소를 제기할 수 있다.&lt;span class=&quot;cs-exam&quot;&gt;변호 14 선택&lt;/span&gt; 유지청구의 소를 제기하더라도 판결 이전에 이사의 행위가 종료되면 소의 이익이 없게 된다.&lt;/span&gt;\">","h":"<strong>행사방법</strong> (모의 16, 변호 14 선택)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">소 또는 소 이외의 의사표시로 행사</span><span class=\"cs-sl cs-sb\">불응 시 이사를 피고로 유지청구의 소 제기</span><span class=\"cs-sl cs-sb\">판결 전 행위가 종료되면 소의 이익 소멸</span>","k":"1y81ke4"},
+ {"i":"ch227263","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 효과","k":"th4qn1"},
+ {"i":"cb227282","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.217&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;유지청구가 제기되었다고 하여 이사가 반드시 이에 응하여야 하는 의무가 생기는 것은 아니다. 이사는 선관주의의무에 따라 그 행위를 중지할 것인지 여부를 결정하여야 한다. 결국 의사표시로 이사에게 유지청구를 하는 것은 이사로 하여금 해당 행위에 대하여 다시 한 번 검토할 것을 요구하는 정도의 의미를 가진다. 이사가 유지청구를 무시하고 행위를 한 경우에도 해당 행위는 언제나 유효하다는 것이 다수설이다.&lt;/span&gt;\">","h":"<strong>효과</strong><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">유지청구만으로 이사에게 응할 의무가 생기지 않음, 선관주의의무에 따라 중지 여부 결정</span><span class=\"cs-sl cs-sb\">의사표시에 의한 유지청구는 재검토 요구의 의미</span><span class=\"cs-sl cs-sb\">무시하고 한 행위도 언제나 유효(다수설)</span>","k":"1bzozui"},
+ {"i":"cb227363","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"◇ 위법행위유지청구와 신주발행유지청구 비교 ◇ <span class=\"cs-exam\">변호 14, 모의 16 선택</span>","k":"1dwm0fz"},
+ {"i":"cx227378","o":"<table class=\"sub\">","b":[
+  {"i":"cx227378r0","o":"<tr>","b":[
+   {"i":"cx227378r0c0","o":"<th>","h":"","k":"45h"},
+   {"i":"cx227378r0c1","o":"<th>","h":"위법행위유지청구","k":"10e9hiw"},
+   {"i":"cx227378r0c2","o":"<th>","h":"신주발행유지청구","k":"10k7xzh"}
+  ]},
+  {"i":"cx227378r1","o":"<tr>","b":[
+   {"i":"cx227378r1c0","o":"<td>","h":"목적","k":"2mf7x"},
+   {"i":"cx227378r1c1","o":"<td>","h":"회사의 손해방지","k":"1srrpbk"},
+   {"i":"cx227378r1c2","o":"<td>","h":"주주의 손해방지","k":"1vt62s0"}
+  ]},
+  {"i":"cx227378r2","o":"<tr>","b":[
+   {"i":"cx227378r2c0","o":"<td>","h":"원인","k":"34ktp"},
+   {"i":"cx227378r2c1","o":"<td>","h":"이사의 법령, 정관위반","k":"77h5qk"},
+   {"i":"cx227378r2c2","o":"<td>","h":"회사의 법령, 정관위반, 현저하게 불공정","k":"pvf0u8"}
+  ]},
+  {"i":"cx227378r3","o":"<tr>","b":[
+   {"i":"cx227378r3c0","o":"<td>","h":"행사자","k":"2t9ths"},
+   {"i":"cx227378r3c1","o":"<td>","h":"감사, 감사위원회, 소수주주(1%)","k":"avjnto"},
+   {"i":"cx227378r3c2","o":"<td>","h":"단독주주","k":"763fl4"}
+  ]},
+  {"i":"cx227378r4","o":"<tr>","b":[
+   {"i":"cx227378r4c0","o":"<td>","h":"상대방","k":"2x0eod"},
+   {"i":"cx227378r4c1","o":"<td>","h":"이사","k":"34fvh"},
+   {"i":"cx227378r4c2","o":"<td>","h":"회사","k":"31m1x"}
+  ]}
+ ]},
+ {"i":"cg227489","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">핵심메모</span>","k":"lutphc"},
+ {"i":"ci227526","o":"<div class=\"cs-ans-in\">","h":"<span class=\"cs-hl\">위법행위유지청구권</span>","k":"1skwn04"},
+ {"i":"ci227542","o":"<div class=\"cs-ans-in\">","h":"㉠ 의의 : 이사가 법령 또는 정관에 위반한 행위를 하여 회사에 회복할 수 없는 손해가 생길 염려가 있는 경우, 이사에 대하여 행위를 유지할 것 청구. 공익권","k":"xzyzp"},
+ {"i":"ci227573","o":"<div class=\"cs-ans-in\">","h":"㉡ 요건 : 법령 또는 정관에 위반한 이사의 행위. 회사에 회복할 수 없는 손해가 생길 염려","k":"1l9jm22"},
+ {"i":"ci227589","o":"<div class=\"cs-ans-in\">","h":"㉢ 청구권자 : 발행주식총수의 1% 이상 주주. 감사, 감사위원회","k":"16wr3w2"},
+ {"i":"ci227605","o":"<div class=\"cs-ans-in\">","h":"㉣ 상대방 : 이사","k":"1ihmtn0"}
+]}
