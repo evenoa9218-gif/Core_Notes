@@ -232,7 +232,9 @@ Object.keys(MODS).forEach(mod => {
   mcRef[m5] = {};
   rows.forEach(([qid, q, , exp, topic, choices]) => {
     // 나가는 길 ⓐ 그 단원 주제의 문항(주제→단원 표) — 줄이 닿았는지와 상관없이 그 단원의 기출이다
-    topicUnits(mod, topic).forEach(uid => { const s0 = MODS[mod][0]; if (blockOf[s0] && UNITS[s0].some(u => u.uid === uid)) addOut(s0, uid, m5, qid, 10); });
+    // 주제가 굵은 모듈(형법·형소 — 한 주제에 단원이 열 몇 개, 표의 _coarse)은 주제만으로 그 단원의 기출이라 하지 않는다.
+    // 그런 모듈의 주제표는 「줄을 못 찾은 문항 → 단원」과 사건번호 가산에만 쓴다.
+    if (!(TOPIC._coarse || []).includes(mod)) topicUnits(mod, topic).forEach(uid => { const s0 = MODS[mod][0]; if (blockOf[s0] && UNITS[s0].some(u => u.uid === uid)) addOut(s0, uid, m5, qid, 10); });
     const part = {};                                           // 표시 → 그 선지·보기의 글(문제 쪽 + 해설 쪽)
     const put = (l, t) => { if (LAB.includes(l)) part[l] = (part[l] || '') + ' ' + t; };
     ((q || '').split('§')[1] || '').split('\n').forEach(ln => { const m = /^\s*([ㄱ-ㅇ])\s*[.．]\s*(.*)$/.exec(ln); if (m) put(m[1], m[2]); });
