@@ -1,6 +1,6 @@
 {"id":"형소003","t":"제척 사유","cat":"pro_01","lv":1,"tg":["下"],"b":[
  {"i":"1xga9l4","o":"<details class=\"cs-case\">","b":[
-  {"i":"whc6gc","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] 통역인의 제척(사실혼 배우자·증인 겸 통역)</strong></span>","k":"l050hp"},
+  {"i":"whc6gc","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] 통역인의 제척(사실혼 배우자·증인 겸 통역)</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"l050hp"},
   {"i":"1f1h0hq","o":"<div class=\"cs-case-in\">","b":[
    {"i":"r3uoms","o":"<div class=\"cs-fact\">","b":[
     {"i":"2hpm4s","o":"<div class=\"cs-callout\">","b":[
@@ -39,7 +39,7 @@
   {"i":"ukir07","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"해당여부 判例:","k":"q5qfip"},
   {"i":"6gv5c","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"<span class=\"cs-gbg\">[재심청구사건에서 재심대상이 되는 사건]</span> 전심 해당 <span class=\"cs-x\"><strong>(X)</strong></span> → 원심재판장이 재심대상판결 제1심에 관여했어도 제척·기피 원인 <span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1psj4cj"},
   {"i":"fxlbr2","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"<span class=\"cs-gbg\">[환송판결 전 원심에 관여한 재판관이 환송 후 원심재판관으로 관여]</span> 제척 <span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-exam\">【변16】</span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"b4is01"},
-  {"i":"rwe5ly","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"<span class=\"cs-gbg\">[상고심판결을 한 법관이 상고심 판결정정절차(§400)에 관여]</span> 제척 <span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"mw4yaw"},
+  {"i":"rwe5ly","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"<span class=\"cs-gbg\">[상고심판결을 한 법관이 상고심 판결정정절차(§400)에 관여]</span> 제척 <span class=\"cs-x\"><strong>(X)</strong></span>","k":"mw4yaw"},
   {"i":"1y8ofvz","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-sub\"><strong>전심재판의 기초되는 조사·심리에 관여</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"5k6q5m"},
   {"i":"1v6tu3w","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-def\"><strong>[전심재판의 '기초되는 조사·심리'] = 전심재판의 내용 형성에 사용될 자료의 수집·조사에 관여하여 그 결과가 전심재판의 사실인정 자료로 쓰여진 경우</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"6dbx1n"},
   {"i":"dfxt94","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"해당여부 判例:","k":"q5qfip"},
@@ -57,7 +57,7 @@
   {"i":"1to9cgm","o":"<div class=\"cs-h\">","h":"Ⅵ. 검사에 대한 제척·기피·회피","k":"1ebmiaf"},
   {"i":"1fmbjwt","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\"><strong>《검사에 대하여 제척·기피·회피 규정을 유추적용할 수 있는지 여부》</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"mj0vvw"},
   {"i":"cjxpz3","o":"<div class=\"cs-theory\">","b":[
-   {"i":"13mlk3f","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"학설: ① 긍정설 ② <span class=\"cs-green\"><strong>부정설</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1527pji"},
+   {"i":"13mlk3f","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"학설: ① 긍정설 ② <span class=\"cs-green\"><strong>부정설</strong></span>","k":"1527pji"},
    {"i":"hcg8ms","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-def\"><strong>[判例 부정설로 평가] 범죄의 피해자인 검사가 그 사건의 수사에 관여하거나, 압수·수색영장의 집행에 참여한 검사가 다시 수사에 관여하였다는 이유만으로 바로 그 수사가 위법하다고 볼 수 없음</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"19a5xks"},
    {"i":"l1itjl","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"검토: 현행법상 <span class=\"cs-u\">검사에 대한 제척 등 제도가 마련되어 있지 않음</span> → <span class=\"cs-green\"><strong>부정설 타당</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1jo59w2"}
   ]}

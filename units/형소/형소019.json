@@ -14,7 +14,7 @@
     {"i":"qdc8cu","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② ∴A는 민법상 행위능력 X이나 고소능력 O → 고소 유효<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"7hda9t"},
     {"i":"1hltqxr","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(2) [아버지 B의 고소취소의 유효 여부]</strong>","k":"faujmm"},
     {"i":"198o68n","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"① 고소대리 = 위임장·대리표시 불요하나 정당한 고소권자의 대리권 수여 증명 필요","k":"v0dyla"},
-    {"i":"1786j9s","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② A가 여전히 처벌 희망 → B에게 취소 대리권 수여 X, 설령 수여해도 B가 의사결정 X","k":"z4d5ne"},
+    {"i":"1786j9s","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② A가 여전히 처벌 희망 → B에게 취소 대리권 수여 X, 설령 수여해도 B가 의사결정 X<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"z4d5ne"},
     {"i":"meudr","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"③ ∴B의 합의서·탄원서는 고소취소 효력 X → 유죄판결<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1eaimuc"}
    ]}
   ]}
@@ -31,7 +31,7 @@
     {"i":"krgxxc","o":"<div class=\"cs-li\">","h":"<strong>모범답안</strong>","k":"8duxk4"},
     {"i":"ydyv1s","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(1)</strong>","k":"37462d"},
     {"i":"2454tr","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"① 고유권설, 독립대리권설. 판례: 고유권설. 무능력자 보호 특별규정 → 고유권설 타당<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"e22yu8"},
-    {"i":"l0jy1v","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② 고유권설 → B의 고소권은 A의 고소권 소멸 여부 무관 + 고소기간도 B가 범인을 안 날(2023. 4. 1.)부터 → B의 고소 적법<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"18g217x"},
+    {"i":"l0jy1v","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② 고유권설 → B의 고소권은 A의 고소권 소멸 여부 무관 + 고소기간도 B가 범인을 안 날(2023. 4. 1.)부터 → B의 고소 적법","k":"18g217x"},
     {"i":"4dn3b2","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"③ ∴유죄판결","k":"4faoev"},
     {"i":"1qihtoy","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(2)</strong> 고유권설 → A는 B의 고소 취소 X → A의 고소취소 효력 X → 유죄판결<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"9rbs6r"}
    ]}
@@ -134,7 +134,7 @@
   {"i":"1wjvyrv","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-fact-tag\">['원만히 합의되었으므로 어떤 민·형사상의 책임도 묻지 않겠다'는 취지의 합의서 제출]</span> 고소취소 <span class=\"cs-o\"><strong>(O)</strong></span><span class=\"cs-exam\">【변13】</span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"178wivl"},
   {"i":"rjposl","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-gbg\">['법대로 처벌해주기 바랍니다' 후 '정상을 참작해 주시면 감사하겠습니다'로 기재된 진술]</span> 법대로 처벌하되 관대한 처분을 바란다는 취지 → 처벌의사 철회 <span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-exam\">【모기24】</span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"g8wjgm"},
   {"i":"hlcoz7","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-gbg\">[민사사건에서 상호 고소를 모두 취하하는 조정이 성립되었으나 수사기관·제1심 법정에 제출하지 않은 경우]</span> 고소취소·처벌불원의사 표시 <span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-exam\">【변21·15】</span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1prj30x"},
-  {"i":"xczpmf","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\"><strong>《조건부 고소취소의 허용 여부》</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"8skqwt"},
+  {"i":"xczpmf","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-hl\"><strong>《조건부 고소취소의 허용 여부》</strong></span>","k":"8skqwt"},
   {"i":"hosk2i","o":"<div class=\"cs-theory\">","b":[
    {"i":"q9g7ui","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-def\"><strong>[判例 불허설] 개인의 내심적 조건부 의사표시는 허용되지 않음</strong></span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1ycoqae"},
    {"i":"hl6wx0","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"검토: <span class=\"cs-red\"><strong>소송절차의 형식적 확실성</strong></span> 고려 → <span class=\"cs-green\"><strong>불허설 타당</strong></span>","k":"1klwulk"}
