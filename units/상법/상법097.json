@@ -1,0 +1,111 @@
+{"id":"상법097","t":"Set 097 감사위원회","cat":"제3편 회사법","lv":1,"tg":["p.229-232"],"b":[
+ {"i":"ch239090","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 의의","k":"th62h7"},
+ {"i":"cb239108","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"회사는 정관으로 감사에 갈음하여 감사위원회를 설치할 수 있다(제415조의2 제1항). 감사위원회를 설치한 경우 감사를 둘 수 없다(제415조의2 제1항 단서).<span class=\"cs-exam\">변호 13 선택</span> 자산총액 2조 원 이상인 상장회사는 감사위원회를 설치해야 한다(제542조의11 제1항).","k":"z9nib"},
+ {"i":"ch239163","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 감사위원의 자격","k":"17rn57n"},
+ {"i":"cb239182","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 비상장회사의 감사위원회 : 비상장회사 감사위원의 자격에 대한 특별한 제한은 없다. 다만, 사외이사가 감사위원의 2/3 이상이어야 한다(제415조의2 제2항 단서).<span class=\"cs-exam\">변호 15, 23 선택</span>","k":"61tm6m"},
+ {"i":"cb239213","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.229&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;② 자산총액 2조 원 이상 상장회사의 감사위원회 : 자산총액 2조 원 이상인 상장회사는 감사위원 중 최소한 1명은 회계 또는 재무전문가이어야 하고, 감사위원회 대표는 독립이사이어야 한다(제542조의11 제2항). 상근감사의 결격사유는 독립이사가 아닌 감사위원에게도 적용된다(제542조의11 제1항, 제542조의10 제2항).&lt;/span&gt;\">","h":"<strong>② 자산총액 2조 원 이상 상장회사의 감사위원 자격</strong> <span class=\"cs-stat\">(제542조의11 · 제542조의10)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">1명 이상 회계·재무전문가, 대표는 독립이사<span class=\"cs-stat\">(제542조의11 제2항)</span></span><span class=\"cs-sl cs-sb\">상근감사 결격사유는 독립이사가 아닌 감사위원에게도 적용<span class=\"cs-stat\">(제542조의11 제1항, 제542조의10 제2항)</span></span>","k":"5lt6u5"},
+ {"i":"cb239275","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 자산총액 2조 원 미만 1천억 원 이상인 상장회사의 감사위원회 : 자산총액 2조 원 미만 1천억 원 이상인 회사가 감사위원회를 두는 경우에는 자산총액 2조 원 이상인 회사의 감사위원회만 가능하다(제542조의10 제1항 단서).<span class=\"cs-exam\">변호 15 선택</span>","k":"x7vrom"},
+ {"i":"cb239321","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"④ 자산총액 1천억 원 미만인 상장회사의 감사위원회 : 자산총액 1천억 원 미만인 상장회사는 비상장회사의 감사위원회(제415조의2)를 둘 수 있다.","k":"1k87gf5"},
+ {"i":"ch239361","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 비상장회사 감사위원의 선임과 해임","k":"1ger1xt"},
+ {"i":"cb239379","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.229&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;비상장회사 감사위원회는 3인 이상의 이사로 구성된다(제415조의2 제2항).&lt;span class=&quot;cs-exam&quot;&gt;변호 23 선택&lt;/span&gt; 비상장회사 감사위원의 선임은 이사회결의로 하고, 해임은 이사 총수의 3분의 2 이상의 이사회결의로 한다(제415조의2 제2항, 제3항).&lt;span class=&quot;cs-exam&quot;&gt;변호 13, 20, 26 선택&lt;/span&gt; 자산총액 1천억 원 미만인 상장회사는 비상장회사의 감사위원회가 적용되므로 이사회결의로 감사위원을 선임하고 이사 총수의 3분의 2 이상의 이사회결의로 감사위원을 해임한다.&lt;/span&gt;\">","h":"<strong>비상장회사 감사위원의 선임과 해임</strong> (제415조의2 · 변호 13, 20, 23, 26 선택)<span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">3인 이상의 이사로 구성(제415조의2 제2항)</span><span class=\"cs-sl cs-sb\">선임은 이사회결의, 해임은 이사 총수 3분의 2 이상의 이사회결의(제415조의2 제2항, 제3항)</span><span class=\"cs-sl cs-sb\">자산총액 1천억 원 미만 상장회사도 동일</span>","k":"1xrnrtf"},
+ {"i":"ch239464","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 대규모상장회사 감사위원의 선임과 해임","k":"1p2upb4"},
+ {"i":"ch239489","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 주주총회에 의한 감사위원의 선임","k":"1qbc9qj"},
+ {"i":"cb239497","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.229&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;대규모상장회사는 주주총회가 감사위원회위원을 선임한다(제542조의12 제1항).&lt;span class=&quot;cs-exam&quot;&gt;변호 23, 모의 13, 20, 21, 22 선택&lt;/span&gt; 회사가 전자적 방법으로 의결권을 행사할 수 있도록 한 경우에는 출석한 주주의 의결권의 과반수로써 감사위원회위원의 선임을 결의할 수 있다(제542조의12 제8항).&lt;span class=&quot;cs-exam&quot;&gt;모의 22 선택&lt;/span&gt; 대규모상장회사는 주주총회에서 이사를 선임한 후 선임된 이사 중에서 감사위원회위원을 선임하여야 한다(제542조의12 제2항).&lt;/span&gt;\">","h":"<strong>주주총회에 의한 감사위원의 선임</strong> <span class=\"cs-stat\">(제542조의12 · 변호 23, 모의 13, 20, 21, 22 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">대규모상장회사는 주주총회가 선임<span class=\"cs-stat\">(제542조의12 제1항)</span></span><span class=\"cs-sl cs-sb\">전자투표 허용 시 출석 의결권 과반수로 선임 가능<span class=\"cs-stat\">(제542조의12 제8항)</span></span><span class=\"cs-sl cs-sb\">이사를 선임한 후 선임된 이사 중에서 감사위원 선임<span class=\"cs-stat\">(제542조의12 제2항)</span></span>","k":"1ek86ga"},
+ {"i":"ch239589","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 분리선임","k":"5qdc7p"},
+ {"i":"cb239606","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.229&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;대규모상장회사의 감사위원회위원 중 2명은⁵⁾ 주주총회 결의로 다른 이사들과 분리하여 감사위원회위원이 되는 이사로 선임하여야 한다(제542조의12 제2항).&lt;span class=&quot;cs-exam&quot;&gt;변호 22, 모의 21, 22, 23 선택&lt;/span&gt; 이사들과 분리하여 선임하는 감사위원회위원이 되는 이사의 수는 정관에서 3명 이상으로 정할 수 있으며, 정관으로 정한 경우에는 그 인원으로 한다(제542조의12 제2항).&lt;/span&gt;\">","h":"<strong>분리선임</strong> <span class=\"cs-stat\">(제542조의12 · 변호 22, 모의 21, 22, 23 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">감사위원 중 2명</span>은 주주총회 결의로 다른 이사와 분리하여 감사위원이 되는 이사로 선임<span class=\"cs-stat\">(제542조의12 제2항)</span></span><span class=\"cs-sl cs-sb\">정관으로 3명 이상으로 정할 수 있음</span>","k":"1t9f4lg"},
+ {"i":"cb240592","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-stat\">각주 5)</span> 감사위원 중 1명을 주주총회 결의로 다른 이사들과 분리하여 감사위원회 위원이 되는 이사로 선임해야 한다는 종전 조항이 2명으로 개정되었다. 위 개정 내용은 2026년 9월 10일부터 적용된다.","k":"1je3878"},
+ {"i":"ch240092","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 감사위원회 위원의 해임","k":"15h7ae8"},
+ {"i":"cb240110","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"감사위원회위원은 주주총회의 특별결의로 해임할 수 있다. 이 경우 분리하여 선임된 감사위원회위원은 이사와 감사위원회위원의 지위를 모두 상실한다(제542조의12 제3항).<span class=\"cs-exam\">변호 26, 모의 23 선택</span>","k":"12rswga"},
+ {"i":"ch240160","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"4. 의결권의 제한","k":"y75fs3"},
+ {"i":"cb240177","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.230&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;대규모상장회사의 감사위원회위원을 선임 또는 해임할 때에는 의결권 없는 주식을 제외한 발행주식총수의 3%를 초과하는 수의 주식을 가진 주주는 그 초과하는 주식에 관하여 의결권을 행사하지 못한다(제542조의12 제4항).&lt;span class=&quot;cs-exam&quot;&gt;변호 23, 모의 22 선택&lt;/span&gt; 정관에서 더 낮은 주식 보유비율을 정할 수 있으며, 정관에서 더 낮은 주식 보유비율을 정한 경우에는 그 비율로 한다(제542조의12 제4항). 최대주주인 경우 (독립이사인지 여부를 불문하고) 감사위원회위원을 선임 또는 해임할 때에 그의 특수관계인 등이 소유하는 주식을 합산한다(제542조의12 제4항).⁶⁾&lt;/span&gt;\">","h":"<strong>의결권의 제한</strong> <span class=\"cs-stat\">(제542조의12 · 변호 23, 모의 22 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">대규모상장회사 감사위원 선임·해임 시 3% 초과 주식 의결권 행사 불가, 정관으로 더 낮은 비율 가능<span class=\"cs-stat\">(제542조의12 제4항)</span></span><span class=\"cs-sl cs-sb\"><span class=\"cs-hl\">최대주주는 독립이사 여부를 불문하고 특수관계인 등 소유 주식 합산</span><span class=\"cs-stat\">(제542조의12 제4항)</span></span>","k":"2z4shk"},
+ {"i":"cb240614","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-stat\">각주 6)</span> 사외이사가 아닌 감사위원을 선임할 때에만 적용되었던 최대주주 및 특수관계인 합산 3% 제한이 모든 감사위원의 선임 및 해임의 경우로 확대되었다. 해당 개정 규정은 2026년 7월 23일부터 시행된다.","k":"7tik2x"},
+ {"i":"ch240274","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"5. 자산총액 2조 원 미만 1천억 원 이상인 상장회사의 감사위원 선임","k":"1220975"},
+ {"i":"cb240292","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"자산총액 2조 원 미만 1천억 원 이상인 회사가 감사위원회를 두는 경우에는 자산총액 2조원 이상인 회사의 감사위원회만 가능하므로(제542조의10 제1항 단서)<span class=\"cs-exam\">변호 15, 모의 22 선택</span> 대규모 상장회사의 내용이 동일하게 적용된다.","k":"vtd1wd"},
+ {"i":"ch240346","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅴ. 감사 관련 규정의 준용(감사위원회의 운영, 권한, 의무와 책임)","k":"qylzsm"},
+ {"i":"cb240365","o":"<div class=\"cs-li cs-sum\" style=\"margin-left:0px\" data-orig=\"&lt;span class=&quot;cs-stat&quot;&gt;p.230&lt;/span&gt;&lt;span class=&quot;o-p&quot;&gt;감사위원회의 소집과 결의방법 등은 상법상 위원회에 관한 규정이 적용된다(제393조의2 제4항, 제5항). 따라서 감사위원회를 소집하기 위해서는 회일을 정하고 그 1주일 전에 각 위원에게 통지를 발송하여야 하는데, 감사위원 전원의 동의가 있으면 이러한 절차 없이 언제든지 회의할 수 있다(제393조의2 제5항, 제390조).&lt;span class=&quot;cs-exam&quot;&gt;변호 20 선택&lt;/span&gt; 감사위원회는 그 결의로 위원회를 대표할 자를 선정해야 한다(제415조의2 제4항). 이 경우 수인의 위원이 공동으로 위원회를 대표할 것을 정할 수 있다(제415조의2 제4항). 자산총액 2조원 이상 상장회사 감사위원회 대표위원은 독립이사이어야 한다(제542조의11 제2항). 감사위원회가 결의한 사항에 대해서는 이사회가 다시 결의할 수 없다(제415조의2 제6항, 제393조의2 제4항 후단).&lt;span class=&quot;cs-exam&quot;&gt;변호 15, 모의 25 선택&lt;/span&gt; 상법은 감사의 권한에 관한 조항을 감사위원회에 준용하고 있다(제415조의2 제7항).&lt;span class=&quot;cs-exam&quot;&gt;모의 24 선택&lt;/span&gt; 상법은 감사의 의무와 책임에 관한 조항을 감사위원회에 준용하고 있다(제415조의2 제7항). 따라서 감사위원회는 감사와 동일한 의무와 책임을 부담한다. 다만 임기 중 해임시 손해배상청구에 관한 조항(제415조, 제385조)은 준용되지 않는다.&lt;/span&gt;\">","h":"<strong>감사 관련 규정의 준용</strong> <span class=\"cs-stat\">(제393조의2 · 제390조 · 제415조의2 · 제542조의11 · 제415조 · 제385조 · 변호 15, 20, 모의 24, 25 선택)</span><span class=\"cs-ob\"></span><span class=\"cs-sl cs-sb\">소집·결의방법은 위원회 규정 적용(제393조의2 제4항, 제5항)</span><span class=\"cs-sl cs-sb\">회일 1주일 전 통지, 전원 동의 시 절차 없이 회의(제393조의2 제5항, 제390조)</span><span class=\"cs-sl cs-sb\">결의로 대표자 선정, 공동대표 가능(제415조의2 제4항), 2조원 이상 상장회사 대표위원은 독립이사<span class=\"cs-stat\">(제542조의11 제2항)</span></span><span class=\"cs-sl cs-sb\">감사위원회 결의는 이사회가 재결의 불가(제415조의2 제6항, 제393조의2 제4항 후단)</span><span class=\"cs-sl cs-sb\">감사의 권한·의무·책임 조항 준용(제415조의2 제7항), 단 해임 시 손해배상 조항(제415조, 제385조)은 미준용</span>","k":"tvb60j"},
+ {"i":"ch241054","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅵ. 회사별 감사 또는 감사위원회","k":"raz7fa"},
+ {"i":"cx241076","o":"<table class=\"sub\">","b":[
+  {"i":"cx241076r0","o":"<tr>","b":[
+   {"i":"cx241076r0c0","o":"<th>","h":"","k":"45h"},
+   {"i":"cx241076r0c1","o":"<th>","h":"비상근감사","k":"1s4otc0"},
+   {"i":"cx241076r0c2","o":"<th>","h":"상근감사","k":"p8ow4k"},
+   {"i":"cx241076r0c3","o":"<th>","h":"비상장회사 감사위원회","k":"1ta96dd"},
+   {"i":"cx241076r0c4","o":"<th>","h":"대규모상장회사 감사위원회","k":"1s3asx"}
+  ]},
+  {"i":"cx241076r1","o":"<tr>","b":[
+   {"i":"cx241076r1c0","o":"<td>","h":"비상장회사","k":"1rxik1x"},
+   {"i":"cx241076r1c1","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx241076r1c2","o":"<td>","h":"","k":"45h"},
+   {"i":"cx241076r1c3","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx241076r1c4","o":"<td>","h":"","k":"45h"}
+  ]},
+  {"i":"cx241076r2","o":"<tr>","b":[
+   {"i":"cx241076r2c0","o":"<td>","h":"1천억 미만 상장회사","k":"1rwi625"},
+   {"i":"cx241076r2c1","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx241076r2c2","o":"<td>","h":"","k":"45h"},
+   {"i":"cx241076r2c3","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx241076r2c4","o":"<td>","h":"","k":"45h"}
+  ]},
+  {"i":"cx241076r3","o":"<tr>","b":[
+   {"i":"cx241076r3c0","o":"<td>","h":"1천억 이상 상장회사","k":"9wwgks"},
+   {"i":"cx241076r3c1","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx241076r3c2","o":"<td>","h":"○","k":"3lny"},
+   {"i":"cx241076r3c3","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx241076r3c4","o":"<td>","h":"○","k":"3lny"}
+  ]},
+  {"i":"cx241076r4","o":"<tr>","b":[
+   {"i":"cx241076r4c0","o":"<td>","h":"2조원 이상 상장회사","k":"1v816xy"},
+   {"i":"cx241076r4c1","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx241076r4c2","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx241076r4c3","o":"<td>","h":"×","k":"3sz6"},
+   {"i":"cx241076r4c4","o":"<td>","h":"○","k":"3lny"}
+  ]}
+ ]},
+ {"i":"cx241205","o":"<table class=\"sub\">","b":[
+  {"i":"cx241205r0","o":"<tr>","b":[
+   {"i":"cx241205r0c0","o":"<th>","h":"","k":"45h"},
+   {"i":"cx241205r0c1","o":"<th>","h":"구성","k":"2q8rc"},
+   {"i":"cx241205r0c2","o":"<th>","h":"선임","k":"36ug1"},
+   {"i":"cx241205r0c3","o":"<th>","h":"해임","k":"32lpx"}
+  ]},
+  {"i":"cx241205r1","o":"<tr>","b":[
+   {"i":"cx241205r1c0","o":"<td>","h":"비상장회사 감사위원회","k":"1ta96dd"},
+   {"i":"cx241205r1c1","o":"<td>","h":"3인 이상 이사, 사외이사 2/3 이상","k":"1rsvx20"},
+   {"i":"cx241205r1c2","o":"<td>","h":"이사회결의","k":"1r6f389"},
+   {"i":"cx241205r1c3","o":"<td>","h":"이사 2/3 이상 이사회결의","k":"1w99u9m"}
+  ]},
+  {"i":"cx241205r2","o":"<tr>","b":[
+   {"i":"cx241205r2c0","o":"<td>","h":"대규모상장회사 감사위원회","k":"1s3asx"},
+   {"i":"cx241205r2c1","o":"<td>","h":"회계·재무전문가 1인 이상, 독립이사대표위원","k":"1ag3buu"},
+   {"i":"cx241205r2c2","o":"<td>","h":"주주총회 결의, 감사위원 2인 분리선임","k":"1qwhq1q"},
+   {"i":"cx241205r2c3","o":"<td>","h":"주주총회 특별결의","k":"1finon5"}
+  ]}
+ ]},
+ {"i":"cg241307","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\">핵심메모</span>","k":"lutphc"},
+ {"i":"ci241344","o":"<div class=\"cs-ans-in\">","h":"<span class=\"cs-hl\">감사위원회</span>","k":"a6w1a9"},
+ {"i":"ci241364","o":"<div class=\"cs-ans-in\">","h":"<b>1. 의의</b>","k":"yi62be"},
+ {"i":"ci241379","o":"<div class=\"cs-ans-in\">","h":"㉠ 회사는 정관이 정한 바에 따라 감사에 갈음하여 감사위원회를 설치 가능","k":"kniwss"},
+ {"i":"ci241396","o":"<div class=\"cs-ans-in\">","h":"㉡ 감사위원회를 설치한 경우 감사를 둘 수 없음","k":"7mj3jv"},
+ {"i":"ci241411","o":"<div class=\"cs-ans-in\">","h":"㉢ 자산총액 2조 원 이상인 상장회사는 감사를 둘 수 없고 감사위원회를 설치해야 함","k":"vgrct2"},
+ {"i":"ci241431","o":"<div class=\"cs-ans-in\">","h":"<b><span class=\"cs-hl\">2. 비상장회사 감사위원의 선임과 해임</span></b>","k":"vvbry9"},
+ {"i":"ci241448","o":"<div class=\"cs-ans-in\">","h":"㉠ 선임 : 이사회 보통결의","k":"73uvza"},
+ {"i":"ci241463","o":"<div class=\"cs-ans-in\">","h":"㉡ <span class=\"cs-hl\">해임 :</span> 이사 총수의 3분의 2 이상 이사회결의","k":"1uewulb"},
+ {"i":"ci241483","o":"<div class=\"cs-ans-in\">","h":"<b><span class=\"cs-hl\">3. 자산총액 2조 원 이상 상장회사 감사위원회</span></b>","k":"mhns3n"},
+ {"i":"ci241499","o":"<div class=\"cs-ans-in\">","h":"㉠ 감사위원회를 반드시 설치해야 함","k":"sm0n6h"},
+ {"i":"ci241515","o":"<div class=\"cs-ans-in\">","h":"㉡ 상장회사 감사위원회는 3명 이상 이사로 구성, 독립이사가 위원의 3분의 2 이상","k":"i9ijfm"},
+ {"i":"ci241531","o":"<div class=\"cs-ans-in\">","h":"㉢ 대규모상장회사 감사위원 중 1명 이상은 회계 또는 재무전문가","k":"1fymsfb"},
+ {"i":"ci241548","o":"<div class=\"cs-ans-in\">","h":"㉣ 독립이사가 감사위원회 대표","k":"13b96ny"},
+ {"i":"ci241564","o":"<div class=\"cs-ans-in\">","h":"㉤ 주주총회가 감사위원 선임, 주주총회 특별결의로 해임","k":"1le6xyw"},
+ {"i":"ci241580","o":"<div class=\"cs-ans-in\">","h":"㉥ 감사위원회위원 중 2명은 다른 이사와 분리하여 감사위원회위원이 되는 이사로 선임해야 함","k":"e5z1dy"},
+ {"i":"ci241596","o":"<div class=\"cs-ans-in\">","h":"㉦ 감사위원회위원 해임의 경우, 분리 선임된 감사위원회위원은 이사와 감사위원회위원 지위 모두 상실","k":"1rbqxij"},
+ {"i":"ci242060","o":"<div class=\"cs-ans-in\">","h":"㉧ 분리 선임되는 감사위원의 수는 정관에서 3명 이상으로 규정 가능","k":"p8jc2w"},
+ {"i":"ci242079","o":"<div class=\"cs-ans-in\">","h":"<b>4. <span class=\"cs-hl\">감사위원회의 대표권</span></b>","k":"9bkcb7"},
+ {"i":"ci242096","o":"<div class=\"cs-ans-in\">","h":"㉠ 감사위원회가 설치되어 있는 경우 감사위원회가 회사 대표","k":"fjpbh4"},
+ {"i":"ci242112","o":"<div class=\"cs-ans-in\">","h":"㉡ 감사위원회 위원이 소 당사자 → 감사위원회 또는 이사가 법원에 대표자 선임 신청","k":"30tgpf"},
+ {"i":"ci242132","o":"<div class=\"cs-ans-in\">","h":"<b>5. <span class=\"cs-hl\">감사와 감사위원회의 자회사 조사권</span></b>","k":"1wz4da"},
+ {"i":"ci242148","o":"<div class=\"cs-ans-in\">","h":"㉠ 모회사 감사는 직무수행에 필요한 경우 자회사에 영업보고 요구 가능, 모회사 감사는 자회사가 지체 없이 보고하지 아니하거나 보고내용을 확인할 필요가 있는 경우 자회사 업무와 재산 조사 가능","k":"pmau5u"},
+ {"i":"ci242194","o":"<div class=\"cs-ans-in\">","h":"㉡ 감사의 권한은 감사위원회에 준용됨","k":"gj0uhx"},
+ {"i":"ci242213","o":"<div class=\"cs-ans-in\">","h":"<b><span class=\"cs-hl\">6. 감사위원회의 운영</span></b>","k":"1a4qvbo"},
+ {"i":"ci242230","o":"<div class=\"cs-ans-in\">","h":"㉠ 감사위원회 소집과 결의방법은 위원회 규정 적용","k":"51tvwt"},
+ {"i":"ci242246","o":"<div class=\"cs-ans-in\">","h":"㉡ 감사위원회 소집은 회일 1주일 전 위원에게 통지 발송, 감사위원 전원 동의로 절차 없이 회의 가능","k":"1f4wk6u"}
+]}
