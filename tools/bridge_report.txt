@@ -59,8 +59,8 @@
 
 사례형 쟁점 → 암기장 줄   (표시 줄 = 그 회차 표시가 달린 줄에서 찾음 · 이름 = 영역 전체에서 쟁점 이름으로 찾음)
 과목      쟁점   이름    회차   표시 달린 회차   쟁점(회차별)   표시 줄   닿음
-민사법       480    232     506          27          2475        14    2130  86%
+민사법       480    216     506          27          2475        14    2060  83%
 형사법       550    236      57          56           819        93     446  54%
 공법        424    228      57          54           727        63     485  67%
 
-O·X 해설 사건번호 660건 · 파일 br_채권총론.json 15KB · br_물권법.json 18KB · br_채권각론.json 12KB · br_민법총칙.json 9KB · br_형법총론.json 25KB · br_형법각론.json 48KB · br_형사소송법.json 41KB · br_민사소송법.json 25KB · br_헌법.json 80KB · br_행정법총론.json 95KB · br_행정법각론.json 14KB · br_민법총칙5지.json 20KB · br_물권법5지.json 31KB · br_채권총론5지.json 29KB · br_채권각론5지.json 21KB · br_민사소송법5지.json 48KB · br_형법총론5지.json 36KB · br_형법각론5지.json 50KB · br_형사소송법5지.json 46KB · br_헌법5지.json 72KB · br_행정법총론5지.json 89KB · br_행정법각론5지.json 13KB · br_index.json 0KB · data-bridge.js 131KB · br_issues.json 41KB
+O·X 해설 사건번호 660건 · 파일 br_채권총론.json 15KB · br_물권법.json 18KB · br_채권각론.json 12KB · br_민법총칙.json 9KB · br_형법총론.json 25KB · br_형법각론.json 48KB · br_형사소송법.json 41KB · br_민사소송법.json 25KB · br_헌법.json 80KB · br_행정법총론.json 95KB · br_행정법각론.json 14KB · br_민법총칙5지.json 20KB · br_물권법5지.json 31KB · br_채권총론5지.json 29KB · br_채권각론5지.json 21KB · br_민사소송법5지.json 48KB · br_형법총론5지.json 36KB · br_형법각론5지.json 50KB · br_형사소송법5지.json 46KB · br_헌법5지.json 72KB · br_행정법총론5지.json 89KB · br_행정법각론5지.json 13KB · br_index.json 0KB · data-bridge.js 131KB · br_issues.json 40KB

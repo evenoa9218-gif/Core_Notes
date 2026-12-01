@@ -96,7 +96,7 @@ SUBS.forEach(s => {
     ((html || '').match(BLOCK_RE) || []).forEach(blk => {
       const bid = (/^<div[^>]*data-i="([^"]+)"/.exec(blk) || [])[1];
       if (!bid) return;
-      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), orig: stripTags(ORIG[bid] || decAttr((/^<div[^>]*data-orig="([^"]*)"/.exec(blk) || [])[1])) };   // 원문: 따로 받는 파일(data-orig-*.js) 또는 블록의 data-orig 속성(강성민)
+      const text = stripTags(blk), b = { uid, bid, text, title, head: /^<div class="cs-h/.test(blk), link: /href="[^"]*(?:CASE_Practice|RECORD_Practice|MCQ)[/]/.test(blk), orig: stripTags(ORIG[bid] || decAttr((/^<div[^>]*data-orig="([^"]*)"/.exec(blk) || [])[1])) };   // 원문: 따로 받는 파일(data-orig-*.js) 또는 블록의 data-orig 속성(강성민)
       { const nc = casesOf(b.orig).size; if (nc >= 10 && b.orig.length / nc < 60) b.orig = ''; }   // 책 끝의 판례색인이 붙은 블록 — 사건번호 100여 개가 한 줄에 몰린다
       u.blocks.push(b); blockOf[s][uid + '|' + bid] = b;
       lineOf[s][uid + '|' + keyOf(text)] = b;
@@ -288,7 +288,10 @@ Object.keys(TRACK).forEach(track => {
     const names = namesOf(is); if (!names.length) return;
     for (const { si, rows } of pool) {
       const hits = [];
-      rows.forEach(({ b, t }) => { if (t.length > 400) return; const n = names.find(x => t.includes(x)); if (n) hits.push([b, (b.head ? 2 : 0) + n.length / Math.max(t.length, 1)]); });
+      // 기출 연결 줄(「박승수 69 — 채권자대위권 (10점)」)은 공부할 줄이 아니다 — 뺀다. 단원 제목이 쟁점 이름과 맞으면(채권자대위권 ↔ 단원 「채권자대위권」) 그 단원을 먼저 본다.
+      rows.forEach(({ b, t }) => { if (t.length > 400 || b.link) return; const n = names.find(x => t.includes(x)); if (!n) return;
+        const ut = norm(b.title || ''), own = ut.length >= 3 && names.some(x => x.includes(ut) || ut.includes(x));
+        hits.push([b, (own ? 4 : 0) + (b.head ? 2 : 0) + n.length / Math.max(t.length, 1)]); });
       if (hits.length) { issueRef['*'][is.id] = hits.sort((a, b) => b[1] - a[1]).slice(0, 2).map(([b]) => refOf(si, b)).join(';'); st.glob++; break; }
     }
   });
