@@ -275,6 +275,13 @@ function makePool(docs) {
   };
 }
 const scoreAll = (note, docs) => makePool(docs).score(note);
+// 조문(「제385조」「제530조의9」)·대법원 사건번호(「96다13767」). 「상법 제」「법 제」 등 앞말은 보지 않는다.
+const citesOf = t => {
+  const out = new Set();
+  for (const m of (t || '').matchAll(/제\s?(\d{1,4})\s?조(?:\s?의\s?(\d{1,2}))?/g)) out.add('조' + m[1] + (m[2] ? '-' + m[2] : ''));
+  for (const m of (t || '').matchAll(/(\d{2,4})\s?([다마그도두카스])\s?(\d{2,6})/g)) out.add(m[1] + m[2] + m[3]);
+  return out;
+};
 
 // 문제문을 문(group)별로 나눈다. 사이트의 injectCaseLabels 는 사례 경계 수와 문 수가 다르면 포기하는데
 // (민사법은 「추가적 사실관계」가 끼어 20/25가 그랬다), 문마다 배점 합이 있으므로 「(15점)」을
@@ -777,7 +784,25 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
                 const f = gs.filter(x => x.g.points === l.points);
                 if (f.length) { gs = f; pinned = f.length === 1; }
               }
-              const sc = scoreAll(note, gs.map(x => x.asks.map(a => a.ask).join(' ') + ' ' + x.problem + ' ' + x.answer));
+              const docs = gs.map(x => x.asks.map(a => a.ask).join(' ') + ' ' + x.problem + ' ' + x.answer);
+              const sc = scoreAll(note, docs);
+              // 상법 「모의 22 사례」처럼 차수가 없으면 1·2·3차 제3문이 다 후보다. 글자쌍만으로는 셋이 비슷하게
+              // 나오는 일이 많아(1·2위 차이 0.05 미만이 절반) 그 줄의 조문·판례번호가 해설에 인용됐는지를 더한다.
+              // 책은 「(제385조 · 96다13767 · 모의 17 사례)」처럼 근거를 표시 옆에 적고, 모범답안도 조문·판례를 인용한다.
+              if (S.scheme === '상법' && l.kind === '모의' && !l.round) {
+                const cites = citesOf(text + ' ' + note);
+                if (cites.size) docs.forEach((d, i) => {
+                  const dc = citesOf(d);
+                  const hit = [...cites].filter(c => dc.has(c)).length;
+                  sc[i] += 0.3 * hit / cites.size;
+                });
+                // 줄 머리(「Ⅳ. 재산인수」「결의부존재사유」)는 설문 물음과 바로 맞댄다 — 해설 전문에 섞으면 묻힌다
+                const head = text.replace(LABEL_RE, ' ').replace(/\([^()]*\)/g, ' ').replace(/^[\sⅠ-Ⅻ\d.()①-⑳가-하]{0,4}[.)]\s*/, '').trim().slice(0, 40);
+                if (head.replace(/\s/g, '').length >= 3) {
+                  const ak = scoreAll(head, gs.map(x => x.asks.map(a => a.ask).join(' ')));
+                  ak.forEach((v, i) => { sc[i] += 0.3 * v; });
+                }
+              }
               gs.forEach((x, i) => cands.push({ t, id, ex, x, score: pinned ? 1 : sc[i], pinned, byPt: !l.group && !!l.points }));
             } else {
               const ep = recordExcerpt(id, ex, note);
