@@ -3673,7 +3673,8 @@ class Component extends DCLogic {
   componentDidUpdate() {
     this.timedSync();
     // 교재가 여럿인 과목은 속 과목 이름(행정법강성민)이 아니라 칩 이름(행정법)을 쓴다
-    const t = brandOf(this.state.track, this.state.subject) + ' — 변호사시험 '
+    const t = this.state.view === 'home' ? '암기장 — 변호사시험 전 과목'
+      : brandOf(this.state.track, this.state.subject) + ' — 변호사시험 '
       + (BOOK_OF[this.state.subject] || this.state.subject);
     if (document.title !== t) document.title = t;
     const now = this.navSnap(this.state);
@@ -4983,7 +4984,9 @@ class Component extends DCLogic {
       marksMoreLabel: st.marksOpen ? '접기 ▴' : '더보기 ' + marksMore.length + ' ▾',
       toggleMarksMore: () => this.setState(s2 => ({ marksOpen: !s2.marksOpen })),
       myMarks, hasMyMarks: myMarks.length > 0,
-      brand: brandOf(st.track, st.subject), brandSub: '변호사시험 ' + st.subject,
+      // 첫 화면은 전 과목 진도라 마지막에 연 과목 이름(BB Mastery·형법)을 달면 안 된다
+      brand: st.view === 'home' ? '암기장' : brandOf(st.track, st.subject),
+      brandSub: st.view === 'home' ? '변호사시험 전 과목' : '변호사시험 ' + st.subject,
       themeIcon: st.dark ? '☀' : '☾',
       themeLabel: st.dark ? '밝은 화면으로' : '어두운 화면으로',
       crumb: st.track + ' · ' + chipNow, subjectName: chipNow,
