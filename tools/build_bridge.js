@@ -329,6 +329,16 @@ const outPlain = {};
 Object.keys(out).forEach(s => { outPlain[s] = {}; Object.keys(out[s]).forEach(u => { outPlain[s][u] = {}; Object.keys(out[s][u]).forEach(m => (outPlain[s][u][m] = [...out[s][u][m]].map((x, i) => [x[0], x[1], i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, OUT_MAX).map(x => x[0]))); }); });
 write(path.join(ROOT, 'data-bridge.js'), '// tools/build_bridge.js 로 만든다 — 손으로 고치지 말 것\n// { 과목: { 단원: { "<모듈>5지": [문항 id] } } } — 그 단원의 줄이 선지로 나온 기출 5지\nwindow.BRIDGE_OUT = ' + JSON.stringify(outPlain) + ';\n');
 write(path.join(CASE, 'data', 'br_issues.json'), JSON.stringify(Object.assign({ subs: SUBS }, issueRef)));
+// 기록형 앱도 첨삭의 「놓친 것」을 암기장 줄로 보낸다 — 쟁점 id 가 사례형과 같은 표라 공통 칸(*)을 그대로 쓴다.
+// 기록형 쟁점 표에 있는 id 만 추려 싣는다(회차별 칸은 없다 — 암기장의 기출 표시는 사례형 회차에만 달려 있다).
+const RECORD = path.join(CASE, '..', 'RECORD');
+if (fs.existsSync(path.join(RECORD, 'data'))) {
+  const star = {};
+  Object.keys(TRACK).forEach(track => { const fi = path.join(RECORD, 'data', 'issues_' + track + '.json'); if (!fs.existsSync(fi)) return;
+    (readJson(fi).issues || []).forEach(i => { if (issueRef['*'][i.id]) star[i.id] = issueRef['*'][i.id]; }); });
+  write(path.join(RECORD, 'data', 'br_issues.json'), JSON.stringify({ subs: SUBS, '*': star }));
+  console.log('기록형 쟁점 → 줄', Object.keys(star).length, '칸 · RECORD/data/br_issues.json');
+}
 
 const pct = (a, b) => (b ? Math.round(a * 100 / b) : 0) + '%';
 const lines = ['선택형 문항 → 암기장 줄   (연결표 = 기출 표시 · 사건 = 사건번호(본문·원문 펼침·O·X 해설) · 손 = 손 판정표)', '모듈            문항   연결표   사건     손   닿음'];
