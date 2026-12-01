@@ -14,7 +14,7 @@
 //                      사례·기록은 접두사로 적는다: 변사N(변시 사례) 변기N(변시 기록) 모사N·모기N(모의).
 //                      「변25·23」 처럼 한 표시에 여러 해가 묶인다.
 //   상법(공태용)     — 「변호 12, 15, 모의 24 선택」「변호 15 사례」. 번호가 **연도**, 변호·모의가 한 표시에 섞인다.
-//                      표시 한 덩어리가 칩 하나다. 선택형은 해마다 가장 가까운 지문 하나(MCQ 「상법 기말대비」 OX),
+//                      표시 한 덩어리가 칩 하나다. 선택형은 해마다 가장 가까운 지문 하나(MCQ 「상법 전체」 OX),
 //                      사례형은 민사법 제3문. 맞출 글은 **그 해 표시가 붙은 문장**이다(commNote).
 //   민소·최판        — 본문에 기출 표시가 하나도 없다. 돌려도 0건이다(그래도 돌려 둔다 — 생기면 바로 붙는다).
 //
@@ -66,10 +66,10 @@ const SUBJECTS = {
   민소: { app: '민사소송법', file: 'data-minso.js', key: 'MINSO_UNITS', track: '민사법', scheme: '회차' },
   최판: { app: '최신판례', file: 'data-choipan.js', key: 'CHOIPAN_UNITS', track: '민사법', scheme: '회차' },
   // 공태용 상법의 맥 — 「변호 12, 15, 모의 24 선택」「변호 15 사례」. 번호가 **연도**(변호 12 = 2012년 = 1회)이고
-  // 변호·모의가 한 표시에 섞인다. 선택형은 MCQ 「상법 기말대비」 OX(변시 1~15회·모의 2024~2026, 회차가 적혀 있다)에서
+  // 변호·모의가 한 표시에 섞인다. 선택형은 MCQ 「상법 전체」 OX(변시 1~15회·모의 2013~2026, 회차가 적혀 있다 — 2015 모의는 정답표가 없어 빠짐)에서
   // 해마다 가장 가까운 지문을 고른다. 변시·모의 민사법 사례형의 상법은 늘 제3문이다(group).
   상법: { app: '상법', file: 'data-comm.js', key: 'COMM_UNITS', track: '민사법', scheme: '상법',
-    mcqFin: '상법기말OX', group: /^제3문/ },
+    mcqFin: '상법전체OX', group: /^제3문/ },
 };
 const slugOf = subj => SUBJECTS[subj].file.replace(/^data-|\.js$/g, '');
 // 변시 N 회 = 2011+N 년 1월. 거꾸로 연도 → 회차.
@@ -494,7 +494,7 @@ function yearPool(subj, year, kind) {
   return (P.byYear[k] = { idx, pool: idx.length ? makePool(idx.map(([it]) => it.q + ' ' + (it.why || ''))) : null });
 }
 
-// 상법 기말대비 OX — 회차(변01·모24-1)가 문항마다 적혀 있어 해로 바로 좁힌다
+// 상법 전체 OX — 회차(변01·모24-1)가 문항마다 적혀 있어 해로 바로 좁힌다
 const FIN_POOL = {};
 function finItems(subj) {
   const S = SUBJECTS[subj];
@@ -508,7 +508,7 @@ function finItems(subj) {
     const y = b ? +b[1] + 11 : +mo[1];
     const mun = (/-(\d+)\./.exec(no) || [])[1];
     const topic = (b ? '제' + +b[1] + '회 변시(' + (2000 + y) + ')' : (2000 + y) + '년 ' + ['', '6월', '8월', '10월'][+mo[2]] + ' 모의') + (mun ? ' 문' + mun : '');
-    items.push({ mod: '상법 기말대비', no, q, ans, why, topic, kind, y });
+    items.push({ mod: '상법 전체', no, q, ans, why, topic, kind, y });
   });
   return (FIN_POOL[subj] = { items, byYear: {} });
 }
