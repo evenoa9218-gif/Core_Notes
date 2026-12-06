@@ -1,6 +1,6 @@
 {"id":"개인009","t":"협박죄 등","cat":"gak_자유","lv":1,"tg":["A급","모사25","모사15","변기17"],"b":[
  {"i":"lediin","o":"<details class=\"cs-case\">","b":[
-  {"i":"y4elt8","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE] 회사 내부비리 고발 협박·제3자(법인)에 대한 해악 고지</strong></span></span> <span class=\"cs-red\">(10)</span>","k":"ww0vt6"},
+  {"i":"y4elt8","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE] 회사 내부비리 고발 협박·제3자(법인)에 대한 해악 고지</strong></span></span> <span class=\"cs-red\">(10)</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"ww0vt6"},
   {"i":"hjx555","o":"<div class=\"cs-case-in\">","b":[
    {"i":"n0vx6r","o":"<div class=\"cs-fact\">","b":[
     {"i":"lozzv","o":"<div class=\"cs-callout\">","b":[
@@ -21,7 +21,7 @@
     {"i":"149vnm4","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(다) [협박죄의 기수시기]</strong><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1f5gopm"},
     {"i":"tpnfrw","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"① 상대방이 고지된 해악의 의미를 인식한 이상 현실적 공포심 여부 무관 → 기수<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"3l1kui"},
     {"i":"ly41rx","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"② 甲 = A에 대한 협박기수","k":"1vvjjxm"},
-    {"i":"1jeceb0","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [경찰관 P에게 A에 대한 해악을 고지한 행위]</strong></span> P가 공포심 일으킬 만큼 A와 밀접한 관계<span class=\"cs-x\"><strong>(X)</strong></span> → P에 대한 협박죄<span class=\"cs-x\"><strong>(X)</strong></span>","k":"o68k5i"},
+    {"i":"1jeceb0","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [경찰관 P에게 A에 대한 해악을 고지한 행위]</strong></span> P가 공포심 일으킬 만큼 A와 밀접한 관계<span class=\"cs-x\"><strong>(X)</strong></span> → P에 대한 협박죄<span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"o68k5i"},
     {"i":"og0e6f","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(4) [결론]</strong></span> 甲 = A에 대한 협박기수죄","k":"d0lg24"}
    ]}
   ]}

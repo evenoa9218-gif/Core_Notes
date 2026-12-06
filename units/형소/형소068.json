@@ -1,6 +1,6 @@
 {"id":"형소068","t":"공소시효 정지","cat":"pro_08","lv":1,"tg":["C급","上","변사22·15","모사17","변기24","모기19·16"],"b":[
  {"i":"lkd7ph","o":"<details class=\"cs-case\">","b":[
-  {"i":"3r0kzx","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] 공동정범 유죄확정·대향범 국외도피와 각 공소시효 만료</strong></span> <span class=\"cs-exam\">【변사22 변형】</span>","k":"nuc3q9"},
+  {"i":"3r0kzx","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] 공동정범 유죄확정·대향범 국외도피와 각 공소시효 만료</strong></span> <span class=\"cs-exam\">【변사22 변형】</span><span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"nuc3q9"},
   {"i":"dpovcj","o":"<div class=\"cs-case-in\">","b":[
    {"i":"1d180xl","o":"<div class=\"cs-fact\">","b":[
     {"i":"snzwxt","o":"<div class=\"cs-callout\">","b":[
@@ -21,7 +21,7 @@
     {"i":"myqq45","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"③ 乙에 대하여 2021. 8. 5. 공소제기·2022. 8. 5. 유죄 확정되었으나, <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§253②</strong></span></span>은 필요적 공범인 대향범 관계에는 적용 X(판례) → 丙에 대한 공소시효 정지 X<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1lffcmi"},
     {"i":"1dfzd0p","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"④ 乙의 국외도피도 공범 丙에게는 정지 X","k":"1mw9b0z"},
     {"i":"1fw3gfk","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"⑤ 丙에 대한 공소시효는 2022. 8. 4. 24:00 경과로 완성되었는데 검사는 완성이 역수상 명백한 2022. 12. 5. 기소 → 뇌물공여죄 공소시효 완성<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"7egefd"},
-    {"i":"1mfbq0p","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"⑥ 丙의 변호인 주장 타당","k":"1liz6ox"}
+    {"i":"1mfbq0p","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"⑥ 丙의 변호인 주장 타당<span class=\"cs-ob\" data-of=\"crimpro\"></span>","k":"1liz6ox"}
    ]}
   ]}
  ]},

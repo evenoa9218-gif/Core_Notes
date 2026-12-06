@@ -1,6 +1,6 @@
 {"id":"국가011","t":"뇌물죄의 죄수관계","cat":"gak_국가공무원","lv":1,"tg":["모사21","모사19","모사16","모사14"],"b":[
  {"i":"5gmvz3","o":"<details class=\"cs-case\">","b":[
-  {"i":"2mfh04","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE(1)] 위반사실 없는데 발견됐다 속여 금품 수수 (사기+뇌물)</strong></span></span> <span class=\"cs-red\">(10)</span>","k":"8ubqz6"},
+  {"i":"2mfh04","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE(1)] 위반사실 없는데 발견됐다 속여 금품 수수 (사기+뇌물)</strong></span></span> <span class=\"cs-red\">(10)</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"8ubqz6"},
   {"i":"1wlt4ix","o":"<div class=\"cs-case-in\">","b":[
    {"i":"1a9tcwz","o":"<div class=\"cs-fact\">","b":[
     {"i":"4ksm57","o":"<div class=\"cs-callout\">","b":[
@@ -12,16 +12,16 @@
     {"i":"1u79x5p","o":"<div class=\"cs-li\">","h":"<strong>모범답안</strong>","k":"8duxk4"},
     {"i":"17orlr4","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(1) [甲의 죄책]</strong></span>","k":"kv2f88"},
     {"i":"1l1p9h4","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(가) [사기죄]</strong> 위반사실이 없는데 발견되었다고 속여 乙에게서 3,000만 원 수령 → 사기죄(<span class=\"cs-blue\"><span class=\"cs-u\">제347조</span> 제1항</span>)<span class=\"cs-o\"><strong>(O)</strong></span>","k":"14n1ifj"},
-    {"i":"lhbn47","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(나) [특가법위반(뇌물)]</strong>","k":"1j62wij"},
+    {"i":"lhbn47","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(나) [특가법위반(뇌물)]</strong><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1j62wij"},
     {"i":"1yt2plk","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"① 공무원이 수수한 뇌물 가액이 3,000만 원 이상이면 특가법위반(뇌물)죄(<span class=\"cs-blue\">특가법 <span class=\"cs-u\">제2조</span> 제1항 제3호, 형법 <span class=\"cs-u\">제129조</span> 제1항</span>)<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"8rz4n8"},
     {"i":"7zyg3v","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"② 뇌물 수수 시 공여자를 기망한 점이 있어도 뇌물수수죄·뇌물공여죄 성립에 영향<span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"7zjozj"},
     {"i":"18tp0g6","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"③ 甲은 직무에 관해 3,000만 원의 뇌물 수수 → 특가법위반(뇌물)죄<span class=\"cs-o\"><strong>(O)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"s9c286"},
     {"i":"1s07gi6","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(2) [乙의 죄책]</strong></span>","k":"b55tjk"},
     {"i":"h8uzci","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"① 甲의 직무에 관해 3,000만 원 공여 → 뇌물공여죄(<span class=\"cs-blue\"><span class=\"cs-u\">제133조</span> 제1항</span>)<span class=\"cs-o\"><strong>(O)</strong></span>. 甲이 기망했어도 마찬가지<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"jnrew0"},
     {"i":"a5x127","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② 뇌물공여죄에는 특가법 적용<span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1rixkls"},
-    {"i":"15xxtv6","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [결론]</strong></span> 甲 = 특가법위반(뇌물)죄 + 사기죄의 상상적 경합, 乙 = 뇌물공여죄 (모범답안 - CASE(2))","k":"1p5x1ga"},
+    {"i":"15xxtv6","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [결론]</strong></span> 甲 = 특가법위반(뇌물)죄 + 사기죄의 상상적 경합, 乙 = 뇌물공여죄 (모범답안 - CASE(2))<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1p5x1ga"},
     {"i":"vwj4kx","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(1) [甲의 죄책]</strong></span>","k":"kv2f88"},
-    {"i":"1qsrw85","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(가) [공갈죄]</strong> 丙의 건축법 위반사실을 이용해 건축업을 못하게 하겠다고 협박, 겁먹은 丙에게서 1,000만 원 수령 → 공갈죄(<span class=\"cs-blue\"><span class=\"cs-u\">제350조</span> 제1항</span>)<span class=\"cs-o\"><strong>(O)</strong></span>","k":"cwy35v"},
+    {"i":"1qsrw85","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(가) [공갈죄]</strong> 丙의 건축법 위반사실을 이용해 건축업을 못하게 하겠다고 협박, 겁먹은 丙에게서 1,000만 원 수령 → 공갈죄(<span class=\"cs-blue\"><span class=\"cs-u\">제350조</span> 제1항</span>)<span class=\"cs-o\"><strong>(O)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"cwy35v"},
     {"i":"cpt2eb","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(나) [뇌물수수죄]</strong>","k":"1vyzor2"},
     {"i":"wgapsi","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"① 공무원이 상대방을 공갈해 재물을 교부받은 경우 공갈죄 외에 뇌물수수죄가 성립하는지 — 직무집행의사 + 직무집행의 대가관계가 모두 있어야 한다는 견해(다수설) / 대가관계만 있으면 직무집행의사와 무관하게 성립한다는 견해. 판례 = \"공무원이 직무집행의 의사 없이 또는 직무처리와 대가적 관계없이 타인을 공갈하여 재물을 교부하게 한 경우에는 공갈죄만 성립\". 직무집행의사가 없다면 단지 상대방을 공갈한 것에 불과 → 판례 타당<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1bo9udc"},
     {"i":"lngw3h","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"② 甲은 보고할 생각이 없어 직무집행 의사<span class=\"cs-x\"><strong>(X)</strong></span> → 뇌물수수죄(<span class=\"cs-blue\"><span class=\"cs-u\">제129조</span> 제1항</span>)<span class=\"cs-x\"><strong>(X)</strong></span>, 공갈죄만 성립<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1dm7n6t"},

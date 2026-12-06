@@ -1,6 +1,6 @@
 {"id":"국가012","t":"공무집행방해죄","cat":"gak_국가공무방해","lv":1,"tg":["변사25","모사24","모사20","모사18","모사16","모사14"],"b":[
  {"i":"1snkq8s","o":"<details class=\"cs-case\">","b":[
-  {"i":"vly30s","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE]</strong></span></span> <span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE1] 음주운전 발진조작 미완료·위법 현행범체포에 대한 상해</strong></span></span> <span class=\"cs-red\">(20)</span>","k":"tt5nc0"},
+  {"i":"vly30s","o":"<summary>","h":"<span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE]</strong></span></span> <span class=\"cs-red\"><span class=\"cs-u\"><strong>[CASE1] 음주운전 발진조작 미완료·위법 현행범체포에 대한 상해</strong></span></span> <span class=\"cs-red\">(20)</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"tt5nc0"},
   {"i":"h201ka","o":"<div class=\"cs-case-in\">","b":[
    {"i":"5hego0","o":"<div class=\"cs-fact\">","b":[
     {"i":"1wzllaw","o":"<div class=\"cs-callout\">","b":[
@@ -33,7 +33,7 @@
   {"i":"1mjsgln","o":"<div class=\"cs-case-in\">","b":[
    {"i":"15c0i9t","o":"<div class=\"cs-fact\">","b":[
     {"i":"i2i2k9","o":"<div class=\"cs-callout\">","b":[
-     {"i":"wtkus8","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"택시로 귀가하던 甲, 도착지에서 기사 丙과 과다 요금으로 시비 → 丙이 경찰 신고 → 출동한 경찰관 P가 당사자끼리 원만히 해결하라 조언 → 丙은 P가 편파적이라며 甲을 파출소로 연행하라 항의, 받아들여질 기미가 없자 P의 직무집행이 위법하다고 생각하며 P를 밀어 넘어뜨림. 공무집행방해죄의 성립요건 중 '직무집행의 적법성'의 범죄 체계상 지위에 관한 각 견해를 서술하고<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"18bf44p"},
+     {"i":"wtkus8","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"택시로 귀가하던 甲, 도착지에서 기사 丙과 과다 요금으로 시비 → 丙이 경찰 신고 → 출동한 경찰관 P가 당사자끼리 원만히 해결하라 조언 → 丙은 P가 편파적이라며 甲을 파출소로 연행하라 항의, 받아들여질 기미가 없자 P의 직무집행이 위법하다고 생각하며 P를 밀어 넘어뜨림. 공무집행방해죄의 성립요건 중 '직무집행의 적법성'의 범죄 체계상 지위에 관한 각 견해를 서술하고","k":"18bf44p"},
      {"i":"1k73q4o","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"그에 따른 丙의 죄책을 논하시오(단, P의 직무집행은 적법하다고 전제함). (20점)<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"i4law"}
     ]}
    ]},

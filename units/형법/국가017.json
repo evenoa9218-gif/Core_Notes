@@ -29,7 +29,7 @@
    {"i":"nven3v","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"① <span class=\"cs-u\"><strong>법률에 의하여 선서한 증인</strong></span>이 <span class=\"cs-blue\"><strong>허위의 진술</strong></span>을 한 때에는 <span class=\"cs-red\">5년 이하의 <strong>징역</strong></span> 또는 <span class=\"cs-red\">1천만원 이하의 <strong>벌금</strong></span>에 처한다.","k":"1vuk4zf"},
    {"i":"ao4pgq","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"② 형사사건 또는 징계사건에 관하여 피고인, 피의자 또는 징계혐의자를 <span class=\"cs-u\">모해할 목적</span>으로 전항의 죄를 범한 때에는 <span class=\"cs-red\">10년 이하의 <strong>징역</strong></span>에 처한다.","k":"1fjf4yz"},
    {"i":"lra0xx","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-blue\"><strong>제153조(자백, 자수)</strong></span>","k":"7fvqpm"},
-   {"i":"122uega","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"전조의 죄를 범한 자가 그 공술한 사건의 재판 또는 징계처분이 확정되기 전에 <span class=\"cs-blue\"><strong>자백</strong></span> 또는 <span class=\"cs-blue\"><strong>자수</strong></span>한 때에는 그 형을 감경 또는 면제한다.","k":"7nn7oi"}
+   {"i":"122uega","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"전조의 죄를 범한 자가 그 공술한 사건의 재판 또는 징계처분이 확정되기 전에 <span class=\"cs-blue\"><strong>자백</strong></span> 또는 <span class=\"cs-blue\"><strong>자수</strong></span>한 때에는 그 형을 감경 또는 면제한다.<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"7nn7oi"}
   ]},
   {"i":"qjfyhv","o":"<div class=\"cs-h\">","h":"Ⅰ. 법률에 의하여 선서한 증인","k":"46icef"},
   {"i":"1lkf8ip","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-def\"><strong>[진정신분범·자수범]</strong></span> <span class=\"cs-def\"><span class=\"cs-u\">위증죄는 '선서한 증인'만 주체,</span></span> 선서한 증인 이외의 자는 간접정범·공동정범 될 수 X<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"6vrowm"},

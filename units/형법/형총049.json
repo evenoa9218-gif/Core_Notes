@@ -9,12 +9,12 @@
    ]},
    {"i":"1msayjw","o":"<div class=\"cs-ans-in\">","b":[
     {"i":"jd6nxx","o":"<div class=\"cs-li\">","h":"<strong>모범답안</strong>","k":"8duxk4"},
-    {"i":"t3wb0g","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(1) [甲의 죄책]</strong> 자신의 父 A 살해 → 존속살해죄 성립(<span class=\"cs-blue\"><span class=\"cs-u\"><strong>§250</strong></span></span>②)","k":"14bhrsk"},
+    {"i":"t3wb0g","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(1) [甲의 죄책]</strong> 자신의 父 A 살해 → 존속살해죄 성립(<span class=\"cs-blue\"><span class=\"cs-u\"><strong>§250</strong></span></span>②)<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"14bhrsk"},
     {"i":"a5c6yr","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(2) [乙의 죄책]</strong>","k":"b55tjk"},
     {"i":"blesb4","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 존속살해죄 = 신분 때문에 형의 경중 달라지는 경우","k":"66dcdp"},
     {"i":"1icg9j7","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 비신분자가 부진정신분범 가담 시 <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span> 본문·단서 관계: 진정·부진정신분범 구별설(비신분자에 통상범죄 성립·그 법정형 처벌) vs 성립·과형 구별설(비신분자에도 부진정신분범 성립, 단서 적용되어 통상범죄 법정형 처벌). 판례 = 성립·과형 구별설. <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span>은 본문·단서 형식 → 단서는 본문 적용 전제 = 문언 충실 → 성립·과형 구별설 타당","k":"nt7a0p"},
-    {"i":"1d9s7rp","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 판례에 의하면 乙 = <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span> 본문에 의해 존속살해교사죄 성립, <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span> 단서 적용되어 보통살인교사죄 형으로 처벌","k":"18x53ta"},
-    {"i":"1oubf1d","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(3) [결론]</strong> 甲 = 존속살해죄, 乙 = 존속살해죄 죄책이나 단순살인죄 형으로 처벌","k":"1g922za"}
+    {"i":"1d9s7rp","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 판례에 의하면 乙 = <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span> 본문에 의해 존속살해교사죄 성립, <span class=\"cs-blue\"><span class=\"cs-u\"><strong>§33</strong></span></span> 단서 적용되어 보통살인교사죄 형으로 처벌<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"18x53ta"},
+    {"i":"1oubf1d","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>(3) [결론]</strong> 甲 = 존속살해죄, 乙 = 존속살해죄 죄책이나 단순살인죄 형으로 처벌<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1g922za"}
    ]}
   ]}
  ]},
@@ -59,7 +59,7 @@
   ]}
  ]},
  {"i":"n0co2c","o":"<details class=\"cs-case\">","b":[
-  {"i":"1176nhw","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] (4) 고의 없는 공무원 처의 뇌물 (10점)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"3f2x15"},
+  {"i":"1176nhw","o":"<summary>","h":"<span class=\"cs-u\"><strong>[CASE] (4) 고의 없는 공무원 처의 뇌물 (10점)</strong></span>","k":"3f2x15"},
   {"i":"74ikf6","o":"<div class=\"cs-case-in\">","b":[
    {"i":"1j5vk6g","o":"<div class=\"cs-fact\">","b":[
     {"i":"1nc25u8","o":"<div class=\"cs-callout\">","b":[
@@ -95,7 +95,7 @@
   {"i":"1x4ki31","o":"<div class=\"cs-li cs-issue\" style=\"margin-left:16px\">","h":"나. <strong>간접정범 – 고의 '없는' 신분 없는 도구</strong><span class=\"cs-exam\"><strong>【모기23】</strong></span>","k":"bbtie0"},
   {"i":"1qe3cv6","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-fact-tag\">[사실적 의사지배]</span> 신분자가 고의 없는 신분 없는 도구 이용 → <span class=\"cs-fact-tag\">[사실적 의사지배 인정]</span> → 간접정범 성립 可<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"frzmde"},
   {"i":"hb1vin","o":"<div class=\"cs-li cs-issue\" style=\"margin-left:16px\">","h":"다. <strong>간접정범 – 고의 '있는' 신분 없는 도구</strong><span class=\"cs-exam\"><strong>【변사25】</strong></span>","k":"bgqfvc"},
-  {"i":"iuz8r0","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-hl\">《고의 있는 신분 없는 도구 이용 시 간접정범 성립 여부》</span>","k":"77mk4r"},
+  {"i":"iuz8r0","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-hl\">《고의 있는 신분 없는 도구 이용 시 간접정범 성립 여부》</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"77mk4r"},
   {"i":"1yesrr","o":"<div class=\"cs-theory\">","b":[
    {"i":"1fus2nq","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>학설</strong>: 신분자에 사실적 의사지배 인정 X이나 규범적·사회적 의사지배 인정 가능 → 간접정범 성립(규범적·사회적 의사지배설, 다수설)<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"b6kx5t"},
    {"i":"1i406zh","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>판례</strong>: <span class=\"cs-fact-tag\">[간접정범 긍정]</span> 목적범·신분범에서 목적·신분 없는 자를 도구·손발처럼 이용해 간접으로 구성요소 실행한 자 = 간접정범 처벌<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"mh0lad"}

@@ -20,10 +20,10 @@
     {"i":"1s6fjav","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<strong>(나) [신용카드 사용범죄]</strong>","k":"auo2r2"},
     {"i":"185ihgv","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"① 여신전문금융업법 <span class=\"cs-blue\"><span class=\"cs-u\">제70조</span> 제1항 제3호</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"hxt1z8"},
     {"i":"iirmfb","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"② '분실 또는 도난된 신용카드'는 점유이탈 카드를 취득하거나 점유를 배제한 자가 반드시 유죄일 것을 요하지 않음 → 카드 절도죄가 성립하지 않아도 신용카드부정사용<span class=\"cs-o\"><strong>(O)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"177txni"},
-    {"i":"1ta2kb4","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"③ 부정사용 = 신용카드·직불카드의 본래 용법에 따른 사용 → 현금카드 기능으로 '예금'을 인출한 행위는 포함<span class=\"cs-x\"><strong>(X)</strong></span>","k":"jp8rgf"},
+    {"i":"1ta2kb4","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"③ 부정사용 = 신용카드·직불카드의 본래 용법에 따른 사용 → 현금카드 기능으로 '예금'을 인출한 행위는 포함<span class=\"cs-x\"><strong>(X)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"jp8rgf"},
     {"i":"1abtpmr","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"④ 절취 카드를 인출기에 넣고 비밀번호를 조작해 '현금서비스'를 받는 행위는 포함<span class=\"cs-o\"><strong>(O)</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"10nfzo8"},
     {"i":"128orrt","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"⑤ 乙 = 현금서비스 200만 원 부분에 한해 여신전문금융업법위반죄<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"18bxhwi"},
-    {"i":"nwbyxx","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [결론]</strong></span> 乙 = 500만 원 절도죄 + 현금서비스 200만 원 여신전문금융업법위반죄, 양죄는 보호법익·행위태양이 전혀 달라 실체적 경합","k":"5nztfr"}
+    {"i":"nwbyxx","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-glabel\"><strong>(3) [결론]</strong></span> 乙 = 500만 원 절도죄 + 현금서비스 200만 원 여신전문금융업법위반죄, 양죄는 보호법익·행위태양이 전혀 달라 실체적 경합<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"5nztfr"}
    ]}
   ]}
  ]},
@@ -59,7 +59,7 @@
   {"i":"1qcf8ho","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-fact-tag\">[절도]</span> 절취카드 가맹점 부정사용 반복 → 거래안전·공중신뢰 침해로 포괄일죄 가맹점별 각 사기죄는 실체적 경합이나, 부정사용죄와 사기죄는 법익·태양 달라 실체적 경합 → 부정사용 포괄일죄 취급 지장 X<span class=\"cs-exam\">【변25·22·21】</span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"o5n5xr"},
   {"i":"19e0o3n","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-sub\"><strong>계좌이체행위·인터넷뱅킹</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"2k9itw"},
   {"i":"1eh7rv7","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:16px\">","h":"해당여부 判例:","k":"q5qfip"},
-  {"i":"1n9rdhq","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-fact-tag\">[계좌이체=컴사]</span> 절취 신용카드로 현금지급기 계좌이체 → 컴사죄 별론, 절취행위로 볼 수 X<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1u4n1dx"},
+  {"i":"1n9rdhq","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-fact-tag\">[계좌이체=컴사]</span> 절취 신용카드로 현금지급기 계좌이체 → 컴사죄 별론, 절취행위로 볼 수 X","k":"1u4n1dx"},
   {"i":"2loj0x","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:32px\">","h":"<span class=\"cs-fact-tag\">[인터넷뱅킹]</span> 무권한 인터넷뱅킹으로 타인 예금 자기계좌 이체 → 컴사죄<span class=\"cs-ob\" data-of=\"crim\"></span>","k":"1og0gex"},
   {"i":"12vbxp1","o":"<div class=\"cs-h\">","h":"Ⅲ. 신용카드 부정발급","k":"1llyz3c"},
   {"i":"18u01o5","o":"<div class=\"cs-li cs-bul\" style=\"margin-left:0px\">","h":"<span class=\"cs-sub\"><strong>'자기명의'로 발급받은 신용카드 사용</strong></span><span class=\"cs-ob\" data-of=\"crim\"></span>","k":"f3jjgu"},
