@@ -149,9 +149,28 @@ function main() {
       nOf[id] = leaves(JSON.parse(fs.readFileSync(path.join(ROOT, 'units', s, id + '.json'), 'utf8')).b).length;
     });
   }
+  // 핵심 단원(2026-12-06 의견 #22 「급할 때 핵심 단원만 모아보기」, 사용자: 기출 많음 + ★★★ 둘 다)
+  //   ★★★ 가 하나라도 있는 단원, 또는 그 과목에서 기출 표시 수가 위 30% 안인 단원.
+  const core = {};
+  for (const s of SUBJ.concat(EXTRA)) {
+    const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'units', s, '_index.json'), 'utf8'));
+    const rows = idx.order.map(id => {
+      const raw = fs.readFileSync(path.join(ROOT, 'units', s, id + '.json'), 'utf8');
+      const star3 = /★\s?★\s?★/.test(raw);
+      const exams = (raw.match(/cs-exam|변호\s?\d{1,2}[^"]{0,30}?(?:선택|사례|기록)|변시?\s?\d{1,2}회|\d{2}\s?(?:년\s?|\.\s?)\d{1,2}\s?모/g) || []).length;
+      return { id, star3, exams };
+    });
+    const ex = rows.map(r => r.exams).filter(n => n > 0).sort((a, b) => b - a);
+    const cut = ex.length ? ex[Math.max(0, Math.floor(ex.length * 0.3) - 1)] : Infinity;
+    let n = 0;
+    rows.forEach(r => { if (r.star3 || (r.exams > 0 && r.exams >= cut)) { core[r.id] = 1; n++; } });
+    console.log('핵심', s, n, '/', rows.length, '(★★★ 또는 기출 표시 ≥' + cut + ')');
+  }
   const full = body.replace(/window\.CARD_N = .*;\n$/, 'window.CARD_N = ' + JSON.stringify(nOf) + ';\n') +
     '// { 단원 폴더: [단원 id…] } — 첫 화면이 과목별 진도를 재는 데 쓴다.\n' +
-    'window.CARD_SUBJ = ' + JSON.stringify(bySubj) + ';\n';
+    'window.CARD_SUBJ = ' + JSON.stringify(bySubj) + ';\n' +
+    '// { 단원id: 1 } — 핵심 단원(★★★ 있음 또는 그 과목 기출 표시 수 위 30%). 목차 「★ 핵심」 거르개가 쓴다.\n' +
+    'window.CARD_CORE = ' + JSON.stringify(core) + ';\n';
   fs.writeFileSync(path.join(ROOT, 'data-cards.js'), full, 'utf8');
   console.log('data-cards.js', (body.length / 1024).toFixed(0) + 'KB');
 }

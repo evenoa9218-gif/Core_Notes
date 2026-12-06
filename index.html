@@ -2557,6 +2557,54 @@ const OX = {
 
 // 기록은 이 브라우저에만 있다. 브라우저 데이터를 지우거나 폰을 바꾸면 그날로 0/72 였다.
 // 진도·O·X·메모를 한 파일로 내보내고 되불러온다.
+
+// ── 아이디로 기기 잇기(2026-12-04 의견 #21 「아이디로 기기 바뀌어도 기록 이어지게」) ──────────────
+// 허브에서 넣은 사용자 ID(lawhub_uid · 선택형과 같은 hub_last_uid) 아래에 암기장 기록 전부(dumpAll —
+// 회독·체크·O·X·메모·필기·읽기 세션)를 올려 두고, 다른 기기에서 열면 mergeAll 로 합친다.
+// 저장소는 선택형이 쓰는 Firebase 와 같은 곳(notes_users/<ID>/dump). 올리기 전에 늘 먼저 받아 합친다 —
+// 그냥 덮으면 다른 기기가 올린 것을 지운다. 기록을 바꿀 때(lawmj_ 열쇠)·화면을 떠날 때 올린다.
+const CLOUD_URL = 'https://project-1720248149706690221-default-rtdb.asia-southeast1.firebasedatabase.app';
+const CLOUD_KEYS = /^lawmj_(?:blk|ox|ink|memo|progress|sess)_v1$/;
+const CLOUD = {
+  timer: null, busy: false, merging: false, dirty: false,
+  uid() { try { return (localStorage.getItem('lawhub_uid') || localStorage.getItem('hub_last_uid') || '').trim(); } catch (e) { return ''; } },
+  url(u) { return CLOUD_URL + '/notes_users/' + encodeURIComponent(u.replace(/[.#$\[\]\/]/g, '_')) + '/dump.json'; },
+  async pull() {
+    const u = this.uid(); if (!u) return 0;
+    const r = await fetch(this.url(u), { cache: 'no-store' });
+    if (!r.ok) return 0;
+    const d = await r.json();
+    if (!d || d.app !== 'lawmj-core-notes') return -1;      // 서버에 아직 없다 — 이 기기 것을 처음 올린다
+    this.merging = true;
+    let n = 0;
+    try { n = mergeAll(d); } finally { this.merging = false; }
+    if (n) window.dispatchEvent(new Event('lawmj-cloud'));
+    return n;
+  },
+  async push() {
+    const u = this.uid(); if (!u || this.busy) return;
+    this.busy = true;
+    try {
+      await this.pull();
+      const r = await fetch(this.url(u), { method: 'PUT', body: JSON.stringify(dumpAll()) });
+      if (r.ok) { this.dirty = false; try { localStorage.setItem('lawmj_cloud_at', String(Date.now())); } catch (e) {} }
+    } catch (e) { /* 오프라인 — 다음 기회에 */ } finally { this.busy = false; }
+  },
+  soon() { this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 8000); },
+  start() {
+    window.__CLOUD = this;   // 점검용
+    if (this._on) return; this._on = true;
+    const set0 = Storage.prototype.setItem, me = this;
+    Storage.prototype.setItem = function (k, v) {
+      set0.call(this, k, v);
+      if (this === window.localStorage && !me.merging && CLOUD_KEYS.test(k)) me.soon();
+    };
+    this.pull().then(n => { if (n === -1) this.push(); }).catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && this.dirty) this.push(); });
+    window.addEventListener('pagehide', () => { if (this.dirty) this.push(); });
+  },
+};
+
 function dumpAll() {
   // v2 부터 블록 진도(회독·체크)가 들어간다. 이게 빠지면 폰을 바꾸는 날 회독이 0 이 된다.
   // v1 파일도 계속 받는다 — blk 가 없으면 없는 대로 읽는다.
@@ -3419,6 +3467,9 @@ class Component extends DCLogic {
     BOOT || {});
 
   componentDidMount() {
+    CLOUD.start();
+    // 다른 기기 기록을 받아 합쳤으면 다시 그린다
+    window.addEventListener('lawmj-cloud', () => { BLK.byUnit.cache = null; this.setState({ __v: Date.now() }); });
     setupExamPopover();
     // 선택형·사례형에서 돌아온 「모름」을 받는다 — 열 때 한 번, 다른 앱에 갔다 돌아올 때마다.
     const takeInbox = () => {
@@ -4827,12 +4878,14 @@ class Component extends DCLogic {
     const oxAll = OX.load();
     Object.keys(oxAll).forEach(k => { if (!oxAll[k].ok) wrongUnits[k.slice(0, k.indexOf(':'))] = 1; });
 
-    const filters = ['전체','복습','△ 약점','✓ 완료','미학습'].map(name => {
+    // 「★ 핵심」(2026-12-06 의견 #22) — ★★★ 가 있거나 기출 표시가 많은 단원(data-cards.js 의 CARD_CORE, build_cards.js 가 셈)
+    const filters = ['전체','★ 핵심','복습','△ 약점','✓ 완료','미학습'].map(name => {
       const on = name === st.filter;
       return { name, on, pick: () => this.setState({ filter:name }) };
     });
 
     const keepId = id => st.filter === '전체' ? true
+      : st.filter === '★ 핵심' ? !!(window.CARD_CORE || {})[id]
       : st.filter === '복습' ? (stateOf(id) === 'weak' || !!wrongUnits[id])
       : st.filter === '✓ 완료' ? stateOf(id) === 'done'
       : st.filter === '미학습' ? !stateOf(id)
