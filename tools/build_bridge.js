@@ -241,7 +241,7 @@ Object.keys(MODS).forEach(mod => {
     const boxed = Object.keys(part).length > 0;                // 보기(ㄱㄴㄷ) 문제면 선지는 조합일 뿐이다
     if (!boxed) (choices || []).forEach(([l, t]) => put(l, t));
     (exp || '').split('\n').forEach(ln => { const m = /^▸\s*([①-⑤ㄱ-ㅇ])\s*(?:\([OX○×]\))?\s*(.*)$/.exec(ln); if (m && part[m[1]] != null) put(m[1], m[2]); });
-    const tm = /^(.*)-(\d+)$/.exec(qid), o = {};
+    const tm = /^원?(.*)-(\d+)$/.exec(qid), o = {};   // 「원」= 유니온 밖 「기출 원본」 책(원모16-1-05) — 대조표는 원래 id
     Object.keys(part).forEach(l => {
       st.labs++;
       const refs = new Map();
