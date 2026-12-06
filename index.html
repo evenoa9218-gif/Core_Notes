@@ -161,6 +161,9 @@ html[data-theme="dark"] .cs-orig-box[data-of="crimpro"]{--ob-v:#93bbdb}
 .cs-orig-box[data-of="crimpro"] .o-h{margin-left:-.2em}
 /* 반반형법·형소 — 파란 꼬리표(「[판례 부정설]」「긍정설」「(2)[고소포기 가능여부]」)는 책에서 눈에 띄는 머리라 굵게 */
 .cs-orig-box[data-of="crimpro"] .o-v,.cs-orig-box[data-of="crim"] .o-v{font-weight:600}
+/* 원문 속 표 — 스캔본이라 칸 글자가 뭉개져 책의 표를 그림으로 낸다(orig_tables.py → orig-img/) */
+.o-img img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:4px;border:1px solid var(--line-09)}
+html[data-theme="dark"] .o-img img{filter:invert(.9) hue-rotate(180deg)}
 .cs-orig-box[data-of="minso"]{--ob-v:#17707a}
 html[data-theme="dark"] .cs-orig-box[data-of="minso"]{--ob-v:#8ccfd4}
 .cs-orig-tag.cs-ot-in{display:inline-block;margin:0 8px 2px 0}
