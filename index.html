@@ -2738,7 +2738,7 @@ function pairRatio(a, b) {
 }
 // 긴 답(「고도의 정치적 결단에 의한 국가행위」)은 글자 그대로 맞히기 어렵다 — 답안에 써야 할 **핵심어**로 본다(의견 #14).
 //   핵심어 = 띄어 쓴 낱말에서 끝 조사를 떼고, 「의한·따른·및」 같은 이음말을 뺀 것.
-//   핵심어가 셋 이상이면 3/4 이상 쓴 답을 맞음으로 친다. 힌트도 이 핵심어의 첫 글자다.
+//   핵심어가 둘 이상이면 3/4 이상(둘이면 둘 다) 쓴 답을 맞음으로 친다. 힌트도 이 핵심어의 첫 글자다.
 const CZ_FN = /^(?:간에|사이에|아니하고|아니한|아니하는|않고|않은|않는|하여|되어|통한|위해|의한|의하여|따른|따라|위한|위하여|대한|대하여|관한|관하여|있는|없는|및|또는|등|그|이|저|경우|것|수|하는|되는|한|된|할|될|함|됨|아닌|모든|각|같은)$/;
 const CZ_JOSA = /(?:으로서|으로써|에게서|에서는|에서도|으로는|이라는|라는|으로|에서|에게|로서|로써|이란|이나|이며|은|는|을|를|이|가|에|의|로|와|과|도|만|란)$/;
 function czWords(answer) {
@@ -2758,7 +2758,7 @@ function gradeCloze(typed, answer) {
   if (!u) return false;
   if (u === a || (a.length >= 4 && pairRatio(u, a) >= 0.8)) return true;
   const ws = czWords(answer);
-  if (ws.length < 3) return false;
+  if (ws.length < 2) return false;                 // 핵심어가 둘이면(「고의 또는 과실」) 둘 다 써야 맞음
   const hit = ws.filter(w => { const k = normAns(w); return u.indexOf(k) > -1 || (k.length >= 4 && u.indexOf(k.slice(0, -1)) > -1); }).length;
   return hit / ws.length >= 0.75;
 }
