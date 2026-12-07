@@ -2753,7 +2753,8 @@ function czHint(answer) {
   return a.length < 2 ? '' : a[0] + '○'.repeat(Math.min(a.length - 1, 9));
 }
 function gradeCloze(typed, answer) {
-  const u = normAns(typed), a = normAns(answer);
+  // 「6개월」과 「6월」은 같은 답이다(조문은 6월, 손은 6개월로 간다)
+  const u = normAns(typed).replace(/개월/g, '월'), a = normAns(answer).replace(/개월/g, '월');
   if (!u) return false;
   if (u === a || (a.length >= 4 && pairRatio(u, a) >= 0.8)) return true;
   const ws = czWords(answer);
