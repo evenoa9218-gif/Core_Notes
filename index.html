@@ -215,6 +215,13 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
    필터를 누르는 것만으로 스타일 속성 수만 개가 다시 계산됐다(실측 134~213ms).
    모양은 CSS 에 두고, 자바스크립트는 data-on 한 글자만 넘긴다. */
 .q-chip{padding:10px 15px;border-radius:11px;cursor:pointer;background:var(--surface);border:1px solid var(--line-11);font-weight:500;font-size:12px;color:var(--ink-soft)}
+/* 폰: 검색창은 한 줄을 다 쓰고, 고르기 단추 여섯은 다음 한 줄에 같은 폭으로 */
+@media (max-width:560px){
+  .q-filterbar>div:first-child{flex-basis:100%!important}
+  .q-filterbar{gap:6px!important}
+  .q-marks{padding-left:0!important;padding-right:0!important}
+  .q-filterbar .q-chip{flex:1 1 0;min-width:0;text-align:center;padding:9px 2px;white-space:nowrap;font-size:11.5px;letter-spacing:-.2px}
+}
 .q-chip[data-on="true"]{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
 .q-mchip{padding:7px 12px;border-radius:9px;cursor:pointer;background:var(--surface);border:1px solid var(--line-11);font-weight:500;font-size:11.5px;color:var(--ink-soft)}
 .q-mchip[data-on="true"]{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
@@ -417,7 +424,9 @@ html[data-fs="s"] .q-setbtn[data-k="fs-s"], html[data-fs="m"] .q-setbtn[data-k="
 html[data-lh="s"] .q-setbtn[data-k="lh-s"], html[data-lh="m"] .q-setbtn[data-k="lh-m"], html[data-lh="l"] .q-setbtn[data-k="lh-l"],
 html[data-autorun="on"] .q-setbtn[data-k="autorun-on"], html[data-autorun="off"] .q-setbtn[data-k="autorun-off"]
 {background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
-@media (max-width:760px) and (pointer:coarse){ .q-setbtn{min-height:40px} .q-gear{min-height:40px;min-width:40px} }
+@media (max-width:760px) and (pointer:coarse){ .q-gear{min-height:40px;min-width:40px} }
+/* 설정 단추: 글자를 가운데 두고 높이를 하나로(전에는 글자가 위에 붙고 아래가 비어 단추가 늘어나 보였다) */
+.q-setbtn{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:36px;min-height:0!important;padding:0 6px!important;line-height:1}
 .q-navtoggle{display:none;margin-left:auto;padding:6px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line-09);font:600 11px Pretendard,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap;align-items:center;flex:none}
 .q-navtoggle::after{content:'목차 ▾'}
 html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
@@ -889,7 +898,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div class="q-proghead" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none"><div style="font:400 11px Pretendard,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ subjectName }} 진도 {{ doneCount }}/{{ topicCount }} {{ unitName }}</div><div class="q-progbar" style="width:190px;height:5px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex"><div style="width:{{ progressPct }};background:var(--accent)"></div></div></div>
 </div>
 
-<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+<div class="q-filterbar" style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
 <div style="flex:1;min-width:240px;position:relative;display:flex;align-items:center">
 <input id="lawmj-q" class="q-input" type="text" placeholder="{{ searchHint }}" onInput="{{ onQuery }}" onKeyDown="{{ onQueryKey }}">
 <sc-if value="{{ oneChar }}" hint-placeholder-val="{{ false }}"><div class="q-onechar" style="position:absolute;right:40px;font:500 11px Pretendard,sans-serif;color:var(--ink-faint);pointer-events:none">두 글자 이상</div></sc-if>
