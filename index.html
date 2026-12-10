@@ -773,6 +773,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div role="main" id="main" style="flex:1;display:flex;flex-direction:column;min-width:0;background:var(--surface)">
 
 <div class="q-topbar" style="padding:12px 26px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line-08);position:sticky;top:0;background:var(--surface);z-index:2">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}"><a href="/" class="q-homebtn q-backbtn" aria-label="다른 앱 고르기" title="허브로 — 다른 앱 고르기" style="text-decoration:none">◀ 앱</a></sc-if>
 <sc-if value="{{ notHome }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-homebtn q-backbtn" aria-label="뒤로" title="뒤로 — 직전 화면" onClick="{{ goBack }}">‹ 뒤로</div></sc-if>
 <div role="button" tabIndex="0" class="q-homebtn" data-on="{{ isHome }}" aria-label="첫 화면 — 과목별 진도" title="첫 화면 — 과목별 진도" onClick="{{ goHome }}">홈</div>
 <div role="button" tabIndex="0" style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ goToc }}"><div style="width:3px;height:13px;border-radius:2px;background:var(--accent)"></div><div style="font:600 12.5px Pretendard,sans-serif;color:var(--ink)">목차</div></div>
@@ -3890,7 +3891,10 @@ class Component extends DCLogic {
       const moved = this._nav ? Object.keys(now).filter(k => this._nav[k] !== now[k]) : [];
       if (moved.length) {
         // 검색어만 바뀐 것은 한 번의 이동으로 친다 — 글쇠마다 기록이 쌓이면 뒤로가기가 막힌다
-        const typingOnly = moved.length === 1 && moved[0] === 'q' && !!this._nav.q && !!now.q;
+        // 「전문·카드」 보기만 바뀐 것도 화면 이동이 아니다 — 단원을 열면 카드 보기가 뒤따라 켜져 기록이 두 칸 쌓였고,
+        // 폰의 뒤로를 한 번 눌러서는 단원에서 안 나가 「뒤로가 안 된다」로 보였다(2026-12-10 점검).
+        const typingOnly = (moved.length === 1 && moved[0] === 'q' && !!this._nav.q && !!now.q)
+          || moved.every(k => k === 'cards');
         history[typingOnly ? 'replaceState' : 'pushState']({ __nav: now }, '', hashOf(now));
         if (!typingOnly) this._pushed = (this._pushed || 0) + 1;     // 이 앱 안에서 쌓은 기록 수(뒤로 단추)
         try { localStorage.setItem(LAST_KEY, JSON.stringify(now)); } catch (e) {}
