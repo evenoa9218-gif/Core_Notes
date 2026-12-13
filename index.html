@@ -821,7 +821,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div class="q-home-head">
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font:700 32px/1 Pretendard,sans-serif;color:var(--ink);letter-spacing:-1px">D-{{ dday }}</div><div style="font:600 13.5px Pretendard,sans-serif;color:var(--ink-soft);white-space:nowrap">변호사시험 2027.01.12</div></div>
 <sc-if value="{{ hasHomeDue }}" hint-placeholder-val="{{ false }}">
-<div role="button" tabIndex="0" class="q-home-due q-home-due-go" title="다시 읽을 줄이 가장 많은 교재(없으면 문제가 가장 밀린 교재)로 갑니다" onClick="{{ homeDueGo }}">{{ homeDue }} ›</div>
+<div role="button" tabIndex="0" class="q-home-due q-home-due-go" title="오늘 다시 볼 모름 줄이 가장 많은 교재(없으면 다시 읽을 줄이 많은 교재, 그다음 문제가 가장 밀린 교재)로 갑니다" onClick="{{ homeDueGo }}">{{ homeDue }} ›</div>
 </sc-if>
 <sc-if value="{{ noHomeDue }}" hint-placeholder-val="{{ true }}">
 <div class="q-home-due">{{ homeDue }}</div>
@@ -856,6 +856,9 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 </sc-if>
 <sc-if value="{{ b.hasOld }}" hint-placeholder-val="{{ false }}">
 <div role="button" tabIndex="0" class="q-home-chip" title="읽은 지 14일이 지난 줄만 모아 다시 읽습니다" onClick="{{ b.oldGo }}">{{ b.oldTxt }}</div>
+</sc-if>
+<sc-if value="{{ b.hasDueL }}" hint-placeholder-val="{{ false }}">
+<div role="button" tabIndex="0" class="q-home-chip q-home-chip-x" title="? 를 찍은 줄 가운데 오늘 다시 볼 차례인 줄만 모아 봅니다(1·3·7·16·35일 간격)" onClick="{{ b.dueLGo }}">{{ b.dueLTxt }}</div>
 </sc-if>
 <sc-if value="{{ b.hasUnk }}" hint-placeholder-val="{{ false }}">
 <div role="button" tabIndex="0" class="q-home-chip q-home-chip-x" title="? 를 찍은 줄만 모아 봅니다" onClick="{{ b.unkGo }}">{{ b.unkTxt }}</div>
@@ -3284,6 +3287,7 @@ function collect(subject, rows, key, catName, keep) {
 // 내 표시 모아보기 — 줄의 data-i(블록 id)로 블록 기록을 본다. 책의 표시(★·암기…)와 따로 둔다.
 // 오래 봄 = 읽은 적은 있는데 마지막으로 읽은 날이 OLD_DAYS 일보다 전인 줄 — 잊을 때가 된 것.
 const MY_MARKS = [
+  { key:'my-due',  name:'모름 복습' },
   { key:'my-unk',  name:'모름' },
   { key:'my-star', name:'중요' },
   { key:'my-old',  name:'오래 봄' },
@@ -3306,6 +3310,18 @@ function finWrap(id, line) {
     + 'onclick="event.stopPropagation();window.__lawmjJump(&quot;' + id + '&quot;,&quot;' + keyOf(t) + '&quot;)">본문 ›</span></div>';
 }
 const OLD_DAYS = 14;
+// 모름(?) 줄 간격 복습 — ? 를 찍은 줄을 읽은 날 수에 따라 1·3·7·16·35일 뒤에 다시 낸다(문제 복습과 같은 사다리,
+// 시험이 가까우면 stepsNow 가 당긴다). 읽으면(카드를 넘기거나 표시하면 그날이 적힌다) 다음 간격으로 간다.
+// 다른 앱이 보내와 아직 한 번도 안 읽은 ? 줄은 바로 나온다. ? 를 떼면 빠진다.
+function unkDue(r, day) {
+  if (!r || r.m !== '?') return false;
+  const d = (r.d || []).slice().sort();
+  if (!d.length) return true;
+  const S = stepsNow(), t = new Date(d[d.length - 1] + 'T00:00:00');
+  t.setDate(t.getDate() + S[Math.min(d.length - 1, S.length - 1)]);
+  const k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  return k <= day;
+}
 const MYCACHE = {};
 function collectMine(subject, rows, key, catName, keep) {
   // key 가 없으면 세 표시의 수만 준다(칩). 기록이 바뀔 때만 다시 센다.
@@ -3314,15 +3330,17 @@ function collectMine(subject, rows, key, catName, keep) {
   if (!c || c.ver !== ver) {
     const cut = new Date(); cut.setDate(cut.getDate() - OLD_DAYS);
     const old = cut.getFullYear() + '-' + String(cut.getMonth() + 1).padStart(2, '0') + '-' + String(cut.getDate()).padStart(2, '0');
-    const hits = { 'my-unk': [], 'my-star': [], 'my-old': [], 'my-final': [] };
+    const hits = { 'my-due': [], 'my-unk': [], 'my-star': [], 'my-old': [], 'my-final': [] };
+    const dayNow = today();
     lineIndex(subject, rows).forEach(u => {
-      const per = { 'my-unk': [], 'my-star': [], 'my-old': [], 'my-final': [] };
+      const per = { 'my-due': [], 'my-unk': [], 'my-star': [], 'my-old': [], 'my-final': [] };
       u.lines.forEach(l => {
         // 소제목도 넣는다 — 카드에 ? 를 찍으면 카드 머리(소제목) 블록에도 표시가 간다. 빼면 첫 화면 수와 어긋난다
         const m = /data-i="([^"]+)"/.exec(l);
         const r = m && BLK.get(m[1]);
         if (!r) return;
         if (r.m === '?') per['my-unk'].push(l);
+        if (unkDue(r, dayNow)) per['my-due'].push(l);
         else if (r.m === '★') per['my-star'].push(l);
         if ((r.m === '?' || r.m === '★') && l.indexOf('class="cs-h"') === -1) per['my-final'].push(l);
         const last = (r.d || []).slice().sort().pop();
@@ -3737,6 +3755,7 @@ class Component extends DCLogic {
       if ((r.n || 0) >= 1 && lastRead && lastRead < oldCut) a.old++;
       for (let k = 1; k <= Math.min(r.n || 0, 9); k++) a.cnt[k] = (a.cnt[k] || 0) + 1;
       if (r.m === '?') a.unk++;
+      if (unkDue(r, day)) a.dueL = (a.dueL || 0) + 1;
       if (r.m === '★') a.star++;
       (r.d || []).forEach(x => { daySet[x] = (daySet[x] || 0) + 1; });
       // 오늘 읽은 줄 중 목표 회독 안쪽의 것(목표를 넘긴 회독은 몫에 안 친다)
@@ -3748,7 +3767,7 @@ class Component extends DCLogic {
       const due = r.due || ((r.t || 0) + (r.ok ? 3 : 1) * DAY);
       return due <= now ? n + 1 : n;
     }, 0);
-    let dueAll = 0, oldAll = 0, newest = null;
+    let dueAll = 0, oldAll = 0, dueLAll = 0, newest = null;
     const qList = [], revq = [];
     const bookOf = (track, subject, label) => {
       const dir = HOME_DIR[subject], list = (dir && units[dir]) || [];
@@ -3762,7 +3781,7 @@ class Component extends DCLogic {
       const lr = last[subject];
       if (lr && (!newest || lr.t > newest.t)) newest = Object.assign({ track, subject, label }, lr);
       const ready = !!DATASETS[subject] && total > 0;
-      if (ready) oldAll += a.old || 0;
+      if (ready) { oldAll += a.old || 0; dueLAll += a.dueL || 0; }
       const meta = !ready ? '준비 중입니다' : R + '회독 ' + pct + '% · ' + list.length + '단원';
       // 오늘 분량 — 고른 교재만 센다(행정법은 둘 중 하나). 목표 회독까지 남은 「줄 읽기」 수
       const counted = ready && (!BOOK_OF[subject]
@@ -3773,7 +3792,7 @@ class Component extends DCLogic {
         // 진행 중인 과목 = 한 번이라도 열었거나(이어 읽기 기록) 읽은 줄이 있는 교재. 그것만 몫에 친다
         qList.push({ left: goal * total - have, today: a.today || 0, active: !!lr || (a.cnt[1] || 0) > 0 });
       }
-      if (ready) revq.push({ track, subject, old: a.old || 0, due });
+      if (ready) revq.push({ track, subject, old: a.old || 0, due, dueL: a.dueL || 0 });
       return { label, pct: pct + '%', meta, ready, notReady: !ready, hasLast: ready && !!lr,
         lastTitle: lr ? lr.title : '',
         hasDue: ready && due > 0, dueTxt: '복습 ' + due,
@@ -3781,6 +3800,9 @@ class Component extends DCLogic {
         // 내용 복습 — 읽은 지 OLD_DAYS 일 지난 줄. 누르면 목차 「오래 봄」 모아보기
         hasOld: ready && (a.old || 0) > 0, oldTxt: '다시 읽기 ' + (a.old || 0),
         oldGo: e => { if (e) e.stopPropagation(); go(track, subject, { mark: 'my-old' }); },
+        // 모름 줄 간격 복습 — 오늘 다시 볼 ? 줄. 누르면 목차 「모름 복습」 모아보기
+        hasDueL: ready && (a.dueL || 0) > 0, dueLTxt: '모름 복습 ' + (a.dueL || 0),
+        dueLGo: e => { if (e) e.stopPropagation(); go(track, subject, { mark: 'my-due' }); },
         hasUnk: ready && a.unk > 0, unkTxt: '모름 ' + a.unk,
         unkGo: e => { if (e) e.stopPropagation(); go(track, subject, { mark: 'my-unk' }); },
         // 시험 직전(D-30 안쪽)에만 첫 화면에 꺼내 둔다. 그 전에는 목차 「내 표시」에서 쓴다.
@@ -3839,8 +3861,10 @@ class Component extends DCLogic {
     // 「오늘 복습」 배지 — 누르면 다시 읽을 줄이 가장 많은 교재로, 없으면 문제가 가장 밀린 교재로
     const pickRev = revq.slice().sort((x, y) => y.old - x.old)[0];
     const pickDue = revq.slice().sort((x, y) => y.due - x.due)[0];
+    const pickDueL = revq.slice().sort((x, y) => y.dueL - x.dueL)[0];
     const homeDueGo = () => {
-      if (pickRev && pickRev.old > 0) go(pickRev.track, pickRev.subject, { mark: 'my-old' });
+      if (pickDueL && pickDueL.dueL > 0) go(pickDueL.track, pickDueL.subject, { mark: 'my-due' });
+      else if (pickRev && pickRev.old > 0) go(pickRev.track, pickRev.subject, { mark: 'my-old' });
       else if (pickDue && pickDue.due > 0) go(pickDue.track, pickDue.subject, { autoDue: true });
     };
     const left = Math.max(1, daysLeft());
@@ -3856,10 +3880,10 @@ class Component extends DCLogic {
       quotaTxt: quota.left <= 0 ? '목표 회독을 다 채웠습니다'
         : '오늘 ' + fmt(quota.today) + ' / ' + fmt(dayQuota) + '줄 (' + qPct + '%)',
       quotaNote: quota.left <= 0 ? '' : '남은 ' + fmt(quota.left) + '줄 ÷ ' + left + '일 · ' + qScope,
-      hasHomeDue: !!(oldAll || dueAll), noHomeDue: !(oldAll || dueAll), homeDueGo,
+      hasHomeDue: !!(oldAll || dueAll || dueLAll), noHomeDue: !(oldAll || dueAll || dueLAll), homeDueGo,
       // 복습 = 다시 읽을 줄(내용) + 기한이 된 문제(O·X·빈칸·사례). 내용을 앞에 둔다
-      homeDue: (oldAll || dueAll)
-        ? '오늘 복습 — ' + [oldAll ? '다시 읽기 ' + fmt(oldAll) + '줄' : '', dueAll ? '문제 ' + dueAll + '개' : ''].filter(Boolean).join(' · ')
+      homeDue: (oldAll || dueAll || dueLAll)
+        ? '오늘 복습 — ' + [dueLAll ? '모름 ' + fmt(dueLAll) + '줄' : '', oldAll ? '다시 읽기 ' + fmt(oldAll) + '줄' : '', dueAll ? '문제 ' + dueAll + '개' : ''].filter(Boolean).join(' · ')
         : '오늘 복습할 것이 없습니다',
       hasResume: !!newest,
       resumeLabel: newest ? newest.subject.replace('행정법강성민', '행정법') + ' · ' + newest.title : '',
