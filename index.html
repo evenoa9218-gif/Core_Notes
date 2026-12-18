@@ -115,12 +115,14 @@ html[data-fs="s"]{--fs:.9}
 html[data-fs="l"]{--fs:1.13}
 html[data-lh="s"]{--lh:1.65}
 html[data-lh="l"]{--lh:2.3}
-:root{--accent:#d9a3b0;--accent-ink:#96566a;--accent-soft:#f3dfe4;--accent-tint:#fbf7f8;--accent-side:#fbf6f7;--accent-chip:#f7f0f2;--accent-head:#f4dde4;--accent-headink:#8a4a60;--accent-pick:#f8e8ed}
+:root{--accent:#d9a3b0;--accent-ink:#96566a;--accent-soft:#f3dfe4;--accent-tint:#fbf7f8;--accent-side:#fbf6f7;--accent-chip:#f7f0f2;--accent-head:#f4dde4;--accent-headink:#8a4a60;--accent-pick:#f8e8ed;--accent-on:#fff}
 html[data-track="형사법"]{--accent:#9dbcd4;--accent-ink:#4f7593;--accent-soft:#dfeaf3;--accent-tint:#f5f9fc;--accent-side:#f6fafc;--accent-chip:#eef4f9;--accent-head:#dfebf4;--accent-headink:#456a8d;--accent-pick:#eaf2f8}
 html[data-track="공법"]{--accent:#8aa89c;--accent-ink:#556d63;--accent-soft:#e3ebe6;--accent-tint:#f4f7f5;--accent-side:#f6f9f7;--accent-chip:#eef2ef;--accent-head:#e2ece6;--accent-headink:#48624f;--accent-pick:#ecf3ef}
+html[data-track="선택법"]{--accent:#e4ddcf;--accent-ink:#6f685b;--accent-soft:#f1ede5;--accent-tint:#fcfbf8;--accent-side:#fbfaf7;--accent-chip:#f6f3ed;--accent-head:#f0ebe2;--accent-headink:#5f584c;--accent-pick:#f5f1e9;--accent-on:#4f493f}
 html[data-theme="dark"]{--accent:#c58b98;--accent-ink:#e3a9b8;--accent-soft:#3a2b31;--accent-tint:#1e1a1c;--accent-side:#1a171a;--accent-chip:#312329;--accent-head:#3d2b33;--accent-headink:#e7b3c0;--accent-pick:#37262d}
 html[data-theme="dark"][data-track="형사법"]{--accent:#7ea6c4;--accent-ink:#9dc3e0;--accent-soft:#26333e;--accent-tint:#181c20;--accent-side:#171b1f;--accent-chip:#232e38;--accent-head:#293743;--accent-headink:#a8cae4;--accent-pick:#26323d}
 html[data-theme="dark"][data-track="공법"]{--accent:#7fa08f;--accent-ink:#9dc0ac;--accent-soft:#26322b;--accent-tint:#181c19;--accent-side:#171b18;--accent-chip:#232e27;--accent-head:#293630;--accent-headink:#a6c8b3;--accent-pick:#263129}
+html[data-theme="dark"][data-track="선택법"]{--accent:#d8d1c2;--accent-ink:#e3ddd0;--accent-soft:#34312b;--accent-tint:#1d1c1a;--accent-side:#1b1a18;--accent-chip:#2e2c27;--accent-head:#37342e;--accent-headink:#e6dfd1;--accent-pick:#33302a;--accent-on:#2a2723}
 /* 테마 단추의 그림도 CSS 로 — 이것 하나 때문에 상태를 들고 있을 이유가 없다 */
 .q-theme::after{content:'☾'}
 html[data-theme="dark"] .q-theme::after{content:'☀'}
@@ -228,11 +230,11 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
   .q-marks{padding-left:0!important;padding-right:0!important}
   .q-filterbar .q-chip{flex:1 1 0;min-width:0;text-align:center;padding:9px 2px;white-space:nowrap;font-size:11.5px;letter-spacing:-.2px}
 }
-.q-chip[data-on="true"]{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+.q-chip[data-on="true"]{background:var(--accent);border-color:transparent;color:var(--accent-on);font-weight:600}
 .q-mchip{padding:7px 12px;border-radius:9px;cursor:pointer;background:var(--surface);border:1px solid var(--line-11);font-weight:500;font-size:11.5px;color:var(--ink-soft)}
-.q-mchip[data-on="true"]{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+.q-mchip[data-on="true"]{background:var(--accent);border-color:transparent;color:var(--accent-on);font-weight:600}
 .q-track{flex:1;padding:8px 0;border-radius:9px;text-align:center;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:600;font-size:12px;color:var(--ink-soft);transition:background .15s ease}
-.q-track[data-on="true"]{background:var(--accent);border-color:transparent;color:#fff;font-weight:700}
+.q-track[data-on="true"]{background:var(--accent);border-color:transparent;color:var(--accent-on);font-weight:700}
 .q-subj{padding:6px 12px;border-radius:7px;cursor:pointer;background:var(--surface);border:1px solid rgba(45,48,56,.09);font-weight:500;font-size:11.5px;color:var(--ink-fainter)}
 .q-subj[data-on="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:600}
 
@@ -339,7 +341,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .xp-ox{display:inline-block;min-width:18px;text-align:center;border-radius:5px;color:#fff;font-size:11px;padding:0 4px}
 .xp-ox.o{background:var(--ox-o)}
 .xp-ox.x{background:var(--ox-x)}
-.q-due{padding:10px 15px;border-radius:11px;cursor:pointer;background:var(--accent);border:1px solid transparent;font-weight:700;font-size:12px;color:#fff;white-space:nowrap}
+.q-due{padding:10px 15px;border-radius:11px;cursor:pointer;background:var(--accent);border:1px solid transparent;font-weight:700;font-size:12px;color:var(--accent-on);white-space:nowrap}
 .q-fact{font:400 calc(12.5px * var(--fs,1))/1.7 Pretendard,sans-serif;color:var(--ink-3);background:var(--surface-3);border-radius:7px;padding:7px 9px}
 .q-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--ink-muted);font-size:calc(10.5px * var(--fs,1));font-weight:600;vertical-align:1px}
 .q-qtext{font:500 calc(13.5px * var(--fs,1))/1.75 Pretendard,sans-serif;color:var(--ink)}
@@ -399,7 +401,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-tsec{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-tbar[data-low="1"] .q-tfill{background:var(--ox-x)}
 .q-tbar[data-low="1"] .q-tsec{color:var(--red)}
-.q-tnext{display:none;padding:7px 16px;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-weight:700;white-space:nowrap}
+.q-tnext{display:none;padding:7px 16px;border-radius:8px;background:var(--accent);color:var(--accent-on);cursor:pointer;font-weight:700;white-space:nowrap}
 .q-tbar[data-done="1"] .q-tnext{display:block}
 .q-tbar[data-done="1"] .q-tgauge{visibility:hidden}
 .q-card[data-choice="T"] .q-verdict,.q-card[data-choice="T"] .q-accept{display:none}
@@ -456,7 +458,7 @@ html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
 .q-home-due-go{cursor:pointer}
 .q-home-resume{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line-09);cursor:pointer;min-width:0}
 .q-home-resume:hover{border-color:var(--accent)}
-.q-home-play{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.q-home-play{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-on);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
 .q-home-resume-t{font:700 13.5px Pretendard,sans-serif;color:var(--ink);flex:none}
 .q-home-resume-s{font:400 12.5px Pretendard,sans-serif;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .q-home-track{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px Pretendard,sans-serif;color:var(--ink-soft)}
@@ -1022,7 +1024,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div class="q-t-edit" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;cursor:pointer;background:{{ editBg }};border:1px solid {{ editBorder }};font-weight:600;font-size:11px;color:{{ editInk }}" onClick="{{ toggleEdit }}">{{ editLabel }}</div>
 </sc-if>
 <sc-if value="{{ hasDraft }}" hint-placeholder-val="{{ false }}">
-<div class="q-t-draft" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;cursor:pointer;background:var(--accent);border:1px solid transparent;font-weight:700;font-size:11px;color:#fff" onClick="{{ onSave }}">{{ draftLabel }}</div>
+<div class="q-t-draft" role="button" tabIndex="0" style="padding:5px 10px;border-radius:7px;cursor:pointer;background:var(--accent);border:1px solid transparent;font-weight:700;font-size:11px;color:var(--accent-on)" onClick="{{ onSave }}">{{ draftLabel }}</div>
 <div class="q-t-revert" role="button" tabIndex="0" style="padding:5px 8px;border-radius:7px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-faint)" onClick="{{ onRevertUnit }}">되돌리기</div>
 </sc-if>
 <sc-if value="{{ hasCards }}" hint-placeholder-val="{{ true }}">
@@ -1144,7 +1146,7 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
 <div style="flex:1"></div>
 <sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" onClick="{{ toggleQuiz }}">이 장 판례 {{ caseCount }}개 O/X</div></sc-if>
 <sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" title="이 단원의 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
-<a href="/MCQ/" class="q-mcq" title="선택형 앱으로" style="padding:9px 14px;border-radius:9px;font-weight:600;font-size:11.5px;color:#fff;background:var(--accent);cursor:pointer;white-space:nowrap;text-decoration:none;flex:none">선택형 →</a>
+<a href="/MCQ/" class="q-mcq" title="선택형 앱으로" style="padding:9px 14px;border-radius:9px;font-weight:600;font-size:11.5px;color:var(--accent-on);background:var(--accent);cursor:pointer;white-space:nowrap;text-decoration:none;flex:none">선택형 →</a>
 <div role="button" tabIndex="0" class="q-step" style="font:500 11.5px Pretendard,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ next }}"><span class="q-navlabel">{{ nextTitle }}</span> ›</div>
 </div>
 </div>
@@ -3545,7 +3547,7 @@ const LASTBY = {
 // 첫 화면 — 과목 번들 폴더(units/…). 진도는 data-cards.js 의 CARD_SUBJ·CARD_N 과 블록 기록으로 잰다
 const HOME_DIR = { 민법:'민법', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
   헌법:'헌법', 행정법:'행정법', 행정법강성민:'행정법강성민', 국제거래법:'국거', 상법:'상법' };
-const TRACK_DOT = { 민사법:'#d9a3b0', 형사법:'#9dbcd4', 공법:'#8aa89c', 선택법:'#c9b27c' };
+const TRACK_DOT = { 민사법:'#d9a3b0', 형사법:'#9dbcd4', 공법:'#8aa89c', 선택법:'#e4ddcf' };
 // 목표 회독 수 — 오늘 분량의 분자. 1~5, 기본 2.
 const FINAL_DAYS = 30;   // 이 날수 안쪽이면 첫 화면에 「직전 정리」를 꺼내 둔다
 const GOAL_KEY = 'lawmj_goal_v1';
