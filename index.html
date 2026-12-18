@@ -684,6 +684,14 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
   /* 암기 확인 모달이 화면 밖으로 나가지 않게 */
   .q-modal{max-width:100vw!important;overflow-x:hidden!important}
   .q-panel{max-width:100%!important;padding:16px 14px 20px!important}
+  /* 오른쪽 아래에 늘 떠 있는 의견 단추(/feedback.js)와 「법」 단추(/lawgo.js)가 폭 50px·높이 100px 남짓을 덮는다.
+     화면 끝까지 내려도 마지막 줄 오른쪽이 그 밑에 깔려 있었다 — 끝에 그만큼 빈자리를 두어 두 단추 위로 올라오게 한다.
+     (단원 화면은 두 단추가 바닥 띠 위로 비켜 서므로 띠 위의 본문에 둔다) */
+  .q-bodycol{padding-bottom:104px!important}
+  .q-toc{padding-bottom:110px!important}
+  .q-home{padding-bottom:110px}
+  .q-panel{padding-bottom:110px!important}
+  .xp.xp-pin{padding-bottom:110px}
 }
 /* 터치 기기에서 과목·필터 칩이 24px 대라 손끝으로 집기 어려웠다 */
 @media (max-width:760px) and (pointer:coarse){
@@ -712,6 +720,13 @@ body{margin:0;background:var(--bg);font-family:Pretendard,system-ui,sans-serif;-
   .q-step{min-height:40px;display:flex;align-items:center;box-sizing:border-box}
   /* 체크 3단추 — 읽는 내내 누르는 자리라 손끝 크기를 지킨다 */
   .q-blk b{height:38px;width:42px}
+  /* 위 띠의 「‹ 뒤로」「홈」 — 인라인 style 이 없는 div 라 위의 상단바 규칙에 안 걸려 26px 였다(옆 「목차」·⚙·「◀ 앱」은 40px) */
+  .q-topbar>.q-homebtn{min-height:40px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  /* 글자를 고르면 뜨는 필기 막대 — 단추가 30px·색 동그라미 24px 였다 */
+  .q-sel button{min-height:40px}
+  .q-sel .q-sel-sw button{width:32px;height:32px;min-height:0}
+  /* 기출 창(.xp) 머리의 탭·고정·✕ — 22px 였다 */
+  .xp button{min-height:36px}
 }
 </style></helmet>
 
@@ -1735,6 +1750,10 @@ function setupExamPopover() {
     if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(el, true); }
     else if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(); }
   }, true);
+  // 폰 「뒤로」로 화면을 옮기면 창을 닫는다 — 고정한 창(폰은 바닥 시트)은 앱 상태 밖(body)에 있어서,
+  // 전에는 앞 화면으로 돌아간 뒤에도 옮기기 전 단원의 기출 창이 그대로 덮고 있었다.
+  // (법령·판례 창이 위에 떠 있을 때의 뒤로는 /lawgo.js 가 먼저 받아 여기까지 오지 않는다)
+  window.addEventListener('popstate', () => { if (!pop.hidden) close(); });
   pop.addEventListener('click', e => {
     const b = e.target.closest('button[data-xp]');
     if (!b) return;
@@ -3586,12 +3605,24 @@ class Component extends DCLogic {
       // 주소창을 직접 고쳤을 수도 있어 기록에 상태가 없으면 해시에서 읽는다
       const s = (e.state && e.state.__nav) || parseHash(location.hash);
       if (!s) return;
-      this._popping = true;               // 되돌린 상태를 다시 쌓지 않도록
       this._pushed = Math.max(0, (this._pushed || 0) - 1);
+      // 문제 창을 닫으며 그 창이 쌓은 한 칸을 스스로 물렸다(componentDidUpdate) — 화면은 이미 그 자리다.
+      // 다시 setState 하면 펼쳐 둔 여백 O·X(peek)까지 비워 버린다.
+      // (단원 화면의 crimPart 는 syncPart 가 단원에서 다시 짚어 기록에 안 적는 값이라 견주지 않는다)
+      const nav = this._nav, inPage = nav && nav.view === 'page' && !!nav.chapter;
+      if (nav && Object.keys(nav).every(k => (inPage && k === 'crimPart')
+          || nav[k] === (k === 'q' ? s.q || '' : k === 'cards' ? !!s.cards : s[k]))) {
+        this._quizEntry = false;
+        return;
+      }
+      this._popping = true;               // 되돌린 상태를 다시 쌓지 않도록
+      // 문제 창이 열린 칸으로 돌아왔다면 그 밑 칸은 창을 열기 전 화면이다 — 닫을 때 한 칸 물린다
+      this._quizEntry = !!s.quizOpen;
       const box = document.getElementById('lawmj-q');
       if (box) box.value = s.q || '';     // 입력칸은 비제어라 직접 맞춘다
       // peek 도 비운다 — 안 그러면 앞 단원에서 공개한 여백 O/X 가 뒤로가기로 옮긴 단원에 공개된 채 남는다
-      this.setState(Object.assign({ shown:{}, peek:{} }, s));
+      // ⚙ 보기 설정 창도 닫는다 — 열어 둔 채 뒤로를 누르면 앞 화면 위에 창이 그대로 떠 있었다
+      this.setState(Object.assign({ shown:{}, peek:{}, settings:false }, s));
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -3911,6 +3942,10 @@ class Component extends DCLogic {
       : brandOf(this.state.track, this.state.subject) + ' — 변호사시험 '
       + (BOOK_OF[this.state.subject] || this.state.subject);
     if (document.title !== t) document.title = t;
+    // 트랙 색(html[data-track])을 상태에 맞춘다. 트랙을 바꾸는 곳(과목 칩·첫 화면)은 손으로 적지만
+    // 뒤로가기(popstate)는 적지 않아, 형사법으로 갔다가 뒤로 민법에 돌아와도 형사법 색이 남았다.
+    const tr = this.state.track;
+    if (tr && document.documentElement.dataset.track !== tr) document.documentElement.dataset.track = tr;
     const now = this.navSnap(this.state);
     const popped = this._popping;
     if (popped) {
@@ -3924,8 +3959,19 @@ class Component extends DCLogic {
         // 폰의 뒤로를 한 번 눌러서는 단원에서 안 나가 「뒤로가 안 된다」로 보였다(2026-12-10 점검).
         const typingOnly = (moved.length === 1 && moved[0] === 'q' && !!this._nav.q && !!now.q)
           || moved.every(k => k === 'cards');
-        history[typingOnly ? 'replaceState' : 'pushState']({ __nav: now }, '', hashOf(now));
-        if (!typingOnly) this._pushed = (this._pushed || 0) + 1;     // 이 앱 안에서 쌓은 기록 수(뒤로 단추)
+        const quizOnly = moved.length === 1 && moved[0] === 'quizOpen';
+        if (quizOnly && !now.quizOpen && this._quizEntry && this._pushed > 0) {
+          // 문제 창을 닫았다(✕·바깥·‹ 뒤로·Esc) — 창을 열 때 쌓은 칸을 물린다. 전에는 닫기도 한 칸을 새로 쌓아
+          // 폰 「뒤로」를 누르면 닫은 문제 창이 다시 떴고, 단원에서 나가려면 뒤로를 세 번 눌러야 했다.
+          this._quizEntry = false;
+          history.back();
+        } else {
+          history[typingOnly ? 'replaceState' : 'pushState']({ __nav: now }, '', hashOf(now));
+          if (!typingOnly) {
+            this._pushed = (this._pushed || 0) + 1;     // 이 앱 안에서 쌓은 기록 수(뒤로 단추)
+            this._quizEntry = quizOnly && !!now.quizOpen;
+          }
+        }
         try { localStorage.setItem(LAST_KEY, JSON.stringify(now)); } catch (e) {}
       }
       // 과목별 「이어 읽기」 — 단원을 읽고 있을 때만 적는다(모아보기·검색은 읽던 자리가 아니다)
