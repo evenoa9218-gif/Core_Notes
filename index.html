@@ -13,6 +13,7 @@
 <title>암기장 — 변호사시험</title>
 <!-- 로그인(아이디·비밀번호) — 다른 스크립트보다 먼저. 옛 Firebase 로 가는 요청도 이것이 계정 서버로 돌린다 -->
 <script src="/auth.js?v=4"></script>
+<script src="/studylog.js?v=1"></script>
 <script src="/prefs.js?v=5"></script>
 <script src="/lawgo.js?v=4"></script>
 <script>
@@ -3829,7 +3830,7 @@ class Component extends DCLogic {
         let have = 0;                      // 목표 회독 안쪽에서 이미 읽은 줄 읽기 수
         for (let k = 1; k <= goal; k++) have += a.cnt[k] || 0;
         // 진행 중인 과목 = 한 번이라도 열었거나(이어 읽기 기록) 읽은 줄이 있는 교재. 그것만 몫에 친다
-        qList.push({ left: goal * total - have, today: a.today || 0, active: !!lr || (a.cnt[1] || 0) > 0 });
+        qList.push({ left: goal * total - have, need: goal * total, today: a.today || 0, active: !!lr || (a.cnt[1] || 0) > 0 });
       }
       if (ready) revq.push({ track, subject, old: a.old || 0, due, dueL: a.dueL || 0 });
       return { label, pct: pct + '%', meta, ready, notReady: !ready, hasLast: ready && !!lr,
@@ -3909,6 +3910,11 @@ class Component extends DCLogic {
     const left = Math.max(1, daysLeft());
     const dayQuota = Math.ceil((quota.left + quota.today) / left);
     const qPct = dayQuota ? Math.min(100, Math.floor(quota.today / dayQuota * 100)) : 100;
+    // 홈 화면 위젯에 넘길 회독 요약(/studylog.js) — 목표 회독까지 읽은 몫(고른 교재 전부)·오늘 읽은 줄·오늘 분량
+    if (window.StudyLog) {
+      const need = qList.reduce((n, q) => n + q.need, 0), rest = qList.reduce((n, q) => n + Math.max(0, q.left), 0);
+      if (need) StudyLog.report('NOTES', { goal, pct: Math.floor((need - rest) / need * 100), today: quota.today, quota: dayQuota });
+    }
     const fmt = n => n.toLocaleString('ko-KR');
     return Object.assign(rec, {
       homeTracks,
