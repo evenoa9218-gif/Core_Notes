@@ -8,6 +8,7 @@ on:
     paths:
       - 'data-*.js'
       - 'tools/textlint/**'
+      - 'tools/origlint/**'
   workflow_dispatch:
 
 permissions:
@@ -27,13 +28,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: 교정
-        run: python3 tools/textlint/textlint.py
+        run: |
+          python3 tools/textlint/textlint.py
+          # 교재 원문 꼴(붙은 머리표·빈 문단) — 글자는 건드리지 않는다
+          node tools/origlint/origlint.js
       - name: 올리기
         run: |
           if git diff --quiet; then echo "고칠 곳 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "글 자동 교정(tools/textlint)"
+          git commit -m "글 자동 교정(tools/textlint, tools/origlint)"
           git push origin HEAD:main
