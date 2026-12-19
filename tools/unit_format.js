@@ -8,7 +8,7 @@
 //   ② 끊긴 상자 잇기 — 기출 설문·참조 판례 상자(cs-ans-in)가 문장 한가운데서 두 블록으로 갈라져 있다(전사할 때 쪽·줄이 바뀐 자리).
 //      이어 붙인 뒤 **문장 끝**에서 다시 나눈다(설문은 사실관계 / 물음).
 //   ③ 끊긴 본문 줄 잇기 — 몇몇 쪽은 전사본이 책의 줄바꿈을 그대로 지녀서 한 문단이 줄마다 블록이 됐다(행정007·008 등).
-//      쪽별 전사본(D:/_gongbeop/out_<과목>/*.md)에서 **빈 줄 없이 이어진 줄은 한 문단**이므로 그것을 근거로 잇는다(짐작으로 잇지 않는다).
+//      쪽별 전사본(C:/작업/변호사시험/작업/gongbeop/out_<과목>/*.md)에서 **빈 줄 없이 이어진 줄은 한 문단**이므로 그것을 근거로 잇는다(짐작으로 잇지 않는다).
 //      줄을 넘어 걸쳐 있던 강조(리터럴 「**」)도 이때 제 꼴(cs-hl)로 돌아온다. 기록형 편(서식)은 줄이 곧 꼴이라 건드리지 않는다.
 //   블록 id 는 하나도 없애지 않는다 — 이어 붙여 남는 블록은 비워서 숨긴다(style 에 display:none).
 //   블록 id(i)·옛 줄 해시(k)는 그대로 둔다. 여러 번 돌려도 결과가 같다.
@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const subj = process.argv[2], DRY = process.argv.includes('--dry');
 if (!subj || !fs.existsSync(path.join(ROOT, 'units', subj))) { console.log('과목을 적을 것: node tools/unit_format.js 행정법'); process.exit(1); }
 const dir = path.join(ROOT, 'units', subj);
-const MD = process.env.SUM_PAGES || ('D:/_gongbeop/out_' + subj);
+const MD = process.env.SUM_PAGES || ('C:/작업/변호사시험/작업/gongbeop/out_' + subj);
 const strip = s => (s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const clsOf = o => (/class="([^"]*)"/.exec(o) || [])[1] || '';
 const hidden = o => /display:none/.test(o);

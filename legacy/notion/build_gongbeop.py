@@ -13,10 +13,10 @@
 """
 import json, re, sys, os
 
-BASE = r"D:\_gongbeop"
+BASE = r"C:\작업\변호사시험\작업\gongbeop"
 # 과목마다 제 파일로 낸다 (예전에는 헌법·행정법을 data-public.js 한 곳에 같이 담았다)
-OUT = {"헌법":   r"C:\Users\82109\Core_Notes\data-const.js",
-       "행정법": r"C:\Users\82109\Core_Notes\data-admin.js"}
+OUT = {"헌법":   r"C:\작업\변호사시험\앱\Core_Notes\data-const.js",
+       "행정법": r"C:\작업\변호사시험\앱\Core_Notes\data-admin.js"}
 
 # 과목 → (전역변수 접두어, 논점 id 접두어)
 SUBJ = {"헌법": ("CONST", "헌법"), "행정법": ("ADMIN", "행정")}

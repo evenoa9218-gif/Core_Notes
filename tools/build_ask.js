@@ -7,7 +7,7 @@
 //                             이 묶음이 있는 단원은 형광펜에서 추측한 빈칸 대신 **이것만** 낸다.
 //
 // O·X 문항 id = 단원 id + ':' + 문항 글자의 해시. 본문이 바뀌면 그 문항의 덮어쓰기는 풀리고 원래 글자로 돌아간다
-// (틀린 문장이 남는 것보다 낫다). 풀린 열쇠는 D:\_audit\quiz_audit.js 가 센다.
+// (틀린 문장이 남는 것보다 낫다). 풀린 열쇠는 C:\작업\변호사시험\작업\audit\quiz_audit.js 가 센다.
 const fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, 'ask');
 const ask = JSON.parse(fs.readFileSync(path.join(DIR, 'all.json'), 'utf8'));

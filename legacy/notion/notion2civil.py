@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / 'tools' / 'notion_raw'
 
 # 정연석 22·23년 보충 85건을 해당 단원 꼬리에 덧붙인다 ({단원id: {html, tags}}).
-# 노션 본문이 아니라 «빌드 단계»에서 붙이는 이유는 D:\_choipan\build_civil_merge.py 머리에
+# 노션 본문이 아니라 «빌드 단계»에서 붙이는 이유는 C:\작업\변호사시험\작업\choipan\build_civil_merge.py 머리에
 # 적어 뒀다 — 요지는 로민정 페이지의 앵커 댓글을 지키고 MCP 글자오염을 피하려는 것이다.
 # 파일이 없으면 그냥 건너뛴다(이 변환기만 따로 돌려도 깨지지 않게).
 MERGE = ROOT / 'tools' / 'choipan_merge.json'

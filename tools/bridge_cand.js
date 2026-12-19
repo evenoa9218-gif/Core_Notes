@@ -21,7 +21,7 @@ const grams = s => { const n = norm(s), g = new Set(); for (let i = 0; i <= n.le
 const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'topic_units.json'), 'utf8'));
 const HAND = fs.existsSync(path.join(__dirname, 'bridge_hand.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'bridge_hand.json'), 'utf8')) : {};
 const AUD = {};
-if (fs.existsSync('D:/_audit/quiz_audit.json')) JSON.parse(fs.readFileSync('D:/_audit/quiz_audit.json', 'utf8')).forEach(c => { if (c.bid) (AUD[c.subj + '|' + c.bid] = AUD[c.subj + '|' + c.bid] || []).push((c.ask || '') + ' ' + (c.text || '') + ' ' + (c.why || '')); });
+if (fs.existsSync('C:/작업/변호사시험/작업/audit/quiz_audit.json')) JSON.parse(fs.readFileSync('C:/작업/변호사시험/작업/audit/quiz_audit.json', 'utf8')).forEach(c => { if (c.bid) (AUD[c.subj + '|' + c.bid] = AUD[c.subj + '|' + c.bid] || []).push((c.ask || '') + ' ' + (c.text || '') + ' ' + (c.why || '')); });
 const S = {
   민법: ['data-civil.js', 'CIVIL_UNITS', 'data-orig-civil.js', ['민법총칙', '물권법', '채권총론', '채권각론']],
   민사소송법: ['data-minso.js', 'MINSO_UNITS', 'data-orig-minso.js', ['민사소송법']],

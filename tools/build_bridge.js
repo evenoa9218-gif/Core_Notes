@@ -15,8 +15,8 @@
 //      표시가 그 줄에 직접 달려 있으므로 가장 확실하다. 형법·형소 선택형과 전 과목 사례형이 이 길로 온다.
 //   ② 사건번호 — 줄에 적힌 판례 번호와 문항 해설의 판례 번호가 같으면 잇는다. 공법 본문에는 번호가 있고
 //      (강성민 985줄 · 류정모 349줄 · 헌법 290줄), 민법·최판은 본문에는 없지만 **O·X 문항 해설**에는 있어
-//      그 문항이 나온 줄(bid)로 잇는다(D:/_audit/quiz_audit.json — 없으면 이 길만 빠진다).
-//   ③ 5지 ↔ OX 대조표(D:/_mcq/mc5law/match_*.json) — 5지 선지가 어느 OX 지문과 같은 글인지. ①②로 OX 지문이
+//      그 문항이 나온 줄(bid)로 잇는다(C:/작업/변호사시험/작업/audit/quiz_audit.json — 없으면 이 길만 빠진다).
+//   ③ 5지 ↔ OX 대조표(C:/작업/변호사시험/작업/mcq/mc5law/match_*.json) — 5지 선지가 어느 OX 지문과 같은 글인지. ①②로 OX 지문이
 //      닿은 줄을 5지 선지가 물려받는다. 없으면 이 길만 빠진다.
 // 민법·민소·형법·형소는 요약 줄에 사건번호가 거의 없다. 그래서 「원문 펼침」(data-orig-*.js, 블록 → 책 원문)의 사건번호도 쓴다(②).
 //   ④ 손 판정표(tools/bridge_hand.json) — ①②로 못 닿은 문항을, 주제→단원 표로 단원을 좁혀 후보 줄을 뽑은 뒤 **한 건씩 읽어** 맞는 것만 적은 표.
@@ -30,8 +30,8 @@ const ROOT = path.join(__dirname, '..');
 const firstDir = (...ds) => ds.find(d => d && fs.existsSync(d)) || ds[ds.length - 1];
 const MCQ = firstDir(process.env.MCQ_DIR, path.join(ROOT, '..', 'MCQ_check'), path.join(ROOT, '..', 'MCQ'));
 const CASE = firstDir(process.env.CASE_DIR, path.join(ROOT, '..', 'CASE_Practice'));
-const AUDIT = process.env.QUIZ_AUDIT || 'D:/_audit/quiz_audit.json';
-const MATCH = process.env.MC5_MATCH || 'D:/_mcq/mc5law';
+const AUDIT = process.env.QUIZ_AUDIT || 'C:/작업/변호사시험/작업/audit/quiz_audit.json';
+const MATCH = process.env.MC5_MATCH || 'C:/작업/변호사시험/작업/mcq/mc5law';
 const DRY = process.argv.includes('--dry');
 
 // 암기장 과목(앱이 쓰는 이름) — 순서가 곧 과목번호다. 뒤에만 덧붙일 것(전달함에 번호가 아니라 이름을 싣지만 표는 번호를 쓴다).

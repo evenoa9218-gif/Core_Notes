@@ -25,7 +25,7 @@
 //   · **짧은 줄(본문 150자·참조 판례 120자 미만)·제목·기출 설문·기록형 편(서식·예문)은 손대지 않는다**
 //
 // 원문은 tools/sum/<과목>/orig.json 에 처음 입힐 때 떠 둔다 — apply 는 늘 그 원문에서 다시 시작하므로 요약을 고치거나 지우면 그대로 따라간다.
-// 쪽 번호(원문 상자의 「p.31」)는 D:/_gongbeop/out_<과목>/*.md(쪽별 전사본)에서 찾아 pages.json 에 적어 둔다(D 드라이브가 없으면 적어 둔 것을 쓴다).
+// 쪽 번호(원문 상자의 「p.31」)는 C:/작업/변호사시험/작업/gongbeop/out_<과목>/*.md(쪽별 전사본)에서 찾아 pages.json 에 적어 둔다(D 드라이브가 없으면 적어 둔 것을 쓴다).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -34,7 +34,7 @@ const [, , subj, cmd, arg] = process.argv;
 const UDIR = path.join(ROOT, 'units', subj || '_'), SDIR = path.join(__dirname, 'sum', subj || '_');
 if (!subj || !fs.existsSync(UDIR) || !/^(todo|apply|check)$/.test(cmd || '')) { console.log('쓰는 법: node tools/unit_sum.js <과목> todo|apply|check'); process.exit(1); }
 fs.mkdirSync(SDIR, { recursive: true });
-const PAGE_SRC = process.env.SUM_PAGES || ('D:/_gongbeop/out_' + subj);
+const PAGE_SRC = process.env.SUM_PAGES || ('C:/작업/변호사시험/작업/gongbeop/out_' + subj);
 const LI_MIN = 150, BOX_MIN = 120;
 const strip = s => (s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
