@@ -521,7 +521,7 @@ html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
 .q-home-goalbtn{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-10);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);background:var(--chip)}
 @media (max-width:760px){
   .q-home{padding:16px 16px 32px}
-  .q-home-goalbtn{width:32px;height:32px}
+  .q-home-goalbtn{width:36px;height:36px}   /* 손끝 단추 36px(화면 규칙 1, 2026-12-19 점검 — 32px 에 테두리라 34px 이었다) */
   .q-home-grid{grid-template-columns:1fr}
 }
 /* 마우스로 누를 때는 안 보이고, 탭으로 옮겨 다닐 때만 보이는 테두리 */
@@ -3609,6 +3609,8 @@ class Component extends DCLogic {
     this._nav = this.navSnap(this.state);
     history.replaceState({ __nav: this._nav }, '', hashOf(this._nav));
     window.addEventListener('popstate', e => {
+      // ⚙ 보기 설정 창의 칸이 물렸다 — 창만 닫는다(화면은 그대로)
+      if (this._setLayer) { this._setLayer = false; const f = this._afterSet; this._afterSet = null; if (this.state.settings) this.setState({ settings: false }, f || undefined); else if (f) f(); return; }
       // 주소창을 직접 고쳤을 수도 있어 기록에 상태가 없으면 해시에서 읽는다
       const s = (e.state && e.state.__nav) || parseHash(location.hash);
       if (!s) return;
@@ -3661,7 +3663,7 @@ class Component extends DCLogic {
         setTimeout(() => { const b = document.getElementById('lawmj-q'); if (b) { b.focus(); b.select(); } }, 0);
       } else if (e.key === 'Escape') {
         if (typing && el.id === 'lawmj-q') { el.value = ''; this.setQuery(''); el.blur(); }
-        else if (this.state.settings) this.setState({ settings:false });
+        else if (this.state.settings) { if (this._setLayer) history.back(); else this.setState({ settings:false }); }
         else if (this.state.quizOpen) this.setState({ quizOpen:false });
         else if (this.state.view === 'page') this.setState({ view:'toc' });
       } else if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -3948,6 +3950,7 @@ class Component extends DCLogic {
 
   // 이 런타임은 componentDidUpdate 에 prevProps 만 넘긴다 — 직전 화면은 직접 들고 비교한다.
   componentDidUpdate() {
+    if (this._setLayer && !this.state.settings) this._setLayer = false;   // 다른 길로 설정 창이 닫혔다 — 남은 칸은 뒤로 때 화면이 같아 그냥 지나간다
     this.timedSync();
     // 교재가 여럿인 과목은 속 과목 이름(행정법강성민)이 아니라 칩 이름(행정법)을 쓴다
     const t = this.state.view === 'home' ? '암기장 — 변호사시험 전 과목'
@@ -5429,7 +5432,10 @@ class Component extends DCLogic {
       toggleEdit: () => this.setState(s2 => ({ edit: !s2.edit }), () => this.syncEditable()),
       // 고치기는 ⚙ 안에서 켠다(도구줄을 줄이려고). 켜진 동안만 도구줄에 「고치기 끝」이 보인다
       canEditMenu: !!crimTopic && !st.edit && st.view === 'page',
-      editFromMenu: () => this.setState({ edit: true, settings: false }, () => this.syncEditable()),
+      editFromMenu: () => {
+        const go = () => this.setState({ edit: true, settings: false }, () => this.syncEditable());
+        if (this._setLayer) { this._afterSet = go; history.back(); } else go();     // 설정 창 칸을 먼저 물린다
+      },
       draftN: DRAFT.count(),
       hasDraft: DRAFT.count() > 0,
       draftLabel: '저장 ' + DRAFT.count(),
@@ -5505,7 +5511,16 @@ class Component extends DCLogic {
         go: () => { this._jumpKey = o.k; this.runJump(); } })),
       toTop: () => window.scrollTo({ top: 0 }),
       settingsOpen: !!st.settings,
-      toggleSettings: () => this.setState(s2 => ({ settings: !s2.settings })),
+      // ⚙ 보기 설정 창도 기록 한 칸(화면 규칙 3, 2026-12-19 점검) — 전에는 창을 띄운 채 폰 뒤로를 누르면 창이 아니라 화면이 넘어갔고
+      // 첫 화면에서는 앱 밖으로 나갔다. 연 칸은 앱 단추(⚙·바탕)로 닫을 때 history.back() 으로 지운다(닫는 일은 popstate 가 한다).
+      toggleSettings: () => {
+        if (!this.state.settings) {
+          try { history.pushState({ __nav: this._nav, __set: 1 }, '', location.hash || '#'); this._setLayer = true; } catch (e) {}
+          return this.setState({ settings: true });
+        }
+        if (this._setLayer) { try { history.back(); return; } catch (e) {} this._setLayer = false; }
+        this.setState({ settings: false });
+      },
       setLight: () => this.setView('theme', 'light'),
       setDark: () => this.setView('theme', 'dark'),
       autoOn: () => this.setView('autorun', 'on'), autoOff: () => this.setView('autorun', 'off'),
@@ -5653,6 +5668,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/feedback.js?v=4" defer data-app="NOTES"></script>
+<script src="/feedback.js?v=5" defer data-app="NOTES"></script>
 </body>
 </html>
