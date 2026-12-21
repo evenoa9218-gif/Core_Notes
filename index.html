@@ -73,6 +73,10 @@ window.__loadData = function (file, onDone) {
 <script src="./data-cards.js"></script>
 <script src="./data-ask.js"></script>
 <script src="./support.js"></script>
+<!-- Pretendard: 다섯 앱 공통 글꼴(아이폰·맥·안드로이드·윈도우 모두 같은 모양, 2026-12-21). dynamic-subset 은 unicode-range 로
+     쪼개져 있어 화면에 쓰인 글자 조각만 내려받는다. 안 받아진 동안은 뒤의 시스템 글꼴로 보인다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
 <body>
 <x-dc>
@@ -208,12 +212,12 @@ html[data-theme="dark"] .cs-orig-box[data-of="minso"]{--ob-v:#8ccfd4}
 /* 검색 — 지금까지 자리만 잡고 있던 상자를 진짜 입력칸으로 바꿨다 (2026-09-15).
    ⚠ iOS 는 16px 미만 입력칸에 초점이 가면 화면을 확대한다. 폰에서 검색할 때마다
       배율이 튀어 본문이 어긋나므로 좁은 화면에서만 글자를 키운다. */
-.q-input{flex:1;min-width:0;padding:11px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--line-11);font:400 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.q-input{flex:1;min-width:0;padding:11px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--line-11);font:400 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
 .q-input::placeholder{color:var(--ink-fainter)}
 .q-input:focus{border-color:var(--underline)}
 .q-clear{position:absolute;right:9px;width:22px;height:22px;border-radius:99px;background:var(--chip);color:var(--ink-faint);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0 2px;font-weight:600}
-.q-memo{width:100%;box-sizing:border-box;min-height:74px;resize:vertical;padding:9px 10px;border-radius:6px;background:var(--surface-2);border:1px dashed var(--line-15);font:400 11.5px/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);outline:none}
+.q-memo{width:100%;box-sizing:border-box;min-height:74px;resize:vertical;padding:9px 10px;border-radius:6px;background:var(--surface-2);border:1px dashed var(--line-15);font:400 11.5px/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);outline:none}
 .q-memo::placeholder{color:var(--ink-ghost)}
 .q-memo:focus{border-style:solid;border-color:var(--underline)}
 
@@ -252,7 +256,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-part[data-on="true"] .q-part-name{font-weight:700;color:var(--ink)}
 .q-part-num{color:var(--accent-headink)}
 .q-part[data-on="true"] .q-part-num{color:var(--ink)}
-.q-part-count{font:500 11px/1.6 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);white-space:nowrap;flex:none}
+.q-part-count{font:500 11px/1.6 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);white-space:nowrap;flex:none}
 .q-part[data-on="true"] .q-part-count{color:var(--accent-ink)}
 .q-unit{display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0}
 .q-unit-dot{width:4px;height:4px;border-radius:50%;background:rgba(45,48,56,.14);flex:none}
@@ -273,9 +277,9 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 @media (hover:hover){.q-tcard:hover{box-shadow:0 6px 18px var(--line-09);transform:translateY(-2px)}}
 .q-tcard-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .q-tcard-head{display:flex;flex-direction:column;gap:4px;min-height:40px}
-.q-tcard-title{font:700 15px/1.35 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px}
-.q-tcard-sub{font:400 11.5px/1.4 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--bullet)}
-.q-tcard-meta{font:400 11px/1.5 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);text-align:right;flex:none}
+.q-tcard-title{font:700 15px/1.35 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px}
+.q-tcard-sub{font:400 11.5px/1.4 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--bullet)}
+.q-tcard-meta{font:400 11px/1.5 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);text-align:right;flex:none}
 .q-tcard-tags{display:flex;gap:6px;flex-wrap:wrap}
 .q-tag{padding:4px 9px;border-radius:7px;font-weight:500;font-size:11px;font-variant-numeric:tabular-nums}
 .q-tcard-bar{height:3px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex}
@@ -283,8 +287,8 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 /* 목차 단원 카드의 회독 원형(개선안 2) — 로고스처럼 원 하나와 한 줄 숫자. 묶음으로 쪼개지는 않는다 */
 .q-tcard-prog{display:flex;align-items:center;gap:7px;min-height:18px}
 .q-ring{width:16px;height:16px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,transparent 4.5px,#000 5px);mask:radial-gradient(circle,transparent 4.5px,#000 5px)}
-.q-ring-txt{font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
-.q-unk{font:700 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ox-x,#d9534f)}
+.q-ring-txt{font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-unk{font:700 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ox-x,#d9534f)}
 .q-um{margin-left:8px;font-weight:600}
 /* 암기 확인 카드 — 색과 상태를 CSS 로 내린 이유 (2026-09-15)
    O·X 를 한 번 누를 때마다 앱 전체가 다시 그려져 실측 86ms 가 걸렸다.
@@ -298,7 +302,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-card[data-badge="O"][data-state="right"] .q-badge,.q-card[data-badge="O"][data-state="wrong"] .q-badge{background:var(--ox-o)}
 .q-card[data-badge="X"][data-state="right"] .q-badge,.q-card[data-badge="X"][data-state="wrong"] .q-badge{background:var(--ox-x)}
 .q-cardbody{display:flex;flex-direction:column;gap:9px;min-width:0;flex:1}
-.q-ctx{font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);letter-spacing:.3px}
+.q-ctx{font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);letter-spacing:.3px}
 .q-ctx:empty{display:none}
 .q-ask .q-cz{flex:none;padding:7px 14px;font-weight:600;font-size:calc(11.5px * var(--fs,1));color:var(--ink-soft)}
 .q-card[data-badge="빈칸"] .q-badge{font-size:calc(9px * var(--fs,1));background:var(--chip);color:var(--ink-muted);border:1px solid var(--line-12)}
@@ -315,7 +319,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .x-link:focus-visible{background:var(--exam-bg);outline:none}@media (hover:hover){.x-link:hover{background:var(--exam-bg);outline:none}}
 /* 이을 문항을 못 찾은 표시 — 눌러 보면 왜 그런지 말해 준다. 파란 글씨로 두면 되는 줄 알고 누른다 */
 .x-none{color:var(--ink-faint);text-decoration-style:dotted;text-decoration-color:var(--line-20)}
-.xp{position:fixed;z-index:60;max-height:min(62vh,560px);overflow:auto;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--line-12);border-radius:12px;box-shadow:0 12px 36px var(--scrim-2);padding:12px 14px;font:400 calc(12.5px * var(--fs,1))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif}
+.xp{position:fixed;z-index:60;max-height:min(62vh,560px);overflow:auto;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--line-12);border-radius:12px;box-shadow:0 12px 36px var(--scrim-2);padding:12px 14px;font:400 calc(12.5px * var(--fs,1))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif}
 .xp[hidden]{display:none}
 .xp.xp-pin{top:64px;right:16px;left:auto;width:min(460px,42vw);max-height:none;height:calc(100vh - 84px);height:calc(100dvh - 84px)}
 @media (max-width:760px){.xp.xp-pin{top:auto;bottom:0;right:0;left:0;width:auto;height:72vh;border-radius:16px 16px 0 0}}
@@ -326,7 +330,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .xp-head b{font-weight:700;color:var(--ink-strong)}
 .xp-sp{flex:1}
 .xp-site{padding:1px 7px;border-radius:5px;background:var(--exam-bg);color:var(--blue);font-size:11px;font-weight:600}
-.xp button{font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;padding:4px 9px;border-radius:7px;border:1px solid var(--line-12);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.xp button{font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;padding:4px 9px;border-radius:7px;border:1px solid var(--line-12);background:var(--surface);color:var(--ink-soft);cursor:pointer}
 .xp-guess{margin:2px 0 6px;font-size:11px;color:var(--neg-ink)}
 /* 추정이 아니라 적힌 것으로 집은 경우 — 붉은 경고와 헷갈리지 않게 색을 가른다 */
 .xp-sure{margin:2px 0 6px;font-size:11px;color:var(--muted)}
@@ -343,11 +347,11 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .xp-ox.o{background:var(--ox-o)}
 .xp-ox.x{background:var(--ox-x)}
 .q-due{padding:10px 15px;border-radius:11px;cursor:pointer;background:var(--accent);border:1px solid transparent;font-weight:700;font-size:12px;color:var(--accent-on);white-space:nowrap}
-.q-fact{font:400 calc(12.5px * var(--fs,1))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-3);background:var(--surface-3);border-radius:7px;padding:7px 9px}
+.q-fact{font:400 calc(12.5px * var(--fs,1))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-3);background:var(--surface-3);border-radius:7px;padding:7px 9px}
 .q-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--ink-muted);font-size:calc(10.5px * var(--fs,1));font-weight:600;vertical-align:1px}
-.q-qtext{font:500 calc(13.5px * var(--fs,1))/1.75 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-qtext{font:500 calc(13.5px * var(--fs,1))/1.75 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
 /* 결론 뒤에 붙어 있던 근거 — 채점하고 나서 보여준다. 이게 실은 해설이었다. */
-.q-why{width:100%;font:400 calc(12px * var(--fs,1))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-3);background:var(--surface-3);border-left:2px solid var(--line-15);border-radius:0 6px 6px 0;padding:7px 10px}
+.q-why{width:100%;font:400 calc(12px * var(--fs,1))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-3);background:var(--surface-3);border-left:2px solid var(--line-15);border-radius:0 6px 6px 0;padding:7px 10px}
 .q-why:empty{display:none}
 .q-card[data-state="ask"] .q-why{display:none}
 .q-ask{display:flex;gap:7px}
@@ -359,27 +363,27 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
    떠올리고 스스로 매기는 방식이라 인출 연습이 안 된다는 사용자 지적으로 입력·자동 채점으로 바꿨다. */
 .q-ask{flex-wrap:wrap}
 .q-ask .q-ox.q-cz{color:var(--ink-soft)}
-.q-czin{flex:1;min-width:0;box-sizing:border-box;padding:7px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line-12);font:500 calc(13px * var(--fs,1)) -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none}
-.q-casein{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;padding:9px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line-12);font:400 calc(12.5px * var(--fs,1))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none}
+.q-czin{flex:1;min-width:0;box-sizing:border-box;padding:7px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line-12);font:500 calc(13px * var(--fs,1)) Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none}
+.q-casein{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;padding:9px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line-12);font:400 calc(12.5px * var(--fs,1))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);outline:none}
 .q-czin:focus,.q-casein:focus{border-color:var(--accent)}
 /* 빈칸 힌트 — 핵심어 첫 글자(의견 #14 「고/정/결/국」). 눌러야 보인다 */
-.q-czhint{margin-top:6px;font:500 calc(12px * var(--fs,1))/1.5 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-czhint{margin-top:6px;font:500 calc(12px * var(--fs,1))/1.5 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
 .q-czhint summary{display:inline-block;cursor:pointer;padding:1px 8px;border-radius:6px;border:1px solid var(--line-12);list-style:none}
 .q-czhint summary::-webkit-details-marker{display:none}
 .q-czhint[open] summary{color:var(--accent);border-color:var(--accent)}
 .q-czhint span{margin-left:8px;letter-spacing:.06em;color:var(--ink-2);font-weight:700}
-.q-mine{width:100%;font:500 calc(12px * var(--fs,1))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);white-space:pre-wrap}
+.q-mine{width:100%;font:500 calc(12px * var(--fs,1))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);white-space:pre-wrap}
 .q-mine:empty,.q-card[data-state="ask"] .q-mine{display:none}
 .q-card[data-state="wrong"] .q-mine{color:var(--neg-ink)}
-.q-accept{font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);cursor:pointer}
+.q-accept{font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);cursor:pointer}
 .q-card:not([data-state="wrong"]) .q-accept{display:none}
 @media (max-width:760px){.q-czin,.q-casein{font-size:16px}}
 .q-done{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .q-verdict{font-weight:600;font-size:11.5px;color:var(--green)}
 .q-card[data-state="wrong"] .q-verdict{color:var(--red)}
-.q-src{font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)}
+.q-src{font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)}
 .q-src:empty{display:none}
-.q-again{font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer}
+.q-again{font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer}
 .q-card[data-state="ask"] .q-done{display:none}
 .q-card:not([data-state="ask"]) .q-ask{display:none}
 /* 맞음/틀림/안 푼 세 모습을 미리 다 그려 두고 CSS 가 고른다.
@@ -393,7 +397,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-card[data-choice="O"] .q-v-x{display:none}
 .q-card[data-state="ask"] .q-src{display:none}
 /* 문항 제한시간 — 켜져 있고 풀 문항이 남았으면 지금 문항 한 장만 보이고 초가 거꾸로 간다 (2026-11-30) */
-.q-tbar{display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--chip);font:600 12px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
+.q-tbar{display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--chip);font:600 12px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
 .q-panel[data-timed="1"] .q-tbar{display:flex}
 .q-panel[data-timed="1"][data-hascur="1"] .q-card:not([data-cur]){display:none}
 .q-tpos{white-space:nowrap}
@@ -413,7 +417,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-t-done[style*="var(--surface)"]{background:var(--gbg)!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 32%,transparent)!important}
 .q-t-weak[style*="var(--surface)"]{background:var(--neg-bg)!important;color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 32%,transparent)!important}
 /* 여백의 판례 O·X — 본문이 아니라 문제라는 것이 보이게 카드로 띄운다(본문과 다른 바탕). */
-.q-mhead{font:700 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);letter-spacing:.2px}
+.q-mhead{font:700 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);letter-spacing:.2px}
 .q-mhead span{margin-left:7px;font-weight:500;color:var(--ink-faint);letter-spacing:0}
 .q-mcard{background:var(--accent-tint);border:1px solid var(--accent-soft);border-radius:11px;padding:11px 13px}
 /* 설정(톱니) — 화면을 어떻게 보여줄지는 여기로 모았다.
@@ -424,7 +428,7 @@ mark.q-hit{background:var(--q-bg);color:var(--q-ink);border-radius:3px;padding:0
 .q-setback{position:fixed;inset:0;z-index:19}
 .q-setpanel{position:absolute;right:0;top:34px;z-index:20;min-width:232px;background:var(--surface);border:1px solid var(--line-12);border-radius:12px;box-shadow:0 10px 30px var(--scrim-2);padding:12px 13px;display:flex;flex-direction:column;gap:12px}
 .q-setrow{display:flex;flex-direction:column;gap:6px}
-.q-setlabel{font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.4px}
+.q-setlabel{font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.4px}
 .q-setbtns{display:flex;gap:6px}
 .q-setbtn{flex:1;padding:7px 0;border-radius:8px;text-align:center;cursor:pointer;background:var(--surface);border:1px solid var(--line-11);font-weight:500;font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
 html[data-theme="light"] .q-setbtn[data-k="theme-light"],
@@ -436,7 +440,7 @@ html[data-autorun="on"] .q-setbtn[data-k="autorun-on"], html[data-autorun="off"]
 @media (max-width:760px) and (pointer:coarse){ .q-gear{min-height:40px;min-width:40px} }
 /* 설정 단추: 글자를 가운데 두고 높이를 하나로(전에는 글자가 위에 붙고 아래가 비어 단추가 늘어나 보였다) */
 .q-setbtn{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;height:36px;min-height:0!important;padding:0 6px!important;line-height:1}
-.q-navtoggle{display:none;margin-left:auto;padding:6px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line-09);font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap;align-items:center;flex:none}
+.q-navtoggle{display:none;margin-left:auto;padding:6px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line-09);font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap;align-items:center;flex:none}
 .q-navtoggle::after{content:'목차 ▾'}
 html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
 @media (max-width:760px){
@@ -450,74 +454,74 @@ html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
 /* ── 첫 화면: 과목별 교재와 진도 (2026-11-26) ───────────────────
    로고스 첫 화면처럼 한눈에 — 다만 과목이 여럿이라 과목 카드 안에 교재 줄을 둔다.
    기능은 더 얹지 않는다: 이어 읽기·막대·한 줄 숫자뿐. */
-.q-homebtn{padding:5px 11px;border-radius:99px;border:1px solid var(--line-09);background:var(--chip);font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;flex:none}
+.q-homebtn{padding:5px 11px;border-radius:99px;border:1px solid var(--line-09);background:var(--chip);font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;flex:none}
 .q-homebtn[data-on="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
 .q-backbtn{padding-left:9px}
 .q-home{padding:24px 26px 40px;display:flex;flex-direction:column;gap:14px;background:var(--surface-2);flex:1}
 .q-home-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.q-home-due{font:600 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.q-home-due{font:600 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px;white-space:nowrap}
 .q-home-due-go{cursor:pointer}
 .q-home-resume{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line-09);cursor:pointer;min-width:0}
 @media (hover:hover){.q-home-resume:hover{border-color:var(--accent)}}
 .q-home-play{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-on);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
-.q-home-resume-t{font:700 13.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);flex:none}
-.q-home-resume-s{font:400 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.q-home-track{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
+.q-home-resume-t{font:700 13.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);flex:none}
+.q-home-resume-s{font:400 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.q-home-track{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
 .q-home-dot{width:9px;height:9px;border-radius:50%;flex:none}
 .q-home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .q-home-card{background:var(--surface);border:1px solid var(--line-08);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.q-home-subj{font:700 15px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-home-subj{font:700 15px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
 .q-home-book{display:flex;flex-direction:column;gap:6px;min-width:0}
 .q-home-book+.q-home-book{border-top:1px dashed var(--line-09);padding-top:11px}
-.q-home-bname{font:500 12.5px/1.45 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.q-home-bname{font:500 12.5px/1.45 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (hover:hover){.q-home-bname:hover{color:var(--accent-ink)}}
 .q-home-book[data-ready="false"] .q-home-bname{cursor:default;color:var(--ink-faint)}
 .q-home-bar{height:6px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex}
 .q-home-bar>div{background:var(--accent);border-radius:99px}
-.q-home-meta{font:400 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
-.q-home-go{align-self:flex-start;max-width:100%;font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--accent-tint);border:1px solid var(--accent-soft);padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-home-meta{font:400 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-home-go{align-self:flex-start;max-width:100%;font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--accent-tint);border:1px solid var(--accent-soft);padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-home-acts{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
 .q-home-acts:empty{display:none}
-.q-home-chip{font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--surface);border:1px solid var(--accent-soft);padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.q-home-chip{font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);background:var(--surface);border:1px solid var(--accent-soft);padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .q-home-chip-x{color:var(--ox-x,#c0574e)}
 .q-home-chip-fin{background:var(--accent-soft);border-color:transparent}
 /* 직전 정리 줄 — 결론을 가렸다가 누르면 보인다(개선안 6) */
-.q-fin{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:8px 10px;margin:4px 0;border-radius:9px;background:var(--surface);border:1px solid var(--line-08);cursor:pointer;font:400 calc(14px*var(--fs))/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-fin{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:8px 10px;margin:4px 0;border-radius:9px;background:var(--surface);border:1px solid var(--line-08);cursor:pointer;font:400 calc(14px*var(--fs))/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
 .q-fin-h{font-weight:700}
 .q-fin-t{color:transparent;background:var(--rule);border-radius:5px;transition:color .15s,background .15s;user-select:none}
 .q-fin.open .q-fin-t{color:var(--ink-soft);background:transparent;user-select:auto}
-.q-fin-go{margin-left:auto;font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);white-space:nowrap}
+.q-fin-go{margin-left:auto;font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);white-space:nowrap}
 /* 기록 칸(개선안 7·8) — 접어 둔다 */
 .q-home-rec{margin-top:10px;background:var(--surface);border:1px solid var(--line-08);border-radius:14px;padding:0 16px}
 .q-home-rec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;flex-wrap:wrap}
 .q-home-rec>summary::-webkit-details-marker{display:none}
-.q-home-rec>summary::after{content:'펼치기 ▾';margin-left:auto;font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-home-rec>summary::after{content:'펼치기 ▾';margin-left:auto;font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
 .q-home-rec[open]>summary::after{content:'접기 ▴'}
-.q-home-rec-t{font:700 13.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
-.q-home-rec-s{font:500 12px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
+.q-home-rec-t{font:700 13.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-home-rec-s{font:500 12px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
 .q-home-rec-body{display:flex;flex-direction:column;gap:10px;padding:2px 0 16px}
-.q-home-rec-h{font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);margin-top:6px}
+.q-home-rec-h{font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);margin-top:6px}
 .q-week{display:flex;gap:8px;align-items:flex-end;height:110px}
 .q-week-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}
-.q-week-n{font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);min-height:13px}
+.q-week-n{font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);min-height:13px}
 .q-week-bar{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;background:var(--surface-2);border-radius:6px;overflow:hidden}
 .q-week-bar>div{width:100%;background:var(--accent);opacity:.55;border-radius:6px 6px 0 0}
 .q-week-col[data-today="true"] .q-week-bar>div{opacity:1}
-.q-week-lab{font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-week-lab{font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
 .q-week-col[data-today="true"] .q-week-lab{color:var(--accent-ink);font-weight:700}
 .q-dist{display:grid;grid-template-columns:minmax(80px,140px) 1fr;gap:3px 12px;align-items:center}
-.q-dist-name{font:600 12px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-dist-name{font:600 12px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-dist-bar{height:8px;border-radius:99px;overflow:hidden;display:flex;background:var(--rule)}
 .q-dist-bar>div[data-k="0"]{background:var(--rule)}
 .q-dist-bar>div[data-k="1"]{background:var(--accent);opacity:.45}
 .q-dist-bar>div[data-k="2"]{background:var(--accent);opacity:.75}
 .q-dist-bar>div[data-k="3"]{background:var(--accent-ink)}
-.q-dist-txt{grid-column:2;font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
+.q-dist-txt{grid-column:2;font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)}
 .q-home-quota{background:var(--surface);border:1px solid var(--line-09);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:8px}
 .q-home-quota-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.q-home-quota-t{font:700 13.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
-.q-home-quota-v{font:500 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
-.q-home-goal{display:flex;align-items:center;gap:6px;font:500 12px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-home-quota-t{font:700 13.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
+.q-home-quota-v{font:500 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)}
+.q-home-goal{display:flex;align-items:center;gap:6px;font:500 12px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)}
 .q-home-goalbtn{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-10);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);background:var(--chip)}
 @media (max-width:760px){
   .q-home{padding:16px 16px 32px}
@@ -539,11 +543,11 @@ html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
 .q-blk{display:flex;align-items:center;gap:10px;margin:18px 0 6px;user-select:none}
 .q-blk:first-child{margin-top:0}
 .q-blk-rule{flex:1;height:1px;background:var(--line-08)}
-.q-blk-n{font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost);letter-spacing:.3px;
+.q-blk-n{font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost);letter-spacing:.3px;
   font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
 .q-blk b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;
   border:1px solid var(--line-10);border-radius:6px;cursor:pointer;background:var(--surface);
-  font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted);margin-left:-1px}
+  font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted);margin-left:-1px}
 .q-blk b:first-of-type{border-radius:6px 0 0 6px;margin-left:0}
 .q-blk b:last-of-type{border-radius:0 6px 6px 0}
 @media (hover:hover){.q-blk b:hover{color:var(--ink-2);background:var(--surface-2)}}
@@ -565,7 +569,7 @@ html[data-nav="1"] .q-navtoggle::after{content:'목차 ▴'}
   border:1px solid var(--line-15);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.14);
   overflow:hidden}
 .q-sel button{border:0;background:transparent;cursor:pointer;padding:7px 11px;
-  font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2)}
+  font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2)}
 @media (hover:hover){.q-sel button:hover{background:var(--surface-2)}}
 .q-sel button+button{border-left:1px solid var(--line-08)}
 .q-sel .q-sel-x{margin-left:auto;color:var(--ink-3);font-size:13px;padding:7px 12px}
@@ -592,7 +596,7 @@ html[data-theme="dark"] .ik-b{color:#8fb6ff}
 /* 「빈칸 아님」 — 푸는 김에 골라내는 단추(8단계 ④). 채점 옆에 있되 눈에 덜 띄게 둔다,
    거절이 쉬워야 쌓이지만 실수로 누를 만큼 쉬우면 안 된다. */
 .q-czno{padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:9px;
-  border:1px dashed var(--line-15);cursor:pointer;font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;
+  border:1px dashed var(--line-15);cursor:pointer;font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;
   color:var(--ink-faint);white-space:nowrap}
 @media (hover:hover){.q-czno:hover{color:var(--ink-muted);background:var(--surface-2)}}
 /* 빈칸 카드에 같이 뜨는 「그 카드의 다른 줄」(8단계 ①). 문제가 아니라 단서라 흐리게 둔다 —
@@ -605,12 +609,12 @@ html[data-theme="dark"] .ik-b{color:#8fb6ff}
   border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:7px;
   box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .q-run-top{display:flex;align-items:center;gap:10px}
-.q-run-name{font:700 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink)}
-.q-run-num{font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted);font-variant-numeric:tabular-nums}
-.q-run-time{flex:1;text-align:right;font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);
+.q-run-name{font:700 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink)}
+.q-run-num{font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.q-run-time{flex:1;text-align:right;font:700 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);
   font-variant-numeric:tabular-nums}
 .q-run-end{padding:4px 11px;border-radius:7px;cursor:pointer;background:var(--accent);
-  font:700 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:#fff;flex:none}
+  font:700 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:#fff;flex:none}
 .q-run-bar{height:4px;border-radius:2px;background:var(--line-08);overflow:hidden}
 .q-run-fill{height:100%;background:var(--accent);transition:transform .3s;transform-origin:left center}
 /* 세션 중에는 막대도 카드 단추도 맨 위에 붙는다. 그냥 두면 단추가 막대 밑으로 숨는다. */
@@ -623,7 +627,7 @@ html[data-theme="dark"] .ik-b{color:#8fb6ff}
   .q-running.q-cardsview > .q-blk{top:63px}
 }
 @media (max-width:760px){.q-input{font-size:16px;padding:12px 14px}.q-memo{font-size:16px}}
-body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}*{word-break:keep-all;overflow-wrap:break-word}a{color:var(--link)}@media (hover:hover){a:hover{color:var(--link-hover)}}
+body{margin:0;background:var(--bg);font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}*{word-break:keep-all;overflow-wrap:break-word}a{color:var(--link)}@media (hover:hover){a:hover{color:var(--link-hover)}}
 /* ── 좁은 화면 대응 ─────────────────────────────────────────────
    좌측 목차 256px + 본문이 가로로 나란한 구조라, 미디어 쿼리가 없으면 375px 화면에서
    콘텐츠가 685px 로 밀려 가로 스크롤이 생긴다. 골격은 두고 좁은 화면에서만 세로로 쌓는다.
@@ -757,14 +761,14 @@ body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,
 html[data-fs="xl"]{--fs:1.3}
 </style></helmet>
 
-<div class="q-shell" style="min-height:100vh;background:var(--bg);display:flex;font-family:-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">
+<div class="q-shell" style="min-height:100vh;background:var(--bg);display:flex;font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">
 
 <div role="navigation" aria-label="과목과 목차" class="q-side" style="width:256px;flex:none;background:var(--accent-side);border-right:1px solid var(--line-09);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden">
 <div style="padding:20px 20px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line-08)">
 <div style="font-size:19px;line-height:1;flex:none">⚖️</div>
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
 <div style="font:700 18px 'Noto Serif KR',serif;color:var(--ink);letter-spacing:-.2px;white-space:nowrap">{{ brand }}</div>
-<div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ brandSub }}</div>
+<div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ brandSub }}</div>
 </div>
 <div role="button" tabIndex="0" class="q-navtoggle" aria-label="목차 펼치기 또는 접기" title="목차 펼치기/접기" onClick="{{ toggleNav }}"></div>
 </div>
@@ -794,7 +798,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-for list="{{ navParts }}" as="p" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column">
 <sc-if value="{{ p.hasHead }}" hint-placeholder-val="{{ false }}">
-<div style="margin:17px 14px 8px;padding:7px 12px;border-radius:999px;background:var(--accent-head);border:1px solid var(--accent);font:700 12.5px/1.45 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-headink);text-align:center">{{ p.head }}</div>
+<div style="margin:17px 14px 8px;padding:7px 12px;border-radius:999px;background:var(--accent-head);border:1px solid var(--accent);font:700 12.5px/1.45 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-headink);text-align:center">{{ p.head }}</div>
 </sc-if>
 <div role="button" tabIndex="0" class="q-part" data-on="{{ p.open }}" onClick="{{ p.pick }}"><div class="q-part-bar"></div><div class="q-part-name"><span class="q-part-num">{{ p.num }}</span>{{ p.rest }}</div><div class="q-part-count">{{ p.count }}</div></div>
 <sc-if value="{{ p.open }}" hint-placeholder-val="{{ true }}">
@@ -810,9 +814,9 @@ html[data-fs="xl"]{--fs:1.3}
 </div>
 
 <div class="q-navbody" style="padding:11px 18px 12px;border-top:1px solid var(--line-08);display:flex;flex-direction:column;gap:7px">
-<div style="display:flex;justify-content:space-between;white-space:nowrap"><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">O·X 문항 {{ totalQ }}개</div><div style="font-weight:600;font-size:11px;color:var(--accent)">오답 {{ wrongQ }}개</div></div>
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div role="button" tabIndex="0" style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer" onClick="{{ doExport }}">기록 내보내기</div><div role="button" tabIndex="0" style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer" onClick="{{ doImport }}">불러오기</div><div role="button" tabIndex="0" title="지하철에서도 열리게 전 과목을 미리 받아 둔다" style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);cursor:pointer" onClick="{{ doOffline }}">{{ offlineLabel }}</div></div>
-<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><div style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink)">{{ note }}</div></sc-if>
+<div style="display:flex;justify-content:space-between;white-space:nowrap"><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">O·X 문항 {{ totalQ }}개</div><div style="font-weight:600;font-size:11px;color:var(--accent)">오답 {{ wrongQ }}개</div></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div role="button" tabIndex="0" style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer" onClick="{{ doExport }}">기록 내보내기</div><div role="button" tabIndex="0" style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);cursor:pointer" onClick="{{ doImport }}">불러오기</div><div role="button" tabIndex="0" title="지하철에서도 열리게 전 과목을 미리 받아 둔다" style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);cursor:pointer" onClick="{{ doOffline }}">{{ offlineLabel }}</div></div>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><div style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink)">{{ note }}</div></sc-if>
 <input id="lawmj-file" type="file" accept="application/json,.json" style="display:none" onChange="{{ onFile }}">
 </div>
 </div>
@@ -823,8 +827,8 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}"><a href="/" class="q-homebtn q-backbtn" aria-label="다른 앱 고르기" title="허브로 — 다른 앱 고르기" style="text-decoration:none">◀ 앱</a></sc-if>
 <sc-if value="{{ notHome }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-homebtn q-backbtn" aria-label="뒤로" title="뒤로 — 직전 화면" onClick="{{ goBack }}">‹ 뒤로</div></sc-if>
 <div role="button" tabIndex="0" class="q-homebtn" data-on="{{ isHome }}" aria-label="첫 화면 — 과목별 진도" title="첫 화면 — 과목별 진도" onClick="{{ goHome }}">홈</div>
-<div role="button" tabIndex="0" style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ goToc }}"><div style="width:3px;height:13px;border-radius:2px;background:var(--accent)"></div><div style="font:600 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">목차</div></div>
-<div style="font:400 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghostest)">{{ crumb }}</div>
+<div role="button" tabIndex="0" style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ goToc }}"><div style="width:3px;height:13px;border-radius:2px;background:var(--accent)"></div><div style="font:600 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">목차</div></div>
+<div style="font:400 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghostest)">{{ crumb }}</div>
 <div style="flex:1"></div>
 <div style="padding:5px 11px;border-radius:99px;background:var(--accent-soft);font-weight:700;font-size:11.5px;color:var(--accent-ink);white-space:nowrap;flex:none">D-{{ dday }}</div>
 <div class="q-setwrap">
@@ -867,7 +871,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
 <div class="q-home">
 <div class="q-home-head">
-<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font:700 32px/1 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-1px">D-{{ dday }}</div><div style="font:600 13.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap">변호사시험 2027.01.12</div></div>
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font:700 32px/1 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-1px">D-{{ dday }}</div><div style="font:600 13.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap">변호사시험 2027.01.12</div></div>
 <sc-if value="{{ hasHomeDue }}" hint-placeholder-val="{{ false }}">
 <div role="button" tabIndex="0" class="q-home-due q-home-due-go" title="오늘 다시 볼 모름 줄이 가장 많은 교재(없으면 다시 읽을 줄이 많은 교재, 그다음 문제가 가장 밀린 교재)로 갑니다" onClick="{{ homeDueGo }}">{{ homeDue }} ›</div>
 </sc-if>
@@ -947,16 +951,16 @@ html[data-fs="xl"]{--fs:1.3}
 <div class="q-toc" style="padding:24px 26px 34px;display:flex;flex-direction:column;gap:18px;background:var(--surface-2);flex:1">
 <div class="q-tocheadrow" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
 <div style="display:flex;flex-direction:column;gap:7px">
-<div style="display:flex;align-items:baseline;gap:12px"><div style="font:700 32px/1 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-1px">D-{{ dday }}</div><div style="font:600 13.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap">변호사시험 2027.01.12</div></div>
-<div style="font:400 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ sourceNote }}</div>
+<div style="display:flex;align-items:baseline;gap:12px"><div style="font:700 32px/1 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-1px">D-{{ dday }}</div><div style="font:600 13.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);white-space:nowrap">변호사시험 2027.01.12</div></div>
+<div style="font:400 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ sourceNote }}</div>
 </div>
-<div class="q-proghead" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none"><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ subjectName }} 진도 {{ doneCount }}/{{ topicCount }} {{ unitName }}</div><div class="q-progbar" style="width:190px;height:5px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex"><div style="width:{{ progressPct }};background:var(--accent)"></div></div></div>
+<div class="q-proghead" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none"><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ subjectName }} 진도 {{ doneCount }}/{{ topicCount }} {{ unitName }}</div><div class="q-progbar" style="width:190px;height:5px;border-radius:99px;background:var(--rule);overflow:hidden;display:flex"><div style="width:{{ progressPct }};background:var(--accent)"></div></div></div>
 </div>
 
 <div class="q-filterbar" style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
 <div style="flex:1;min-width:240px;position:relative;display:flex;align-items:center">
 <input id="lawmj-q" class="q-input" type="text" placeholder="{{ searchHint }}" onInput="{{ onQuery }}" onKeyDown="{{ onQueryKey }}">
-<sc-if value="{{ oneChar }}" hint-placeholder-val="{{ false }}"><div class="q-onechar" style="position:absolute;right:40px;font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);pointer-events:none">두 글자 이상</div></sc-if>
+<sc-if value="{{ oneChar }}" hint-placeholder-val="{{ false }}"><div class="q-onechar" style="position:absolute;right:40px;font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);pointer-events:none">두 글자 이상</div></sc-if>
 <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}"><div role="button" tabIndex="0" class="q-clear" aria-label="검색어 지우기" title="검색어 지우기" onClick="{{ clearQuery }}">✕</div></sc-if>
 </div>
 <sc-if value="{{ hasDue }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-due" title="기한이 된 문항을 모아 푼다" onClick="{{ openDue }}">{{ dueLabel }}</div></sc-if>
@@ -967,13 +971,13 @@ html[data-fs="xl"]{--fs:1.3}
 
 <div class="q-marks" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:0 30px 16px">
 <sc-if value="{{ hasMyMarks }}" hint-placeholder-val="{{ false }}">
-<div style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);margin-right:3px;letter-spacing:.2px;flex:none">내 표시</div>
+<div style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);margin-right:3px;letter-spacing:.2px;flex:none">내 표시</div>
 <sc-for list="{{ myMarks }}" as="m" hint-placeholder-count="3">
 <div role="button" tabIndex="0" class="q-mchip q-mymchip" data-on="{{ m.on }}" onClick="{{ m.pick }}">{{ m.name }}</div>
 </sc-for>
 <div style="width:1px;height:14px;background:var(--line-10);margin:0 4px;flex:none"></div>
 </sc-if>
-<div style="font:500 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);margin-right:3px;letter-spacing:.2px;flex:none">표시 모아보기</div>
+<div style="font:500 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter);margin-right:3px;letter-spacing:.2px;flex:none">표시 모아보기</div>
 <sc-for list="{{ marksMain }}" as="m" hint-placeholder-count="3">
 <div role="button" tabIndex="0" class="q-mchip" data-on="{{ m.on }}" onClick="{{ m.pick }}">{{ m.name }}</div>
 </sc-for>
@@ -991,21 +995,21 @@ html[data-fs="xl"]{--fs:1.3}
 <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:60px 0">
 <div style="max-width:380px;display:flex;flex-direction:column;gap:11px;align-items:center;text-align:center">
 <div style="width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--accent-ink)">{{ subjectName }}</div>
-<div style="font:700 15px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px">{{ emptyTitle }}</div>
-<div style="font:400 12.5px/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ emptyDesc }}</div>
+<div style="font:700 15px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px">{{ emptyTitle }}</div>
+<div style="font:400 12.5px/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ emptyDesc }}</div>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">‘{{ queryText }}’ 검색</div><div style="font:400 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ searchNote }}</div></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font:700 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">‘{{ queryText }}’ 검색</div><div style="font:400 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ searchNote }}</div></div>
 <div>{{ searchBody }}</div>
 <div>{{ searchTail }}</div>
 </div>
 </sc-if>
 <sc-if value="{{ isMark }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ markTitle }}</div><div style="font:400 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ markNote }}</div><div style="flex:1"></div><div role="button" tabIndex="0" style="font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ clearMark }}">모아보기 끄기 ✕</div></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div style="font:700 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ markTitle }}</div><div style="font:400 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ markNote }}</div><div style="flex:1"></div><div role="button" tabIndex="0" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ clearMark }}">모아보기 끄기 ✕</div></div>
 <div>{{ markBody }}</div>
 <div>{{ markTail }}</div>
 </div>
@@ -1013,7 +1017,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ isBrowse }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ parts }}" as="p" hint-placeholder-count="1">
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;align-items:center;gap:11px"><div style="font-weight:700;font-size:12px;letter-spacing:.6px;color:var(--accent-ink)">{{ p.label }}</div><div style="font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ p.name }}</div><div style="flex:1;height:1px;background:var(--line-10)"></div><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ p.count }}</div></div>
+<div style="display:flex;align-items:center;gap:11px"><div style="font-weight:700;font-size:12px;letter-spacing:.6px;color:var(--accent-ink)">{{ p.label }}</div><div style="font:700 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ p.name }}</div><div style="flex:1;height:1px;background:var(--line-10)"></div><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ p.count }}</div></div>
 <div class="q-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
 <sc-for list="{{ p.chapters }}" as="c" hint-placeholder-count="6">
 <div role="button" tabIndex="0" class="q-tcard" onClick="{{ c.open }}">
@@ -1039,7 +1043,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ isPage }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;flex:1">
 <div class="q-crumbbar" style="padding:11px 30px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line-08);background:var(--surface-2)">
-<div role="button" tabIndex="0" style="font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ goToc }}">{{ crumb }}</div><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghostest)">/</div><div style="font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ chapterTitle }}</div>
+<div role="button" tabIndex="0" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ goToc }}">{{ crumb }}</div><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghostest)">/</div><div style="font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink)">{{ chapterTitle }}</div>
 <div style="flex:1"></div>
 <div class="q-tools" style="display:flex;gap:6px;flex:none;white-space:nowrap">
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
@@ -1074,8 +1078,8 @@ html[data-fs="xl"]{--fs:1.3}
 
 <div class="q-bodycol" style="padding:44px 60px 32px;display:flex;flex-direction:column;gap:28px;max-width:980px;width:100%;box-sizing:border-box">
 <div style="display:flex;flex-direction:column;gap:11px;align-items:center;text-align:center">
-<div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost);letter-spacing:.3px">{{ pageEyebrow }}</div>
-<div style="font:700 27px/1.35 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-strong);letter-spacing:-.6px">{{ chapterTitle }}</div>
+<div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost);letter-spacing:.3px">{{ pageEyebrow }}</div>
+<div style="font:700 27px/1.35 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-strong);letter-spacing:-.6px">{{ chapterTitle }}</div>
 <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center">
 <sc-for list="{{ pageTags }}" as="g" hint-placeholder-count="3">
 <div style="padding:3px 9px;border-radius:6px;background:{{ g.bg }};font-weight:500;font-size:11px;color:{{ g.color }};font-variant-numeric:tabular-nums">{{ g.text }}</div>
@@ -1086,7 +1090,7 @@ html[data-fs="xl"]{--fs:1.3}
 
 <sc-if value="{{ hasOutline }}" hint-placeholder-val="{{ true }}">
 <div style="border:1px solid var(--line-10);border-radius:10px;background:var(--surface-2);overflow:hidden">
-<div role="button" tabIndex="0" class="q-ohead" style="padding:9px 13px;display:flex;align-items:center;gap:7px;cursor:pointer" onClick="{{ toggleOutline }}"><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ outlineIcon }}</div><div style="font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted)">{{ outlineLabel }}</div></div>
+<div role="button" tabIndex="0" class="q-ohead" style="padding:9px 13px;display:flex;align-items:center;gap:7px;cursor:pointer" onClick="{{ toggleOutline }}"><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ outlineIcon }}</div><div style="font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-muted)">{{ outlineLabel }}</div></div>
 <sc-if value="{{ outlineOpen }}" hint-placeholder-val="{{ true }}">
 <div class="q-olist" style="padding:2px 13px 11px;display:flex;flex-direction:column;gap:7px;max-height:230px;overflow-y:auto">
 <sc-for list="{{ outlineItems }}" as="o" hint-placeholder-count="5">
@@ -1111,7 +1115,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ showPager }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;justify-content:center;gap:14px;padding-top:6px">
 <div role="button" tabIndex="0" style="padding:7px 14px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:600;font-size:12px;color:{{ prevInk }}" onClick="{{ cardPrev }}">◀</div>
-<div style="font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.4px">{{ cardLabel }}</div>
+<div style="font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.4px">{{ cardLabel }}</div>
 <div role="button" tabIndex="0" style="padding:7px 14px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:600;font-size:12px;color:{{ nextInk }}" onClick="{{ cardNext }}">▶</div>
 </div>
 </sc-if>
@@ -1138,38 +1142,38 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-for list="{{ margins }}" as="m" hint-placeholder-count="2">
 <div class="q-mcard" role="button" tabIndex="0" style="display:flex;flex-direction:column;gap:5px;cursor:pointer" onClick="{{ m.reveal }}">
 <div style="display:flex;gap:6px;align-items:center"><div style="width:15px;height:15px;border-radius:4px;background:{{ m.badgeBg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:{{ m.badgeInk }}">{{ m.badge }}</div><div style="font-weight:600;font-size:11px;color:{{ m.labelColor }}">判例</div></div>
-<sc-if value="{{ m.hasCtx }}" hint-placeholder-val="{{ true }}"><div style="font:500 11px/1.5 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost)">{{ m.ctx }}</div></sc-if>
-<sc-if value="{{ m.hasFact }}" hint-placeholder-val="{{ true }}"><div style="font:400 12px/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)">{{ m.fact }}</div></sc-if>
-<div style="font:600 12px/1.7 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2)">{{ m.ask }}</div>
+<sc-if value="{{ m.hasCtx }}" hint-placeholder-val="{{ true }}"><div style="font:500 11px/1.5 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost)">{{ m.ctx }}</div></sc-if>
+<sc-if value="{{ m.hasFact }}" hint-placeholder-val="{{ true }}"><div style="font:400 12px/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)">{{ m.fact }}</div></sc-if>
+<div style="font:600 12px/1.7 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2)">{{ m.ask }}</div>
 </div>
 </sc-for>
 
 <div style="height:1px;background:var(--line-09)"></div>
 <div style="display:flex;flex-direction:column;gap:6px">
-<div style="font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.6px">조문</div>
-<div style="font:400 11.5px/1.8 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)">{{ statute }}</div>
+<div style="font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.6px">조문</div>
+<div style="font:400 11.5px/1.8 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft)">{{ statute }}</div>
 </div>
 <sc-if value="{{ hasMemo }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:6px">
-<div style="font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.6px">내 메모</div>
+<div style="font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);letter-spacing:.6px">내 메모</div>
 <textarea id="lawmj-memo" class="q-memo" placeholder="여백에 적어두기…" onInput="{{ onMemo }}"></textarea>
 </div>
 </sc-if>
 </div>
 </div>
 
-<div style="display:flex;align-items:center;gap:14px;padding-top:8px"><div style="flex:1;height:1px;background:var(--line-09)"></div><div style="font:400 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost)">{{ pageNo }}</div><div style="flex:1;height:1px;background:var(--line-09)"></div></div>
+<div style="display:flex;align-items:center;gap:14px;padding-top:8px"><div style="flex:1;height:1px;background:var(--line-09)"></div><div style="font:400 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-ghost)">{{ pageNo }}</div><div style="flex:1;height:1px;background:var(--line-09)"></div></div>
 </div>
 
 <div style="flex:1"></div>
 <div class="q-footbar" style="padding:14px 30px;background:var(--surface-2);border-top:1px solid var(--line-08);display:flex;align-items:center;gap:10px;position:sticky;bottom:0">
-<div role="button" tabIndex="0" class="q-step" style="font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ prev }}">‹ <span class="q-navlabel">{{ prevTitle }}</span></div>
-<div role="button" tabIndex="0" aria-label="맨 위로" title="맨 위로" style="padding:5px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--line-10);font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer;flex:none" onClick="{{ toTop }}">↑</div>
+<div role="button" tabIndex="0" class="q-step" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ prev }}">‹ <span class="q-navlabel">{{ prevTitle }}</span></div>
+<div role="button" tabIndex="0" aria-label="맨 위로" title="맨 위로" style="padding:5px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--line-10);font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer;flex:none" onClick="{{ toTop }}">↑</div>
 <div style="flex:1"></div>
-<sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" onClick="{{ toggleQuiz }}">이 장 판례 {{ caseCount }}개 O/X</div></sc-if>
-<sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" title="이 단원의 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
+<sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" onClick="{{ toggleQuiz }}">이 장 판례 {{ caseCount }}개 O/X</div></sc-if>
+<sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" title="이 단원의 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
 <a href="/MCQ/" class="q-mcq" title="선택형 앱으로" style="padding:9px 14px;border-radius:9px;font-weight:600;font-size:11.5px;color:var(--accent-on);background:var(--accent);cursor:pointer;white-space:nowrap;text-decoration:none;flex:none">선택형 →</a>
-<div role="button" tabIndex="0" class="q-step" style="font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ next }}"><span class="q-navlabel">{{ nextTitle }}</span> ›</div>
+<div role="button" tabIndex="0" class="q-step" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ next }}"><span class="q-navlabel">{{ nextTitle }}</span> ›</div>
 </div>
 </div>
 </sc-if>
@@ -1179,7 +1183,7 @@ html[data-fs="xl"]{--fs:1.3}
 <sc-if value="{{ quizOpen }}" hint-placeholder-val="{{ false }}">
 <div class="q-modal" style="position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:10" onClick="{{ toggleQuiz }}">
 <div class="q-panel" data-timed="{{ timedAttr }}" style="width:100%;max-width:720px;max-height:76vh;overflow-y:auto;overflow-x:hidden;background:var(--surface);border-radius:18px 18px 0 0;padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 40px var(--scrim-2)" onClick="{{ stop }}">
-<div style="display:flex;align-items:center;gap:10px"><div style="width:3px;height:14px;border-radius:2px;background:var(--accent)"></div><div style="font:700 15px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px">{{ deckTitle }}</div><div style="flex:1"></div><div class="q-score" style="font:500 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ quizScore }}</div><sc-if value="{{ hasStepNote }}" hint-placeholder-val="{{ false }}"><div style="font:600 11px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);white-space:nowrap">{{ stepNote }}</div></sc-if><div role="button" tabIndex="0" style="width:26px;height:26px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);cursor:pointer;flex:none" aria-label="암기 확인 닫기" onClick="{{ toggleQuiz }}">✕</div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="width:3px;height:14px;border-radius:2px;background:var(--accent)"></div><div style="font:700 15px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink);letter-spacing:-.3px">{{ deckTitle }}</div><div style="flex:1"></div><div class="q-score" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);white-space:nowrap">{{ quizScore }}</div><sc-if value="{{ hasStepNote }}" hint-placeholder-val="{{ false }}"><div style="font:600 11px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--accent-ink);white-space:nowrap">{{ stepNote }}</div></sc-if><div role="button" tabIndex="0" style="width:26px;height:26px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);cursor:pointer;flex:none" aria-label="암기 확인 닫기" onClick="{{ toggleQuiz }}">✕</div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ quizAllBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ quizAllInk }}" onClick="{{ showAll }}">{{ quizAllLabel }}</div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ quizWrongBg }};border:1px solid var(--line-10);font-weight:600;font-size:11px;color:{{ quizWrongInk }}" onClick="{{ showWrong }}">{{ quizWrongLabel }}</div>
@@ -1189,10 +1193,10 @@ html[data-fs="xl"]{--fs:1.3}
 <div style="flex:1"></div>
 <div role="button" tabIndex="0" style="padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--surface);border:1px solid var(--line-10);font-weight:500;font-size:11px;color:var(--ink-faint)" onClick="{{ resetQuiz }}">기록 지우고 다시</div>
 </div>
-<div style="font:400 12px/1.6 -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ deckHint }}</div>
+<div style="font:400 12px/1.6 Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">{{ deckHint }}</div>
 <div class="q-tbar"><div class="q-tpos"></div><div class="q-tgauge"><div class="q-tfill"></div></div><div class="q-tsec"></div><div class="q-tnext" role="button" tabIndex="0" onClick="{{ timedNext }}">다음 ▶</div></div>
 <sc-if value="{{ quizEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="padding:26px 0;text-align:center;font:400 12.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ quizEmptyText }}</div>
+<div style="padding:26px 0;text-align:center;font:400 12.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-fainter)">{{ quizEmptyText }}</div>
 </sc-if>
 <sc-for list="{{ quizCards }}" as="q" hint-placeholder-count="3">
 <div class="q-card" data-qid="{{ q.id }}" data-badge="{{ q.answer }}" data-state="{{ q.state }}" data-choice="{{ q.choice }}">
@@ -1930,7 +1934,7 @@ function ask(opt) {
       opt.choices.forEach(c => {
         const b = document.createElement('button');
         b.textContent = c.label;
-        b.setAttribute('style', 'padding:9px 14px;border-radius:9px;cursor:pointer;font:600 13px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;'
+        b.setAttribute('style', 'padding:9px 14px;border-radius:9px;cursor:pointer;font:600 13px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;'
           + 'border:1px solid var(--line-12);background:var(--surface-2);color:var(--ink-2)');
         b.onclick = () => done(c.v);
         grid.appendChild(b);
@@ -4450,13 +4454,13 @@ class Component extends DCLogic {
     const total = by.선택형.length + by.사례형.length + by.기록형.length;
     if (!total) return '';
 
-    const head = '<div style="font:700 12px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);'
+    const head = '<div style="font:700 12px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-2);'
       + 'margin:2px 0 10px">이 범위 기출 ' + total + '문'
       + '<span style="font-weight:500;color:var(--ink-faint)"> · ' + round + '회독</span></div>';
 
     const card = inner => '<div style="border:1px solid var(--line-10);border-radius:9px;'
       + 'padding:10px 12px;margin-bottom:8px;background:var(--surface-2)">' + inner + '</div>';
-    const label = (t, n) => '<div style="font:700 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;'
+    const label = (t, n) => '<div style="font:700 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;'
       + 'color:var(--accent-ink);margin-bottom:6px">' + t + ' ' + n + '</div>';
 
     let out = head;
@@ -4484,7 +4488,7 @@ class Component extends DCLogic {
       const list = by[site];
       if (!list.length) return;
       if (!open[site]) {
-        out += card('<div style="font:600 11.5px -apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">'
+        out += card('<div style="font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint)">'
           + site + ' ' + list.length + '문은 ' + (site === '사례형' ? 2 : 3) + '회독부터 뜬다</div>');
         return;
       }
