@@ -36,6 +36,7 @@ try{
   document.documentElement.dataset.fs = localStorage.getItem('lawmj_fs') || 'm';
   document.documentElement.dataset.lh = localStorage.getItem('lawmj_lh') || 'm';
   document.documentElement.dataset.autorun = localStorage.getItem('lawmj_autorun') || 'on';
+  document.documentElement.dataset.ttsrate = localStorage.getItem('lawmj_tts_rate') || '1';
 }catch(e){ document.documentElement.dataset.autorun='on'; document.documentElement.dataset.fs='m'; document.documentElement.dataset.lh='m'; }
 /* React 를 저장소 사본으로 돌린다 — CDN 이 막히거나 오프라인이어도 앱이 뜬다.
    support.js 의 cdnScriptFor() 가 이 표를 먼저 본다. 파일은 unpkg 원본과
@@ -73,6 +74,7 @@ window.__loadData = function (file, onDone) {
 <script src="./data-cards.js"></script>
 <script src="./data-ask.js"></script>
 <script src="./support.js"></script>
+<script src="./tts.js?v=1"></script>
 <!-- Pretendard: 다섯 앱 공통 글꼴(아이폰·맥·안드로이드·윈도우 모두 같은 모양, 2026-12-21). dynamic-subset 은 unicode-range 로
      쪼개져 있어 화면에 쓰인 글자 조각만 내려받는다. 안 받아진 동안은 뒤의 시스템 글꼴로 보인다. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -435,7 +437,8 @@ html[data-theme="light"] .q-setbtn[data-k="theme-light"],
 html[data-theme="dark"]  .q-setbtn[data-k="theme-dark"],
 html[data-fs="s"] .q-setbtn[data-k="fs-s"], html[data-fs="m"] .q-setbtn[data-k="fs-m"], html[data-fs="l"] .q-setbtn[data-k="fs-l"], html[data-fs="xl"] .q-setbtn[data-k="fs-xl"],
 html[data-lh="s"] .q-setbtn[data-k="lh-s"], html[data-lh="m"] .q-setbtn[data-k="lh-m"], html[data-lh="l"] .q-setbtn[data-k="lh-l"],
-html[data-autorun="on"] .q-setbtn[data-k="autorun-on"], html[data-autorun="off"] .q-setbtn[data-k="autorun-off"]
+html[data-autorun="on"] .q-setbtn[data-k="autorun-on"], html[data-autorun="off"] .q-setbtn[data-k="autorun-off"],
+html[data-ttsrate="0.85"] .q-setbtn[data-k="tts-0.85"], html[data-ttsrate="1"] .q-setbtn[data-k="tts-1"], html[data-ttsrate="1.25"] .q-setbtn[data-k="tts-1.25"], html[data-ttsrate="1.5"] .q-setbtn[data-k="tts-1.5"]
 {background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
 @media (max-width:760px) and (pointer:coarse){ .q-gear{min-height:40px;min-width:40px} }
 /* 설정 단추: 글자를 가운데 두고 높이를 하나로(전에는 글자가 위에 붙고 아래가 비어 단추가 늘어나 보였다) */
@@ -640,6 +643,18 @@ body{margin:0;background:var(--bg);font-family:Pretendard Variable,Pretendard,-a
         minmax(0,1fr) 172px        → minmax(0, 1fr) 172px   (쉼표 뒤 공백)
    그래서 폰에서 도구줄이 한 줄에 갇혀 「암기 확인」이 화면 밖으로 잘려 나갔고,
    판례 여백단도 본문 아래로 안 내려왔다. 문자열 맞히기를 그만두고 이름표로 겨눈다. */
+/* ── 음성으로 읽어주기(2026-12-23, tts.js) ─────────────────────────────
+   바닥 띠(늘 보이는 자리)에 「듣기」 단추 — 읽는 동안 「일시정지」와 ■(멈춤)으로 바뀐다.
+   읽는 줄은 옅은 바탕으로 표시하고, 화면 밖으로 나가면 따라 내려간다. */
+.q-tts{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--line-10);font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;font-weight:600;font-size:11.5px;color:var(--ink-soft);cursor:pointer;flex:none;white-space:nowrap;user-select:none}
+.q-tts[data-st="playing"],.q-tts[data-st="paused"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.q-tts-i{font-size:13px;line-height:1}
+.q-tts-stop{padding:5px 9px}
+.q-tts-now{background:var(--accent-tint)!important;box-shadow:-6px 0 0 var(--accent-tint),6px 0 0 var(--accent-tint);border-radius:4px;transition:background .2s}
+.q-voicesel{width:100%;height:36px;box-sizing:border-box;border-radius:8px;border:1px solid var(--line-11);background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:16px;padding:0 8px}
+.q-ttsnote{font-size:11px;line-height:1.5;color:var(--ink-faint)}
+@media (max-width:760px){ .q-tts-t{display:none} .q-tts{justify-content:center;min-width:44px} }
+@media (pointer:coarse){ .q-tts{min-height:40px;box-sizing:border-box} }
 @media (max-width:760px){
   /* 목차와 본문을 위아래로 */
   .q-shell{flex-direction:column!important}
@@ -855,6 +870,15 @@ html[data-fs="xl"]{--fs:1.3}
 <div role="button" tabIndex="0" class="q-setbtn" data-k="autorun-on" title="단원을 열면 그 단원 분량으로 타이머가 바로 돕니다" onClick="{{ autoOn }}">자동 시작</div>
 <div role="button" tabIndex="0" class="q-setbtn" data-k="autorun-off" title="「읽기 시작」을 눌러야 돕니다" onClick="{{ autoOff }}">직접 시작</div>
 </div></div>
+<sc-if value="{{ ttsOk }}" hint-placeholder-val="{{ true }}">
+<div class="q-setrow"><div class="q-setlabel">읽어주기 속도</div><div class="q-setbtns">
+<div role="button" tabIndex="0" class="q-setbtn" data-k="tts-0.85" onClick="{{ ttsSlow }}">느리게</div>
+<div role="button" tabIndex="0" class="q-setbtn" data-k="tts-1" onClick="{{ ttsNormal }}">보통</div>
+<div role="button" tabIndex="0" class="q-setbtn" data-k="tts-1.25" onClick="{{ ttsFast }}">빠르게</div>
+<div role="button" tabIndex="0" class="q-setbtn" data-k="tts-1.5" onClick="{{ ttsFaster }}">더 빠르게</div>
+</div></div>
+<div class="q-setrow"><div class="q-setlabel">읽어주기 목소리</div>{{ ttsVoiceSel }}</div>
+</sc-if>
 <sc-if value="{{ canEditMenu }}" hint-placeholder-val="{{ false }}">
 <div class="q-setrow"><div class="q-setlabel">이 단원</div><div class="q-setbtns">
 <div role="button" tabIndex="0" class="q-setbtn" title="본문 글을 직접 고칩니다(고친 것은 저장 전까지 되돌릴 수 있음)" onClick="{{ editFromMenu }}">본문 고치기</div>
@@ -1169,6 +1193,8 @@ html[data-fs="xl"]{--fs:1.3}
 <div class="q-footbar" style="padding:14px 30px;background:var(--surface-2);border-top:1px solid var(--line-08);display:flex;align-items:center;gap:10px;position:sticky;bottom:0">
 <div role="button" tabIndex="0" class="q-step" style="font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer" onClick="{{ prev }}">‹ <span class="q-navlabel">{{ prevTitle }}</span></div>
 <div role="button" tabIndex="0" aria-label="맨 위로" title="맨 위로" style="padding:5px 9px;border-radius:7px;background:var(--surface);border:1px solid var(--line-10);font:500 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-faint);cursor:pointer;flex:none" onClick="{{ toTop }}">↑</div>
+<sc-if value="{{ ttsOk }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-tts" data-st="{{ ttsState }}" aria-label="{{ ttsAria }}" title="{{ ttsAria }}" onClick="{{ ttsToggle }}"><span class="q-tts-i">{{ ttsIcon }}</span><span class="q-tts-t">{{ ttsText }}</span></div></sc-if>
+<sc-if value="{{ ttsActive }}" hint-placeholder-val="{{ false }}"><div role="button" tabIndex="0" class="q-tts q-tts-stop" aria-label="읽기 멈추기" title="읽기 멈추기" onClick="{{ ttsStop }}">■</div></sc-if>
 <div style="flex:1"></div>
 <sc-if value="{{ hasQuiz }}" hint-placeholder-val="{{ true }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" onClick="{{ toggleQuiz }}">이 장 판례 {{ caseCount }}개 O/X</div></sc-if>
 <sc-if value="{{ hasOut }}"><div role="button" tabIndex="0" class="q-oxbtn" style="padding:9px 14px;border-radius:9px;background:var(--surface);border:1px solid var(--line-11);font:600 11.5px Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Apple SD Gothic Neo,Malgun Gothic,Segoe UI,sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap" title="이 단원의 기출 5지선다를 선택형에서 시간을 재며 풉니다" onClick="{{ goOut }}">{{ outLabel }}</div></sc-if>
@@ -3598,6 +3624,8 @@ class Component extends DCLogic {
 
   componentDidMount() {
     CLOUD.start();
+    // 음성 읽기 상태(읽는 중·멈춤)·목소리 목록이 바뀌면 바닥 띠 단추를 다시 그린다
+    if (typeof NoteTTS !== 'undefined') NoteTTS.on(() => this.setState({ __tts: Date.now() }));
     // 다른 기기 기록을 받아 합쳤으면 다시 그린다
     window.addEventListener('lawmj-cloud', () => { BLK.byUnit.cache = null; this.setState({ __v: Date.now() }); });
     setupExamPopover();
@@ -4636,6 +4664,40 @@ class Component extends DCLogic {
 
   // 보기 설정 — 상태가 아니라 <html> 속성이다. 색·글자크기·줄간격이 전부
   // CSS 변수라 속성 한 글자만 바꾸면 되고, 화면을 다시 그릴 일이 없다.
+  // ── 음성으로 읽어주기 ───────────────────────────────────────
+  setTtsRate(v) {
+    document.documentElement.dataset.ttsrate = v;
+    try { localStorage.setItem('lawmj_tts_rate', v); } catch (e) {}
+  }
+  // 카드 보기에서 한 장을 다 읽으면 다음 장으로 넘겨 이어 읽는다(전문 보기는 단원 끝에서 멈춘다)
+  ttsNextCard() {
+    const c = this._ttsCards;
+    if (!c || !c.on || c.now >= c.n - 1) return;
+    this._ttsCards = { on: true, now: c.now + 1, n: c.n };
+    this.setState({ cardAt: c.now + 1 }, () => {
+      this.toCard();
+      setTimeout(() => {
+        const root = document.querySelector('#main .q-rich');
+        if (root) NoteTTS.start(root, { from: 'start', onFinish: () => this.ttsNextCard() });
+      }, 350);
+    });
+  }
+  ttsVoiceSelect() {
+    const vs = NoteTTS.voices();
+    if (!vs.length) return React.createElement('div', { className: 'q-ttsnote' }, '기기의 기본 한국어 목소리로 읽습니다.');
+    const cur = NoteTTS.currentVoice();
+    return React.createElement('select', {
+      className: 'q-voicesel', value: cur, 'aria-label': '읽어주기 목소리',
+      onChange: e => {
+        try { localStorage.setItem('lawmj_tts_voice', e.target.value); } catch (er) {}
+        this.forceUpdate();
+        // 고른 목소리를 바로 들려준다(읽는 중이 아닐 때만)
+        if (NoteTTS.state !== 'playing') NoteTTS.engines.device.speak('제천백십오조 제이항. 갑은 을에게 청구할 수 있다.', { voice: e.target.value, rate: +(document.documentElement.dataset.ttsrate || 1) });
+      }
+    }, vs.map(v => React.createElement('option', { key: v.voiceURI, value: v.voiceURI },
+      v.name.replace(/\s*\((ko|한국어)[^)]*\)\s*$/i, '') + (v.localService ? '' : ' · 온라인'))));
+  }
+
   setView(kind, v) {
     document.documentElement.dataset[kind] = v;
     try { localStorage.setItem('lawmj_' + kind, v); } catch (e) {}
@@ -4985,6 +5047,8 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    const ttsOn = typeof NoteTTS !== 'undefined' && NoteTTS.supported();
+    const ttsSt = ttsOn ? NoteTTS.state : 'idle';
     const st = this.state;
     // 현재 과목의 데이터 파일을 (아직이면) 이제 받는다 — 도착하면 재렌더
     const dataFile = DATA_FILES[st.subject];
@@ -5537,6 +5601,25 @@ class Component extends DCLogic {
         color: o.lv === 1 ? 'var(--ink-2)' : 'var(--ink-muted)',
         go: () => { this._jumpKey = o.k; this.runJump(); } })),
       toTop: () => window.scrollTo({ top: 0 }),
+      // ── 음성으로 읽어주기(tts.js) ── 엔진·읽기용 글 바꾸기는 tts.js 에 있고 여기는 단추만 단다.
+      // ⚠ 아이폰은 첫 소리를 누른 손 안에서 내야 한다 — NoteTTS.toggle 을 setState 보다 먼저, 바로 부른다.
+      ttsOk: ttsOn,
+      ttsState: ttsSt,
+      ttsActive: ttsOn && (ttsSt === 'playing' || ttsSt === 'paused'),
+      ttsIcon: ttsSt === 'playing' ? '⏸' : '🔊',
+      ttsText: ttsSt === 'playing' ? '일시정지' : ttsSt === 'paused' ? '이어 듣기' : '듣기',
+      ttsAria: ttsSt === 'playing' ? '읽기 일시정지' : ttsSt === 'paused' ? '멈춘 줄부터 이어 듣기' : '화면 위쪽 줄부터 소리 내어 읽기',
+      ttsToggle: () => {
+        const root = document.querySelector('#main .q-rich');
+        if (!root) return;
+        this._ttsCards = { on: !!st.cards, now: cardNow, n: unitCards.length };
+        const ok = NoteTTS.toggle(root, { onFinish: () => this.ttsNextCard() });
+        if (ok === false && NoteTTS.state === 'unsupported') this.say('이 브라우저는 음성 읽기를 지원하지 않습니다.');
+      },
+      ttsStop: () => NoteTTS.stop(),
+      ttsSlow: () => this.setTtsRate('0.85'), ttsNormal: () => this.setTtsRate('1'),
+      ttsFast: () => this.setTtsRate('1.25'), ttsFaster: () => this.setTtsRate('1.5'),
+      ttsVoiceSel: ttsOn ? this.ttsVoiceSelect() : null,
       settingsOpen: !!st.settings,
       // ⚙ 보기 설정 창도 기록 한 칸(화면 규칙 3, 2026-12-19 점검) — 전에는 창을 띄운 채 폰 뒤로를 누르면 창이 아니라 화면이 넘어갔고
       // 첫 화면에서는 앱 밖으로 나갔다. 연 칸은 앱 단추(⚙·바탕)로 닫을 때 history.back() 으로 지운다(닫는 일은 popstate 가 한다).
