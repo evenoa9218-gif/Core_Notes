@@ -67,11 +67,19 @@ window.__loadData = function (file, onDone) {
     var f = window.__dataWake[file]; delete window.__dataWake[file];
     if (f) f();
   };
-  document.head.appendChild(s);
+  // 과목 본문은 문항 층(data-ask.js, 2.8MB)이 온 뒤에 돌린다 — 문항·해설·빈칸이 본문과 함께 짜이므로
+  // 먼저 돌면 덮어쓰기가 빠진 문항이 나온다. 받는 일은 미리 시작해 둔다(preload).
+  var ask = window.__dataState['data-ask.js'];
+  if (file === 'data-ask.js' || ask === 'done' || ask === 'fail') { document.head.appendChild(s); return; }
+  var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = s.src;
+  document.head.appendChild(l);
+  window.__askWait.push(function () { document.head.appendChild(s); });
 };
+/* 문항 층은 첫 화면이 쓰지 않는다. 전에는 <script> 로 막고 받아서 첫 화면이 그만큼 늦게 떴다(2026-12-27). */
+window.__askWait = [];
+window.__loadData('data-ask.js', function () { window.__askWait.splice(0).forEach(function (f) { f(); }); });
 </script>
 <script src="./data-cards.js"></script>
-<script src="./data-ask.js"></script>
 <script src="./support.js"></script>
 <!-- Pretendard: 다섯 앱 공통 글꼴(아이폰·맥·안드로이드·윈도우 모두 같은 모양, 2026-12-21). dynamic-subset 은 unicode-range 로
      쪼개져 있어 화면에 쓰인 글자 조각만 내려받는다. 안 받아진 동안은 뒤의 시스템 글꼴로 보인다. -->
