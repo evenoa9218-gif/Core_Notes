@@ -1,0 +1,31 @@
+{"id":"윤민049","t":"제3자에 의한 채권침해","cat":"제2편 채권총론","lv":1,"tg":["★★","p.156-158"],"b":[
+ {"i":"y0op5s","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"※ 제3자의 채권침해 논리(사례) 구조<sup class=\"y-fr\">41)</sup>","k":"1je5l5"},
+ {"i":"yd97ob","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">41)</span> 논리(사례)구조는 민총 ‘이중매매’ 및 채총 ‘대상청구권’에서 검토하였다.","k":"9vefni"},
+ {"i":"14b70ye","o":"<div class=\"cs-callout y-box\">","k":"qtg2fh","b":[
+  {"i":"jq4nsp","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅰ. 제3자에 의한 채권침해가 있었는지 여부 확정</strong>","k":"1ybq65g"},
+  {"i":"1dqpzf6","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 채권의 귀속자체를 침해하거나<span class=\"y-s\">(채권의 준점유자로서 변제를 받아 진정한 채권자의 권리를 소멸시킨 경우)</span>, ② 채권의 목적인 급부를 침해하거나<span class=\"y-s\">(특정물의 인도를 목적으로 하는 채권에 있어서 제3자가 목적물을 멸실케 한 경우)</span>, ③ 책임재산을 감소시킨 경우<span class=\"y-s\">(제3자가 채무자와 공모하여 채무자의 책임재산을 빼돌린 경우)</span>와 같이 <strong>채권의 ‘실질적 가치’를 침해하는 경우</strong>","k":"koz3tm"},
+  {"i":"8eglqe","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅱ. 제3자의 채권침해에 대한 구제수단</strong>","k":"r5830z"},
+  {"i":"13f7lft","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 제750조의 성립요건과 관련하여 고의 및 위법성 충족 여부 검토, ② 채권에 기한 방해배제청구권(제214조의 유추적용)의 인정 여부 검토","k":"yergec"}
+ ]},
+ {"i":"3mfxza","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 불법행위책임 <span class=\"cs-stat y-ref\">[B-64a]</span>","k":"1ewfr5b"},
+ {"i":"1taqt9f","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"“제3자의 채권침해가 언제나 불법행위가 되는 것은 아니고, 채권침해의 태양에 따라 그 성립여부를 구체적으로 검토하여야 한다”(99다38699). 특히 고의·과실과 위법성이 문제된다.","k":"1fzkhta"},
+ {"i":"6bvf8p","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 귀속침해","k":"1u2hvut"},
+ {"i":"1fnmgd9","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"절대권 침해와 다를 바 없으므로 곧바로 위법성이 인정된다.","k":"1hislpb"},
+ {"i":"1djpsyp","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 급부침해","k":"gf6hsy"},
+ {"i":"irk5n7","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 독립한 경제주체 간의 경쟁적 계약관계<span class=\"y-n\">(공, 기, 해)</span>","k":"bt3e7d"},
+ {"i":"l3prwb","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"判例는 “독립한 경제주체 간의 경쟁적 계약관계에 있어서는 단순히 제3자가 채무자와 채권자 간의 계약내용을 알면서 채무자와 채권자 간에 체결된 계약에 위반되는 내용의 계약을 체결한 <strong>것만으로는 제3자의 고의·과실 및 위법성을 인정하기에 부족</strong>하고, ⅰ) <strong>제3자가 채무자와 적극 <span class=\"y-dot\">공</span>모하였다거나 또는</strong> ⅱ) <strong>제3자가 <span class=\"y-dot\">기</span>망·협박 등 사회상규에 반하는 수단을 사용하거나</strong> ⅲ) <strong>채권자를 <span class=\"y-dot\">해</span>할 의사로 채무자와 계약을 체결하였다는 등의 특별한 사정이 있는 경우에 한하여 제3자의 고의·과실 및 위법성을 인정하여야 한다</strong>”(99다38699)고 한다.","k":"1klhjgp"},
+ {"i":"1hadi3r","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 특정물채권에서 제3자가 목적물을 멸실·훼손케 한 경우","k":"bcv5zs"},
+ {"i":"1uup49f","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"제3자가 채권의 존재를 ‘<strong>알면서 고의로</strong>’ 목적물을 멸실·훼손케 한 경우에 한하여 채권 침해의 위법성을 인정하는 것이 타당하다.","k":"186buhk"},
+ {"i":"13fqb73","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 제3자가 채무자와 공모하여 책임재산을 감소시킨 경우","k":"1u7dsjg"},
+ {"i":"1qphmxs","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"判例는 “그 제3자의 행위가 채권자에 대하여 불법행위를 구성한다고 하기 위하여는 단순히 채무자 재산의 감소행위에 관여하였다는 것만으로는 부족하고 제3자가 채무자에 대한 채권자의 존재 및 그 채권의 침해사실을 <strong>알면서 채무자와 적극 공모하였다거나 채권행사를 방해할 의도로 사회상규에 반하는 부정한 수단을 사용</strong>하였다는 등 채권침해의 고의·과실 및 위법성이 인정되는 경우라야만 할 것”(2005다25021)이라고 한다.","k":"15y2ytx"},
+ {"i":"1vlts6i","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"아울러 “제3자가 채무자의 재산을 은닉하는 방법으로 채권자의 채권을 침해하는 불법행위를 한 경우, 그 손해는 ‘<strong>불법행위 시를 기준</strong>’으로 제3자의 채권침해가 없었다면 채권자가 채무자로부터 회수할 수 있었던 채권 금액 상당이다”라고 한다(2017다229338).<sup class=\"y-fr\">42)</sup>","k":"1x9gpox"},
+ {"i":"1foelh1","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">42)</span> <strong>[사실관계]</strong> 제3자 甲이 丙에 대해 채무를 지고 있는 乙에게 자신 명의의 계좌를 제공하여 乙로 하여금 자금을 입금하도록 함으로써 책임재산을 감소케 한 행위는 丙의 채권을 침해하는 불법행위에 해당하고, 이때 손해배상액은 불법행위 당시를 기준으로 산정해야 하며, 불법행위 성립 이후에 발생한 乙의 파산선고 등의 사정은 손해배상액 산정에 영향을 미치지 못한다.","k":"vhx06o"},
+ {"i":"1ew2hl8","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 채권에 기한 방해배제청구권 : 제214조 유추적용 <span class=\"cs-stat y-ref\">[B-64b]</span>","k":"ql676b"},
+ {"i":"13mhs1p","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 判例는 채권자가 침해자에 대하여 직접 토지의 인도를 구한 경우(80다1362)와 침해한 시설의 철거 등을 구한 경우(99다38699), 그 권리가 채권적 권리에 불과하여 대세적인 효력이 없다는 이유로 이들 청구를 부정하였다.","k":"13j6h25"},
+ {"i":"1fmrwxo","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 그러나 ‘<strong>임차권이 대항력을 갖춘 경우</strong>’에 임차권에 기한 방해배제청구권을 인정하고(99다67079), ‘<strong>상가분양에서 업종제한을 한 경우</strong>’와 같이 채권계약에 따른 권리라도 그것이 특별히 독점적 이익을 보장하기 위한 것인 때에는 일정한 요건 하에 독점적 이익을 침해하는 <span class=\"y-s\">(계약의 당사자 아닌)</span> 제3자에게 그 행위의 중지를 청구할 수 있는 효력<span class=\"y-s\">(예컨대 영업금지가처분)</span>을 인정한다(2006마164, 165)<strong>(2회 선택형)</strong>.","k":"1bhc0q3"},
+ {"i":"1h7mb7p","o":"<div class=\"cs-li y-note\" style=\"margin-left:0px\">","h":"<strong>제3자에 의한 부동산임차권 침해의 경우의 임차인 구제방법</strong>","k":"1vmhib4"},
+ {"i":"1sfiehx","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"제3자에 의한 부동산임차권 침해의 경우와 같이 ‘계속적’인 채권침해 행위로 인해 금전배상의 방법에 한계가 있는 경우 判例는 ‘대항력을 갖춘 임차권’ 등에 경우에 한해 방해배제청구권 등을 인정하고 있다(제214조의 유추적용).","k":"1akwtkh"},
+ {"i":"125g27y","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① <strong>[점유보호청구권]</strong> 임차인이 부동산을 점유하고 있는 경우에 인정된다(제204조, 제205조).","k":"15bqm95"},
+ {"i":"1bc8bc2","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <strong>[채권자대위권]</strong> 임차인은 소유자인 임대인이 갖는 물권적 청구권(제213조·제214조, 제207조·제205조)을 대위행사 할 수 있다.","k":"1k1tmu5"},
+ {"i":"19gwzv4","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ <strong>[부동산임차권에 기한 방해배제청구권]</strong> 부동산임차권이 대항력을 갖춘 경우에 한하여 인정된다.","k":"1f0hfz7"}
+]}

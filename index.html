@@ -150,7 +150,20 @@ html[data-theme="dark"] .q-theme::after{content:'☀'}
 .cs-h[data-lv="3"]{font-size:calc(15.5px * var(--fs,1));margin:24px 0 9px}
 .cs-h[data-lv="4"]{font-size:calc(14.5px * var(--fs,1));margin:16px 0 6px}
 .cs-h[data-lv="5"]{font-size:calc(14px * var(--fs,1));margin:13px 0 5px;color:var(--blue)}
+.cs-h[data-lv="6"]{font-size:calc(14px * var(--fs,1));margin:11px 0 4px;font-weight:600}
 .cs-h[data-lv]:first-child{margin-top:0}
+/* 윤동환 민법 암기장 — 책의 작은 글씨·두문자 점·각주·연필 표시·바탕 상자 (2026-12-29) */
+.y-s{font-size:.86em;font-weight:400;color:var(--ink-3,var(--ink-2));letter-spacing:-.2px}
+.cs-h .y-n{font-weight:400;font-size:.92em}
+.cs-h .y-ref{float:right;font-weight:500;font-size:.78em;margin-left:8px}
+.y-dot{text-emphasis:dot;-webkit-text-emphasis:dot;text-emphasis-position:over right;-webkit-text-emphasis-position:over right}
+.y-fr{font-size:.68em;font-weight:500;color:var(--blue);margin:0 1px;line-height:0}
+.cs-li.y-fn{font-size:calc(13px * var(--fs,1));line-height:1.75;color:var(--ink-3,var(--ink-2));margin:2px 0 8px;padding:6px 10px;border-left:2px solid var(--line-12);background:var(--surface-2,transparent);border-radius:0 6px 6px 0}
+.y-fm{color:var(--blue);font-weight:600;margin-right:2px}
+.cs-li.y-note{padding-left:1.5em;text-indent:-1.5em}.cs-li.y-note::before{content:"✎";color:var(--blue);display:inline-block;width:1.5em;text-indent:0}
+.cs-li.y-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.y-tbl table{border-collapse:collapse;min-width:100%;font-size:.94em;line-height:1.6}.y-tbl th,.y-tbl td{border:1px solid var(--line-12);padding:6px 9px;text-align:center;vertical-align:middle}.y-tbl th{background:var(--chip);font-weight:600;white-space:nowrap}.y-tbl td:first-child{white-space:nowrap}.y-tbl td:not(:empty){min-width:6.5em}
+.cs-li.y-sub{font-weight:600;color:var(--ink-strong);margin-bottom:10px}
+.cs-callout.y-box{background:var(--surface-2,rgba(120,140,160,.09));border-radius:8px;padding:12px 14px;margin:8px 0 14px}
 /* 본문은 양쪽 맞춤. 낱말 단위 줄바꿈(keep-all)인 채로 맞추면 낱말 사이가 들쭉날쭉 벌어지므로 본문만 글자 단위로 줄을 바꾼다
    (* 에 keep-all 이 걸려 있어 안쪽 span 까지 같이 풀어야 한다). 제목·칩은 그대로 둔다. */
 .cs-li,.cs-fact,.cs-ans,.cs-ans-in{text-align:left;line-break:strict}
@@ -1315,6 +1328,7 @@ const CRIM_CATS = [
 // 같이 들어 있었다. 형법에 들어가기만 해도 형소 1MB 를 받아 파싱했다.
 const DATA_FILES = {
   민법: 'data-civil.js',
+  민법윤동환: 'data-civil-yun.js',
   민사소송법: 'data-minso.js',
   형법: 'data-crim.js',
   형사소송법: 'data-crimpro.js',
@@ -1333,6 +1347,10 @@ const DATA_FILES = {
 // 진도·회독·O·X 도 블록 id / 문항 id 에 붙으므로 교재가 다르면 **저절로 갈린다.**
 // 류정모를 읽던 기록이 강성민으로 새지 않고, 그 반대도 없다.
 const BOOKS = {
+  민법: [
+    { id: '정연석', subject: '민법', label: '정연석 로스쿨 민법의 정석 9판(2026)' },
+    { id: '윤동환', subject: '민법윤동환', label: '윤동환 민법 암기장(2027 해커스변호사)' },
+  ],
   행정법: [
     { id: '류정모', subject: '행정법', label: '류정모 진리 행정법 암기장 제3판(2026)' },
     { id: '강성민', subject: '행정법강성민', label: '강성민 행정법 단권화 노트 제3판(2026)' },
@@ -1353,6 +1371,8 @@ const DATASETS = {
          cats: () => window.CRIMPRO_CATS_DATA || [] },
   민법: { key:'CIVIL_UNITS', label:'정연석 로스쿨 민법의 정석 9판(2026)', unit:'단원',
          cats: () => (window.CIVIL_UNITS_CATS || []).map(c => [c, c]) },
+  민법윤동환: { key:'CIVIL_YUN_UNITS', label:'윤동환 민법 암기장(2027 해커스변호사)', unit:'Set',
+         cats: () => window.CIVIL_YUN_CATS_DATA || [] },
   민사소송법: { key:'MINSO_UNITS', label:'박승수 민사소송법 암기장(2026)', unit:'논점',
          cats: () => window.MINSO_CATS_DATA || [] },
   헌법: { key:'CONST_UNITS', label:'류정모 진리 헌법 암기장 제3판(2026)', unit:'논점',
@@ -3581,7 +3601,7 @@ const LASTBY = {
 };
 
 // 첫 화면 — 과목 번들 폴더(units/…). 진도는 data-cards.js 의 CARD_SUBJ·CARD_N 과 블록 기록으로 잰다
-const HOME_DIR = { 민법:'민법', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
+const HOME_DIR = { 민법:'민법', 민법윤동환:'민법윤동환', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
   헌법:'헌법', 행정법:'행정법', 행정법강성민:'행정법강성민', 국제거래법:'국거', 상법:'상법' };
 const TRACK_DOT = { 민사법:'#d9a3b0', 형사법:'#9dbcd4', 공법:'#8aa89c', 선택법:'#efe9e1' };
 // 목표 회독 수 — 오늘 분량의 분자. 1~5, 기본 2.
@@ -3971,7 +3991,7 @@ class Component extends DCLogic {
         ? '오늘 복습 — ' + [dueLAll ? '모름 ' + fmt(dueLAll) + '줄' : '', oldAll ? '다시 읽기 ' + fmt(oldAll) + '줄' : '', dueAll ? '문제 ' + dueAll + '개' : ''].filter(Boolean).join(' · ')
         : '오늘 복습할 것이 없습니다',
       hasResume: !!newest,
-      resumeLabel: newest ? newest.subject.replace('행정법강성민', '행정법') + ' · ' + newest.title : '',
+      resumeLabel: newest ? (BOOK_OF[newest.subject] || newest.subject) + ' · ' + newest.title : '',
       resumeGo: () => { if (newest) go(newest.track, newest.subject,
         { view:'page', chapter: newest.chapter, cards: !!newest.cards }); }
     });
@@ -5391,7 +5411,7 @@ class Component extends DCLogic {
       hasQuery: !!qText,
       // 결과 머리의 「두 글자 이상 입력하세요」는 결과가 있을 때만 그려져 한 번도 보인 적이 없었다
       oneChar: qText.trim().length === 1,
-      searchHint: crim ? st.subject + ' 전문 검색 — 쟁점·조문·판례 (예: 상계, 366, 표현대리)' : '쟁점·조문 검색',
+      searchHint: crim ? (BOOK_OF[st.subject] || st.subject) + ' 전문 검색 — 쟁점·조문·판례 (예: 상계, 366, 표현대리)' : '쟁점·조문 검색',
       onQuery: e => { const v = e.target.value; clearTimeout(this._qt); this._qt = setTimeout(() => this.setQuery(v), 90); },   // 색인 뒤로 실제 작업이 40~60ms 라 더 기다릴 이유가 없다
       onQueryKey: e => { if (e.key === 'Enter') this.setQuery(e.target.value); },
       clearQuery: () => { const b = document.getElementById('lawmj-q'); if (b) b.value = ''; this.setQuery(''); },
