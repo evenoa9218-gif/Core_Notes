@@ -24,10 +24,12 @@ function inline(s) {
   if (/\{[.sn]:?|\*\*|__|\^\[/.test(s)) throw new Error('안 닫힌 표기: ' + s.slice(0, 80));
   return s;
 }
+// --check 파일…  : 그 파일들만 읽어 표기가 맞는지만 본다(아무것도 쓰지 않는다)
+const CHECK = process.argv[2] === '--check' ? process.argv.slice(3).sort() : null;
 function parse() {
   const sets = []; let cur = null, part = '', box = null, page = 0;
-  const files = fs.readdirSync(TX).filter(f => /\.txt$/.test(f)).sort();
-  for (const f of files) for (const raw of fs.readFileSync(path.join(TX, f), 'utf8').split('\n')) {
+  const files = CHECK ? CHECK : fs.readdirSync(TX).filter(f => /\.txt$/.test(f)).sort().map(f => path.join(TX, f));
+  for (const f of files) for (const raw of fs.readFileSync(f, 'utf8').split('\n')) {
     const ln = raw.replace(/\s+$/, ''); if (!ln) continue;
     let m;
     if ((m = /^@part (.+)$/.exec(ln))) { part = m[1]; continue; }
@@ -43,7 +45,7 @@ function parse() {
     if (ln === ']box') { box = null; continue; }
     const to = box ? box.items : cur.items;
     if ((m = /^@sub (.+)$/.exec(ln))) to.push({ type: 'sub', s: m[1] });
-    else if ((m = /^(#{1,4}) (.+)$/.exec(ln))) {
+    else if ((m = /^(#{1,5}) (.+)$/.exec(ln))) {
       let s = m[2], ref = ''; const r = /\s*\{(?![sn]:|\.)([^{}]+)\}$/.exec(s);
       if (r) { ref = r[1]; s = s.slice(0, r.index); }
       to.push({ type: 'h', lv: m[1].length + 1, s, ref });
@@ -87,7 +89,9 @@ function build(set, old) {
 const dump = u => '{' + ['id', 't', 'cat', 'lv', 'tg'].map(k => JSON.stringify(k) + ':' + JSON.stringify(u[k])).join(',') + ',"b":[\n'
   + (function lines(bs, d) { return bs.map(b => ' '.repeat(d) + (b.b ? '{"i":' + JSON.stringify(b.i) + ',"o":' + JSON.stringify(b.o) + ',"k":' + JSON.stringify(b.k) + ',"b":[\n' + lines(b.b, d + 1) + '\n' + ' '.repeat(d) + ']}' : JSON.stringify({ i: b.i, o: b.o, h: b.h, k: b.k }))).join(',\n'); })(u.b, 1) + '\n]}\n';
 function main() {
-  const sets = parse(); fs.mkdirSync(OUT, { recursive: true });
+  const sets = parse();
+  if (CHECK) { let n = 0; for (const s of sets) { const u = build(s, null); n += u.b.length; } console.log('표기 이상 없음:', sets.length + ' Set', n + '블록', sets.map(s => s.n).join(' ')); return; }
+  fs.mkdirSync(OUT, { recursive: true });
   const cats = []; const order = []; let blocks = 0;
   for (const s of sets) {
     if (!s.part) throw new Error('Set ' + s.n + ': 편(@part)이 없다');
