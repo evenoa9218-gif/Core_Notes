@@ -103,6 +103,10 @@ function main() {
     fs.writeFileSync(f, dump(u)); JSON.parse(dump(u)); order.push(u.id);
   }
   fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify({ subj: '민법윤동환', key: 'CIVIL_YUN_UNITS', catsKey: 'CIVIL_YUN_CATS_DATA', cats: cats.map(c => [c, c]), order }, null, 1) + '\n');
+  // 번들 머리의 편 목록(build_bundle.js 는 단원 줄만 다시 쓴다)
+  const bf = path.join(ROOT, 'data-civil-yun.js');
+  if (fs.existsSync(bf)) { const src = fs.readFileSync(bf, 'utf8');
+    fs.writeFileSync(bf, src.replace(/^window\.CIVIL_YUN_CATS_DATA = .*$/m, 'window.CIVIL_YUN_CATS_DATA = ' + JSON.stringify(cats.map(c => [c, c])) + ';')); }
   console.log('윤동환 민법 암기장', order.length + ' Set', blocks + '블록');
 }
 main();
