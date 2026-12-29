@@ -160,6 +160,10 @@ html[data-theme="dark"] .q-theme::after{content:'☀'}
 .y-fr{font-size:.68em;font-weight:500;color:var(--blue);margin:0 1px;line-height:0}
 .cs-li.y-fn{font-size:calc(13px * var(--fs,1));line-height:1.75;color:var(--ink-3,var(--ink-2));margin:2px 0 8px;padding:6px 10px;border-left:2px solid var(--line-12);background:var(--surface-2,transparent);border-radius:0 6px 6px 0}
 .y-fm{color:var(--blue);font-weight:600;margin-right:2px}
+/* 박승수 민법 암기장 — 위첨자 사건번호·기출 딱지·테두리 두문자 (2026-12-30) */
+.y-cn{font-size:.7em;font-weight:500;color:var(--ink-3,var(--ink-2));margin:0 2px 0 1px;line-height:0;letter-spacing:-.2px}
+.cs-stat.y-tag{display:inline-block;float:none;font-size:.74em;font-weight:600;margin:0 3px;padding:0 6px;border-radius:4px;background:var(--chip);color:var(--blue);white-space:nowrap;vertical-align:1px;line-height:1.6}
+.y-key{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 5px;margin:0 3px;font-size:.84em;font-weight:700;letter-spacing:2px;line-height:1.5}
 .cs-li.y-note{padding-left:1.5em;text-indent:-1.5em}.cs-li.y-note::before{content:"✎";color:var(--blue);display:inline-block;width:1.5em;text-indent:0}
 .cs-li.y-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.y-tbl table{border-collapse:collapse;min-width:100%;font-size:.94em;line-height:1.6}.y-tbl th,.y-tbl td{border:1px solid var(--line-12);padding:6px 9px;text-align:center;vertical-align:middle}.y-tbl th{background:var(--chip);font-weight:600;white-space:nowrap}.y-tbl td:first-child{white-space:nowrap}.y-tbl td:not(:empty){min-width:6.5em}
 .cs-li.y-sub{font-weight:600;color:var(--ink-strong);margin-bottom:10px}
@@ -1329,6 +1333,7 @@ const CRIM_CATS = [
 const DATA_FILES = {
   민법: 'data-civil.js',
   민법윤동환: 'data-civil-yun.js',
+  민법박승수: 'data-civil-park.js',
   민사소송법: 'data-minso.js',
   형법: 'data-crim.js',
   형사소송법: 'data-crimpro.js',
@@ -1350,6 +1355,7 @@ const BOOKS = {
   민법: [
     { id: '정연석', subject: '민법', label: '정연석 로스쿨 민법의 정석 9판(2026)' },
     { id: '윤동환', subject: '민법윤동환', label: '윤동환 민법 암기장(2027 해커스변호사)' },
+    { id: '박승수', subject: '민법박승수', label: '박승수 민법 암기장 2027(에듀비)' },
   ],
   행정법: [
     { id: '류정모', subject: '행정법', label: '류정모 진리 행정법 암기장 제3판(2026)' },
@@ -1373,6 +1379,8 @@ const DATASETS = {
          cats: () => (window.CIVIL_UNITS_CATS || []).map(c => [c, c]) },
   민법윤동환: { key:'CIVIL_YUN_UNITS', label:'윤동환 민법 암기장(2027 해커스변호사)', unit:'Set',
          cats: () => window.CIVIL_YUN_CATS_DATA || [] },
+  민법박승수: { key:'CIVIL_PARK_UNITS', label:'박승수 민법 암기장 2027(에듀비)', unit:'논점',
+         cats: () => window.CIVIL_PARK_CATS_DATA || [] },
   민사소송법: { key:'MINSO_UNITS', label:'박승수 민사소송법 암기장(2026)', unit:'논점',
          cats: () => window.MINSO_CATS_DATA || [] },
   헌법: { key:'CONST_UNITS', label:'류정모 진리 헌법 암기장 제3판(2026)', unit:'논점',
@@ -3601,7 +3609,7 @@ const LASTBY = {
 };
 
 // 첫 화면 — 과목 번들 폴더(units/…). 진도는 data-cards.js 의 CARD_SUBJ·CARD_N 과 블록 기록으로 잰다
-const HOME_DIR = { 민법:'민법', 민법윤동환:'민법윤동환', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
+const HOME_DIR = { 민법:'민법', 민법윤동환:'민법윤동환', 민법박승수:'민법박승수', 민사소송법:'민소', 최신판례:'최판', 형법:'형법', 형사소송법:'형소',
   헌법:'헌법', 행정법:'행정법', 행정법강성민:'행정법강성민', 국제거래법:'국거', 상법:'상법' };
 const TRACK_DOT = { 민사법:'#d9a3b0', 형사법:'#9dbcd4', 공법:'#8aa89c', 선택법:'#efe9e1' };
 // 목표 회독 수 — 오늘 분량의 분자. 1~5, 기본 2.
