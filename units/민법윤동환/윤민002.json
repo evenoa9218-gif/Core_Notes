@@ -1,0 +1,18 @@
+{"id":"윤민002","t":"민법의 법원","cat":"제1편 민법총칙","lv":1,"tg":["★","p.4"],"b":[
+ {"i":"8uxzi6","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 제1조의 의미 <span class=\"cs-stat y-ref\">[A-1]</span>","k":"19mqm1y"},
+ {"i":"1kl98vt","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"제1조는 “민사에 관하여 법률에 규정이 없으면 관습법에 의하고 관습법이 없으면 조리에 의한다”라고 하여 민법의 법원으로 인정되는 ‘범위’와 ‘적용순서’를 정하고 있다.","k":"aqq4ab"},
+ {"i":"1flfvad","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 관습이 법으로 되기 위한 요건 및 효과 <span class=\"cs-stat y-ref\">[A-5]</span>","k":"11zyw4f"},
+ {"i":"fvkben","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"관습이 법으로 되기 위해서는 ㉠ ‘<strong>관행</strong>’<span class=\"y-s\">(반복성)</span>이 존재하고, ㉡ 관행을 법규범으로 인식하는 ‘<strong>법적 확신</strong>’이 있어야 하며, ㉢ 관행이 헌법을 최상위규범으로 하는 전체 법질서에 반하지 않을 것으로서 ‘<strong>정당성과 합리성</strong>’을 갖출 것을 요한다(제1조).","k":"gqe0a2"},
+ {"i":"1e6qc3y","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"이러한 관습법은 민사에 관해 법원이 되며(제1조), 직권조사사항이며, 성문법과의 관계에서는 보충적인 효력을 갖는다(<strong>보충적 효력설</strong>)(80다3231).","k":"1v2tl4b"},
+ {"i":"1tx4cm6","o":"<div class=\"cs-li y-note\" style=\"margin-left:0px\">","h":"<strong>[비교]</strong> 이에 비해 사실인 관습이란 ‘법적 확신을 얻지 못한 관행’으로 ‘법률행위 해석의 기준’이 된다(제106조).","k":"1h9xn07"},
+ {"i":"dsx37a","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 종중 구성원에 대한 관습법의 효력 <strong>[15사법]</strong> <span class=\"cs-stat y-ref\">[핵심사례 A-01]</span>","k":"cd4r19"},
+ {"i":"1b25ywp","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 관습법의 성립요건 및 효력요건<span class=\"y-s\">(관행, 법적확신, 정당성과 합리성)</span>","k":"16ei8m"},
+ {"i":"1ksr9jy","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 종중 구성원의 자격을 성년 남자만으로 제한하는 종래 관습법의 효력<span class=\"y-s\">(효력상실)</span>","k":"1nimqd5"},
+ {"i":"145yvua","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"종중 구성원의 자격을 성년 남자만으로 제한하는 종래 관습법에 대해 대법원은 <strong>헌법상 남녀평등의 원칙을 최상위 규범으로 하는 변화된 우리의 전체 법질서에 부합하지 아니하여 정당성과 합리성이 있다고 할 수 없어</strong> 더 이상 법적 효력을 가질 수 없게 되었다고 한다(전합2002다1178).","k":"2dupmk"},
+ {"i":"wf7agz","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 관습법이 효력상실된 경우 소급효가 있는지 여부<span class=\"y-s\">(예외적으로 당해 사건에 소급효 인정)</span>","k":"enanm5"},
+ {"i":"1hxnrv4","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"4. 관습법으로서 효력이 없는 경우 종중 구성원의 자격","k":"p2x1rt"},
+ {"i":"bh67u6","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 조리에 의한 보충<span class=\"y-s\">(제1조에 따라 법률에 규정이 없으면 관습법, 관습법이 없으면 조리에 의한다)</span>","k":"u03t3p"},
+ {"i":"f4hqwp","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 판례<span class=\"y-s\">(종중은 자연발생적인 종족집단이므로 성별의 구별이 없어야 하는 것이 조리에 합당)</span>","k":"1rycy2p"},
+ {"i":"1o7ds9d","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅳ. 조리<span class=\"y-s\">(條理)</span>의 법원성 <span class=\"cs-stat y-ref\">[A-3]</span>","k":"o6at1g"},
+ {"i":"qobfvg","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"과거에는 ‘조리’에 부합하였던 법규범이라도 사회관념과 법의식의 변화 등으로 인해 헌법을 최상위 규범으로 하는 전체 법질서에 부합하지 않게 되었다면, 대법원은 그러한 법규범이 현재의 법질서에 합치하도록 하여야 한다. 따라서 ‘<strong>제사주재자</strong>’(제1008조의3)는 우선적으로 공동상속인들 사이의 협의에 의해 정하되, 협의가 이루어지지 않는 경우에는 피상속인의 직계비속 중 남녀, 적서를 불문하고 <strong>최근친의 연장자</strong>가 제사주재자로 우선한다고 보는 것이 ‘<strong>조리’에 부합</strong>한다고 한다<span class=\"y-s\">(전합2018다248626)</span><strong>(13회, 14회 선택형)</strong>.","k":"18xd50s"}
+]}

@@ -10,6 +10,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SUBJ = {
   민법:   ['data-civil.js',   'CIVIL_UNITS'],
+  // 윤동환 민법 암기장 — tools/yun/build.js 가 옮겨 적은 글(tools/yun/tx)에서 단원을 짓는다
+  민법윤동환: ['data-civil-yun.js', 'CIVIL_YUN_UNITS'],
   헌법:   ['data-const.js',   'CONST_UNITS'],
   행정법: ['data-admin.js',   'ADMIN_UNITS'],
   // 한 과목에 교재가 둘 — 속으로는 별개 과목이라 번들도 따로다(index.html 의 BOOKS 참고)

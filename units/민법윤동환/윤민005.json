@@ -1,0 +1,15 @@
+{"id":"윤민005","t":"사정변경의 원칙","cat":"제1편 민법총칙","lv":1,"tg":["★","p.8-9"],"b":[
+ {"i":"hjxwt9","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 일반원칙으로서의 사정변경원칙의 인정 여부 <span class=\"cs-stat y-ref\">[A-27]</span>","k":"6nnod6"},
+ {"i":"np9e4k","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 일시적 계약관계의 경우","k":"k3ee4f"},
+ {"i":"1f6cth9","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 判例는 “사정변경으로 인한 계약해제는 <strong>계약준수 원칙의 예외로서 인정된다</strong>”(2004다31302)고 하나, 사정변경의 원칙을 이유로 ‘해제권’을 인정한 경우는 사실상 없다.","k":"1onfb32"},
+ {"i":"1vzimp","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 지방자치단체로부터 매수한 토지가 공공용지로 편입되어 매수인이 의도한 음식점의 건축이 불가능하게 된 것은 ‘<strong>주관적 사정</strong>’에 불과할 뿐 계약의 기초가 되었던 ‘객관적인 사정’이 변경된 것은 아니므로 사정변경을 이유로 ‘해제’할 수 없다(2004다31302).","k":"18qy9xk"},
+ {"i":"1jp5rh7","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ “<strong>제599조의 입법취지에 비추어</strong> 금전소비대차계약이 성립된 이후에 차주의 신용불안 등이 생겨 장차 대주의 대여금반환청구권 행사가 위태롭게 되는 등 사정변경이 생기고 이로 인하여 당초의 계약내용에 따른 대여의무를 이행케 하는 것이 공평과 신의칙에 반하게 되는 경우에 대주는 대여의무의 이행을 거절할 수 있다”(2017다224302).","k":"w1d2ol"},
+ {"i":"t0g6ve","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 계속적 계약관계의 경우","k":"zscwl5"},
+ {"i":"qg0zq4","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 判例는 대표적으로 계속적 보증계약의 경우 사정변경을 이유로 ‘해지권’을 인정하거나 ‘책임제한’을 인정하고 있다<span class=\"y-s\">(상세한 내용은 Set 056.참고)</span>.","k":"pmckyv"},
+ {"i":"1wqze4m","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② 임대차에서 차임불증액 특약이 있더라도 사정변경에 기한 차임 증액을 긍정하고 있다(96다34061)<span class=\"y-s\">(차임불감액특약은 제652조, 제628조에 의해 무효이나 차임불증액특약은 유효하다)</span>.","k":"y5qoe1"},
+ {"i":"1mumi1s","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"③ 判例는 주택건설사업을 위한 견본주택 건설을 목적으로 토지임대차 계약을 체결하면서 특약사항으로 위 ‘<strong>목적을 명시</strong>’하였는데, 지자체로부터 가설건축물 축조신고 반려통보 등을 받고 위 토지에 견본주택을 건축할 수 없게 된 경우, <strong>사정변경</strong>을 이유로 계약을 ‘<strong>해지</strong>’할 수 있다고 보았다(2020다254846).","k":"157yb8n"},
+ {"i":"1k8oif0","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 사정변경의 원칙의 요건 <span class=\"cs-stat y-ref\">[A-28]</span>","k":"1z06b16"},
+ {"i":"1jdrait","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"사정변경의 원칙이 적용되기 위해서는 ㉠ 법률행위 성립의 ‘<strong>기초</strong>’가 된 ‘<strong>객관적 사정</strong>’이 ㉡ 당사자가 ‘<strong>예견하지 못했던 사유</strong>’<span class=\"y-s\">(당사자의 귀책사유 없이)</span>로 인해 ‘<strong>현저히 변경</strong>’되어, ㉢ 당초의 내용대로 그 효과를 강제하는 것이 당사자 일방에게 ‘<strong>명백하게 부당</strong>’하게 될 것을 요건으로 한다.","k":"paed3v"},
+ {"i":"1oq8r73","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 사정변경의 원칙의 효과 <span class=\"cs-stat y-ref\">[A-29]</span>","k":"1ngy9bs"},
+ {"i":"ikckk1","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① 우선 법률행위의 보충적 해석을 통해 계약내용을 변화된 현실에 맞게 <strong>수정</strong>해 보아야 한다<strong>(1차적 효과)</strong>. ② 계약의 수정이 불가능하거나 계약의 존속이 피해당사자에게 기대불가능할 때에는 계약을 소멸시킬 수 있는 <strong>해제권 또는 해지권</strong>이 발생한다<strong>(2차적 효과)</strong>","k":"cbz59b"}
+]}
