@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 윤동환 민법 암기장(2026 해커스변호사, 2025-03) — 옮겨 적은 글(tools/yun/tx/*.txt) → units/민법윤동환/*.json
+// 윤동환 「2027 해커스변호사 민법의 맥 암기장」(2026-03) — 옮겨 적은 글(tools/yun/tx/*.txt) → units/민법윤동환/*.json
 //
 // 옮겨 적은 글은 책 쪽 그림을 보고 적은 것이다(스캔본의 글자 층은 오독이 많아 쓰지 않았다).
 // 표기:
@@ -76,6 +76,7 @@ function build(set, old) {
       if (it.type === 'box') { const kids = conv(it.items); const b = mk('<div class="cs-callout y-box">', kids.map(x => x.k).join(''), { b: kids }); out.push(b); continue; }
       if (it.type === 'table') { out.push(mk('<div class="cs-li y-tbl" style="margin-left:0px">', '<table>' + it.rows.map((r, n) => '<tr>' + r.map(c => (n ? '<td>' : '<th>') + inline(c).replace(/ \/\/ /g, '<br>') + (n ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>')); continue; }
       if (it.type === 'h') out.push(mk('<div class="cs-h" data-lv="' + it.lv + '">', inline(it.s) + (it.ref ? ' <span class="cs-stat y-ref">[' + esc(it.ref) + ']</span>' : '')));
+      else if (it.type === 'sub' && /^\^\[\d+\]$/.test(it.s)) { /* Set 제목 띠에 붙은 각주: 번호 줄은 만들지 않고 각주 글만 */ }
       else if (it.type === 'sub') out.push(mk('<div class="cs-li y-sub" style="margin-left:0px">', inline(it.s)));
       else if (it.type === 'note') out.push(mk('<div class="cs-li y-note" style="margin-left:0px">', inline(it.s)));
       else out.push(mk('<div class="cs-li" style="margin-left:' + it.ind * 16 + 'px">', inline(it.s)));

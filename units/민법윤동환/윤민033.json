@@ -1,0 +1,39 @@
+{"id":"윤민033","t":"특정물채권 및 종류채권","cat":"제2편 채권총론","lv":1,"tg":["★★","p.101-104"],"b":[
+ {"i":"b6rtud","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 특정물인도채무자의 선관의무 <span class=\"cs-stat y-ref\">[B-4]</span>","k":"19h4bpz"},
+ {"i":"hch25b","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 의 의","k":"23ck18"},
+ {"i":"35y08c","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"특정물채권의 채무자는 ‘<strong>특정물인도채무가 성립한 때</strong>’부터 ‘<strong>특정물을 현실로 인도할 때</strong>’까지 선량한 관리자의 주의로 ‘보존’<span class=\"y-s\">(보관에 한하는 것은 아니다)</span>하여야 한다(제374조). 이는 독자적인 성격을 갖는 의무는 아니고, 특정물 인도의무가 ‘이행불능’이 되거나 ‘불완전하게 이행’된 경우에 그에 관한 채무자의 과실<span class=\"y-s\">(추상적 경과실)</span>을 판단하는 기준이 된다.","k":"1sagceu"},
+ {"i":"1xuwrcs","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 의무부담의 존속기간 및 증명책임","k":"9sgco4"},
+ {"i":"1gw7o8q","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"여기서 ‘목적물을 인도하기까지’의 의미는 ‘이행기’까지가 아니라 <strong>채무자가 ‘실제로’ 물건을 인도할 때까지</strong>를 뜻한다<span class=\"y-s\">(통설)</span>. 그러나 이행기가 지난 후에는 이행지체로 채무자의 책임이 가중되거나(제392조) 채권자지체로 채무자의 책임이 감경되므로(제401조), <strong>이행기 이후 실제로 인도할 때까지의 사이에 채무자가 선관주의의무를 부담하는 것은 이행지체나 채권자지체가 성립하지 않는 경우로서,</strong> ⅰ) 이행기에 이행하지 않은 것이 불가항력에 기한 경우이거나(제390조 단서) ⅱ) 채무자에게 유치권이나 동시이행의 항변권과 같이 이행의 지연을 정당화하는 사유가 존재하는 경우에 국한된다. 그리고 이러한 선관주의의무를 다하였는지의 증명책임은 채무자가 부담한다(91다22605,22612).","k":"yrh9w4"},
+ {"i":"1pteqj5","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 종류채권의 특정","k":"r8ix6m"},
+ {"i":"xpmfnw","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 종류채권의 개념 및 구별기준 <span class=\"cs-stat y-ref\">[B-6]</span>","k":"soymyh"},
+ {"i":"16ct4xs","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"‘종류채권’이란 일정한 종류에 속하는 물건의 일정량의 인도를 목적으로 하는 <span class=\"y-s\">(불특정물)</span>채권을 말한다. 종류물인지 여부<span class=\"y-s\">(개성의 중시 여부)</span>는 거래의 일반관념에 의하여 객관적으로 정해지는 것이 아니라, <strong>당사자의 의사</strong>를 표준으로 하여 정하여 진다. 判例는 <strong>특정회사의 주식을 명의신탁한 경우,</strong> 주식은 주주가 출자자로서 회사에 대하여 가지는 지분으로서 동일 회사의 동일 종류 주식 상호간에는 그 개성이 중요하지 아니하므로 <strong>명의신탁해지에 따른 반환채무는 종류채무</strong>라고 보았다(2014다37040).","k":"1vjos19"},
+ {"i":"v9vjim","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 특정의 방법 <span class=\"cs-stat y-ref\">[B-7]</span>","k":"z5sohr"},
+ {"i":"lx98ei","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 채무자가 ‘이행에 필요한 행위를 완료’ 함으로써 행하는 특정<span class=\"y-s\">(제375조 2항)</span>","k":"q6g1o9"},
+ {"i":"3bq10f","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"채무의 원칙적인 형태는 ‘지참채무’인바(제467조 2항), 지참채무는 채권자의 주소에서 현실의 제공을 한 때(제460조 본문), 즉 목적물이 채권자의 주소에 도달하고 채권자가 언제든지 수령할 수 있는 상태에 놓여진 때에 특정된다. 다만 채권자가 미리 수령을 거절한 때에는 구두제공과 함께 목적물을 분리·지정한 때 특정된다(제460조 단서 참고).","k":"1nh1qcp"},
+ {"i":"ps7suh","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 지정권자에 의한 특정<span class=\"y-s\">(제375조 2항)</span>","k":"cz1xi7"},
+ {"i":"1yvsc9v","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"지정권자가 지정권을 행사하지 않는 경우에는 선택채권(제381조)의 경우와는 달리 채무자가 이행에 필요한 행위를 완료하였을 때 특정이 된다<span class=\"y-s\">(통설)</span>. 다만 判例는 제한종류채권<span class=\"y-s\">(재고채권)</span>에 있어서 채무자가 이행에 필요한 행위를 하지 않거나 지정권자로 된 채무자가 이행할 물건을 지정하지 않은 경우에는 <strong>제381조를 준용</strong>하여 지정권이 채권자에게 이전한다고 한다(2000다24856).","k":"1xytqet"},
+ {"i":"1qfhmr","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 특정의 효과<span class=\"y-s\">(급, 선, 대)</span> <span class=\"y-s\"><strong>[4회 사례형]</strong></span> <span class=\"cs-stat y-ref\">[B-8]</span>","k":"4xwyky"},
+ {"i":"1us0hy1","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) <span class=\"y-dot\">급</span>부<span class=\"y-s\">(물건)</span>위험 이전 여부","k":"hxq3ii"},
+ {"i":"x4vwle","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"목적물의 특정으로 급부<span class=\"y-s\">(물건)</span>의 위험이 채권자에게 이전한다. 따라서 특정된 물건이 그 후 어떤 사정으로 滅失한 경우에는, 채무자는 다른 종류물로 다시 이행하여야 할 의무<span class=\"y-s\">(조달의무)</span>를 지지는 않으며 그 인도의무를 면한다<strong>(6회 선택형)</strong>. 다만 물건의 멸실에 대하여 채무자에게 책임이 있는 경우(제374조), 그가 손해배상책임을 질 수는 있지만 이는 급부위험과 별개의 문제이다.","k":"13d9ocl"},
+ {"i":"12w9qt1","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) <span class=\"y-dot\">선</span>관주의의무","k":"t4mobl"},
+ {"i":"1knvto7","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"특정물채권의 채무자는 특정물을 인도할 때까지 선량한 관리자의 주의로 보존하여야 한다(제374조). 물론 이러한 선관주의 의무는 가중되는 경우(제392조)도 있고, 경감되는 경우(제401조)도 있다.","k":"ym6era"},
+ {"i":"970ei0","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(3) <span class=\"y-dot\">대</span>가위험 이전 여부","k":"67bixu"},
+ {"i":"q49t91","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"특정이 되어도 대가위험은 여전히 채무자에게 남아 있다(제537조). 다만, 특정 후에 채권자 지체가 발생하면 대가의 위험은 채무자로부터 채권자에게 이전되므로(제538조) 특정은 대가위험을 이전시키기 위한 전제조건이 된다.","k":"a2j3q1"},
+ {"i":"79dhve","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"※ 쌍무계약에서 채무자가 채무를 변제제공<span class=\"y-n\">(제460조)</span>하였으나 채권자가 현실수령하지 않은 상태의 법률효과 ★★★","k":"1i1fbd"},
+ {"i":"yg8ejt","o":"<div class=\"cs-callout y-box\">","k":"yglclk","b":[
+  {"i":"uqqidr","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅰ. 채무자측 효과</strong>","k":"1imhc7c"},
+  {"i":"18ccuna","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"종류채권의 특정 관련(제375조 2항), 이행지체 책임 면제(제461조), 변제공탁에 따른 채무 소멸(제487조).","k":"3fpw7l"},
+  {"i":"lrhan1","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅱ. 채권자측 효과</strong>","k":"1u0y0sh"},
+  {"i":"3uyrrz","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"채권자지체 발생(제400조),<sup class=\"y-fr\">4)</sup> 동시이행항변권 소멸에 따라 자신의 채무에 대한 이행지체 발생","k":"y4c3h1"},
+  {"i":"1xkkp2j","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">4)</span> 다만 判例는 채권자가 미리 수령을 확고하게 거절한 경우에는 채무자는 구두제공조차 하지 않더라도 채무불이행책임을 면하나(94다16083), 대가위험을 상대방에게 이전시키기 위해서는(제538조 1항 후문) 채무자의 변제제공(현실제공이나 구두제공)이 필요하다고 한다(2001다79013).","k":"1yd16fm"}
+ ]},
+ {"i":"nlpflp","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"※ 종류채권의 특정 <span class=\"y-n\">[채무자(매도인)가 변제제공을 하였으나 채권자(매수인) 수령지체 중 채무자의 경과실로 목적물을 멸실한 경우] (급, 선, 대)</span> <span class=\"y-s\"><strong>[4회 사례형]</strong></span>","k":"1kwmfgm"},
+ {"i":"z6r1hw","o":"<div class=\"cs-callout y-box\">","k":"1nanhlo","b":[
+  {"i":"q4qzz6","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅰ. 매도인의 목적물인도채무</strong><span class=\"y-s\">(소극)</span>","k":"1v1g943"},
+  {"i":"jk6kup","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 채무의 성질 확정(종류채권인지 특정물채권인지 여부) ⇒ ② 종류채권이라면 종류채권의 특정 시기와 방법(제375조 2항 해석론) ⇒ ③ 특정물 채권으로 변경에 따른 목적물인도청구권의 존부[<span class=\"y-dot\">급</span>부(물건)위험 이전]","k":"1dp7h6t"},
+  {"i":"cbimwf","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅱ. 매도인의 채무불이행책임의 성부</strong><span class=\"y-s\">(소극)</span>","k":"18wccbd"},
+  {"i":"6zxvqn","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"y-dot\">선</span>관주의의무 위반 여부 확정[제374조, 제392조(이행지체), 제401조(채권자지체)]","k":"rqsnbf"},
+  {"i":"74y9dq","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅲ. 매수인의 대금지급의무</strong><span class=\"y-s\">(적극)</span>","k":"1f49r1t"},
+  {"i":"3ummkk","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"<span class=\"y-dot\">대</span>가 위험부담의 문제(특히 제538조 1항 2문 해석론)","k":"1243k9s"}
+ ]}
+]}

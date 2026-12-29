@@ -150,6 +150,7 @@ html[data-theme="dark"] .q-theme::after{content:'☀'}
 .cs-h[data-lv="3"]{font-size:calc(15.5px * var(--fs,1));margin:24px 0 9px}
 .cs-h[data-lv="4"]{font-size:calc(14.5px * var(--fs,1));margin:16px 0 6px}
 .cs-h[data-lv="5"]{font-size:calc(14px * var(--fs,1));margin:13px 0 5px;color:var(--blue)}
+.cs-h[data-lv="6"]{font-size:calc(14px * var(--fs,1));margin:11px 0 4px;font-weight:600}
 .cs-h[data-lv]:first-child{margin-top:0}
 /* 윤동환 민법 암기장 — 책의 작은 글씨·두문자 점·각주·연필 표시·바탕 상자 (2026-12-29) */
 .y-s{font-size:.86em;font-weight:400;color:var(--ink-3,var(--ink-2));letter-spacing:-.2px}
@@ -1346,7 +1347,7 @@ const DATA_FILES = {
 const BOOKS = {
   민법: [
     { id: '정연석', subject: '민법', label: '정연석 로스쿨 민법의 정석 9판(2026)' },
-    { id: '윤동환', subject: '민법윤동환', label: '윤동환 민법 암기장(2026 해커스변호사)' },
+    { id: '윤동환', subject: '민법윤동환', label: '윤동환 민법 암기장(2027 해커스변호사)' },
   ],
   행정법: [
     { id: '류정모', subject: '행정법', label: '류정모 진리 행정법 암기장 제3판(2026)' },
@@ -1368,7 +1369,7 @@ const DATASETS = {
          cats: () => window.CRIMPRO_CATS_DATA || [] },
   민법: { key:'CIVIL_UNITS', label:'정연석 로스쿨 민법의 정석 9판(2026)', unit:'단원',
          cats: () => (window.CIVIL_UNITS_CATS || []).map(c => [c, c]) },
-  민법윤동환: { key:'CIVIL_YUN_UNITS', label:'윤동환 민법 암기장(2026 해커스변호사)', unit:'Set',
+  민법윤동환: { key:'CIVIL_YUN_UNITS', label:'윤동환 민법 암기장(2027 해커스변호사)', unit:'Set',
          cats: () => window.CIVIL_YUN_CATS_DATA || [] },
   민사소송법: { key:'MINSO_UNITS', label:'박승수 민사소송법 암기장(2026)', unit:'논점',
          cats: () => window.MINSO_CATS_DATA || [] },
