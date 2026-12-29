@@ -197,6 +197,8 @@ html[data-theme="dark"] .cs-orig-box[data-of="crimpro"]{--ob-v:#93bbdb}
 /* 원문 속 표 — 스캔본이라 칸 글자가 뭉개져 책의 표를 그림으로 낸다(orig_tables.py → orig-img/) */
 .o-img img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:4px;border:1px solid var(--line-09)}
 html[data-theme="dark"] .o-img img{filter:invert(.9) hue-rotate(180deg)}
+/* 폰에서는 표 그림이 화면 폭(약 270px)으로 줄어 글자를 못 읽는다 — 560px 로 두고 상자 안에서 옆으로 민다(2026-12-29) */
+@media (max-width:760px){.o-img{overflow-x:auto;-webkit-overflow-scrolling:touch;width:0;min-width:100%}.o-img img{max-width:none;width:560px}}
 .cs-orig-box[data-of="minso"]{--ob-v:#17707a}
 html[data-theme="dark"] .cs-orig-box[data-of="minso"]{--ob-v:#8ccfd4}
 .cs-orig-tag.cs-ot-in{display:inline-block;margin:0 8px 2px 0}
