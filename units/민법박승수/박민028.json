@@ -1,0 +1,19 @@
+{"id":"박민028","t":"종류채권","cat":"채권총칙","lv":1,"tg":["★★","p.107-108"],"b":[
+ {"i":"3yj8lk","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">1)</span> 변호사 시험에서 종류물이 특정된 이후 멸실된 경우 사례형으로 출제되었고, 선택형으로 출제되고 있다. 따라서 선택형과 사례형 대비로 특정요건과 효과 정도 정리해 두면 될 것이다.","k":"m3gdpu"},
+ {"i":"1xddjyx","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 종류채권의 특정요건<span class=\"y-s\">(특정 방법)</span> <span class=\"cs-stat y-tag\">사례 '15</span>","k":"w2fkmz"},
+ {"i":"h8sc7s","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 지참채무인 경우","k":"1cuze0h"},
+ {"i":"xhnxvf","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-u\">특정물인도 이외의 채무이행은 채권자의 주소</span>에서 하는 <span class=\"cs-u\">지참채무가 원칙</span>이다. 이러한 지참채무에서는 <span class=\"cs-u\">채무자가 채권자의 주소에서 현실제공을 한 때</span> <span class=\"cs-u\">특정</span>된다.","k":"17kj8v8"},
+ {"i":"sg6wp5","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 추심채무인 경우","k":"1xnmewq"},
+ {"i":"1ft4pbw","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-u\">채권자가 채무자의 주소에 와서 목적물을 추심하여</span> 변제를 받아야 하는 <span class=\"cs-u\">추심채무</span>의 경우에는 <span class=\"cs-u\">채무자가 구두제공</span>, 즉 <span class=\"cs-u\">변제의 준비를 완료하였음을 통지하고 그 수령을 최고하는 것</span>으로 <span class=\"cs-u\">특정</span>된다.","k":"1uz5cwu"},
+ {"i":"xd930f","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 송부채무인 경우","k":"3m0m64"},
+ {"i":"1ig5mqq","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<span class=\"cs-u\">채권자 또는 채무자의 주소 이외의 제3지에 목적물을 송부</span>하여야 할 <span class=\"cs-u\">송부채무는 제3지가 채무의 본래 이행장소인</span> 때에는 <span class=\"cs-u\">지참채무의 경우와 같이 현실제공시에 특정</span>되며, 다만 제3지가 <span class=\"cs-u\">채무자의 호의로 제3지에 발송하는 경우</span>에는 <span class=\"cs-u\">발송위탁시에 특정</span>된다.","k":"f7e3jk"},
+ {"i":"vc4l2s","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 종류채권의 특정의 효과","k":"dgmh7e"},
+ {"i":"1bvznja","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 특정물채권으로의 전환","k":"l34zlu"},
+ {"i":"10cs2a2","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 위험의 이전","k":"1ftdii1"},
+ {"i":"1hzo1e8","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"(1) <strong>물건인도의무</strong> : 특정 전에는 목적물이 쌍방의 귀책사유 없이 멸실되더라도 채무자가 물건인도의무를 부담한다.","k":"15c6jlc"},
+ {"i":"9oh55i","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 특정 후에 목적물이 쌍방의 귀책사유 없이 멸실된 경우 물건인도의무와 대가위험이전 <span class=\"cs-stat y-tag\">사례 '15</span>","k":"smrnwg"},
+ {"i":"b8bgm","o":"<div class=\"cs-h\" data-lv=\"5\">","h":"1) 물건위험<span class=\"y-s\">(급부위험)</span>의 이전","k":"6qnenf"},
+ {"i":"ury2i","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"특정 후에 목적물이 쌍방의 귀책사유 없이 멸실되면 채무자의 물건인도의무는 소멸하여 채권자는 채무자에게 이행청구를 하지 못한다. ‘<span class=\"cs-u\">특정</span>’<span class=\"cs-u\">으로</span> ‘<span class=\"cs-u\">급부의 위험</span>’<span class=\"y-s\">(물건의 위험)</span><span class=\"cs-u\">은 채무자</span><span class=\"y-s\">(매도인)</span><span class=\"cs-u\">로부터 ‘채권자</span><span class=\"y-s\">(매수인)</span><span class=\"cs-u\">에게 이전</span>’되기 때문이다. <span class=\"cs-stat y-tag\">선택 '18</span>","k":"r4kuxd"},
+ {"i":"cch948","o":"<div class=\"cs-h\" data-lv=\"5\">","h":"2) 반대급부의 위험","k":"rjcm6n"},
+ {"i":"nxdn8j","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"쌍무계약의 경우 채무자<span class=\"y-s\">(매도인)</span>는 대가위험을 부담하기 때문에 채권자<span class=\"y-s\">(매수인)</span>에게 반대급부<span class=\"y-s\">(매매대금)</span>를 청구하지는 못한다<span class=\"y-s\">(제537조)</span>. 종류채권이 ‘특정’되어도 ‘대가위험’은 채권자에게 이전되지 않기 때문이다. 다만 수령지체 중 쌍방의 책임 없는 사유로 멸실되면 채무자<span class=\"y-s\">(매도인)</span>는 채권자<span class=\"y-s\">(매수인)</span>에게 반대급부<span class=\"y-s\">(매매대금)</span>를 청구할 수 있다<span class=\"y-s\">(제538조 제1항 제2문)</span>. <span class=\"cs-stat y-tag\">선택 '18</span>","k":"1lxo2b3"}
+]}

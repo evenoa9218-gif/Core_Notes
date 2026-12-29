@@ -1,0 +1,12 @@
+{"id":"박민046","t":"대물변제","cat":"채권총칙","lv":1,"tg":["★","p.198-199"],"b":[
+ {"i":"11yn38s","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">1)</span> 변호사 시험에서 사례형은 출제된 적이 없고, 선택형으로 1, 2지문 정도 출제되었다. 따라서 기출판례와 중요판례들을 정리해 두면 충분하다.","k":"33h49y"},
+ {"i":"7g10o3","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 대물변제의 요건","k":"1urep9e"},
+ {"i":"157czoh","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"대물변제는 <span class=\"cs-u\">‘요물계약’</span>으로 ① <span class=\"cs-u\">채권이 존재</span>할 것, ② 본래의 급부와 <span class=\"cs-u\">다른 급부를 현실적으로 이행</span>할 것, ③ ‘본래의 채무이행에 갈음하여’ <span class=\"cs-u\">다른 급부</span>가 행하여질 것, ④ <span class=\"cs-u\">채권자의 승낙</span>이 있을 것을 요한다. <span class=\"cs-stat y-tag\">선택 '26</span>","k":"1rbkpah"},
+ {"i":"sjxqex","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅱ. 본래의 채무이행에 갈음에 대한 판례의 입장","k":"1bi47d6"},
+ {"i":"n9iz5","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"다른 급부는 ‘본래의 채무이행에 갈음하여’ 행해져야 한다. 즉, 본래 채무의 변제의 수단으로서 아니라, 본래 채무를 이행하는 것으로 채무소멸의 결과를 가져오는 것이어야 한다.","k":"156ft3p"},
+ {"i":"1a8tgub","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"① <strong>(어음·수표 교부)</strong> 변제의 수단으로 어음 또는 수표가 교부되는 경우에는 당사자 사이의 특별한 의사표시가 없는 한 ⅰ) <span class=\"cs-u\">‘지급을 위하여’</span> 또는 <span class=\"cs-u\">‘담보를 위하여’</span> 교부된 것으로 추정되므로, 어음 또는 수표의 교부는 대물변제로서의 효력이 없으므로 기존 원인채무는 소멸하지 않으나,","k":"glehaj"},
+ {"i":"5tr3ss","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"ⅱ) <span class=\"cs-u\">‘변제에 갈음하여’</span> 교부한 경우에는 유효한 <span class=\"cs-u\">대물변제가 인정</span>되어 원인채무는 소멸한다.<sup class=\"y-cn\">95다25060</sup>","k":"10gap5v"},
+ {"i":"1x6ijvd","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"② <strong>(채권양도)</strong> 채권자에 대한 채무변제를 위하여 다른 채권을 채권자에게 양도한 경우에는 그 채권양도는 채무변제를 위한 <span class=\"cs-u\">‘담보 또는 변제의 방법’</span>으로 양도되는 것으로 볼 것이고, 채무변제에 ‘갈음’하여 양도되는 것으로 볼 것은 아니므로 <span class=\"cs-u\">원래의 채권은 소멸되지 않는다</span>.<sup class=\"y-cn\">95다13371</sup>","k":"t4wic6"},
+ {"i":"4ldjec","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅲ. 효과","k":"58zpm8"},
+ {"i":"c1rkkl","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"기본적으로 대물변제는 변제와 같은 효력이 있다<span class=\"y-s\">(제466조)</span>. 따라서 본래의 채권과 그 채권을 담보하는 담보권은 소멸한다. 즉, 대물변제는 본래 채무의 이행에 갈음하여 다른 급여를 현실적으로 하는 때에 성립하는 계약이므로, 다른 급여가 부동산의 소유권이전인 경우 등기를 완료하면 대물변제가 성립되어 기존채무가 소멸한다. 한편 대물변제도 유상계약이므로 목적물에 하자가 있을 경우 매도인의 담보책임에 관한 민법 조항이 준용된다.<sup class=\"y-cn\">2022다276789</sup>","k":"1lpbn9w"}
+]}

@@ -7,21 +7,27 @@
 //   @sub …  Set 제목 아래 부제      # Ⅰ.  ## 1.  ### (1)  #### 1)  제목 단계      {A-1} 제목 오른쪽의 기본서 방주번호
 //   [table … ]table  표(첫 줄이 머리, 칸은 | 로 가른다) 칸 안 줄바꿈은 " // "
 //   !  연필 표시가 붙은 비교·주의 문단      >  한 칸 들여 쓴 문단      [box … ]box  바탕이 깔린 상자
+//   (박승수 책) {c:93다2629} 위첨자 사건번호  {t:선택 '17, '22} 기출 딱지  {k:물손대상} 테두리 두문자
 //   **굵게**  __밑줄__  {s:작은 글씨}  {n:제목 속 보통 굵기}  {.글} 두문자 점  ^[1] 각주 번호  [^1] 각주 글
 // 블록 id 는 한번 붙으면 안 바뀐다 — 이미 있는 단원 파일에서 글이 같은 블록의 id 를 되찾고, 없을 때만 새로 짓는다.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const TX = path.join(__dirname, 'tx');
-const OUT = path.join(ROOT, 'units', '민법윤동환');
+// 책 고르기: `node tools/yun/build.js park …` 이면 박승수 민법 암기장(tools/park/tx → units/민법박승수)
+const PARK = process.argv[2] === 'park'; if (PARK) process.argv.splice(2, 1);
+const BK = PARK ? { name: '박승수 민법 암기장', pre: '박민', subj: '민법박승수', key: 'CIVIL_PARK_UNITS', cats: 'CIVIL_PARK_CATS_DATA', file: 'data-civil-park.js', tx: path.join(__dirname, '..', 'park', 'tx') }
+  : { name: '윤동환 민법 암기장', pre: '윤민', subj: '민법윤동환', key: 'CIVIL_YUN_UNITS', cats: 'CIVIL_YUN_CATS_DATA', file: 'data-civil-yun.js', tx: path.join(__dirname, 'tx') };
+const TX = BK.tx;
+const OUT = path.join(ROOT, 'units', BK.subj);
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function inline(s) {
   s = esc(s);
   s = s.replace(/\{\.(.)\}/g, '<span class="y-dot">$1</span>');
-  for (let i = 0; i < 3; i++) s = s.replace(/\{s:([^{}]*)\}/g, '<span class="y-s">$1</span>').replace(/\{n:([^{}]*)\}/g, '<span class="y-n">$1</span>');
+  for (let i = 0; i < 3; i++) s = s.replace(/\{s:([^{}]*)\}/g, '<span class="y-s">$1</span>').replace(/\{n:([^{}]*)\}/g, '<span class="y-n">$1</span>')
+    .replace(/\{c:([^{}]*)\}/g, '<sup class="y-cn">$1</sup>').replace(/\{t:([^{}]*)\}/g, '<span class="cs-stat y-tag">$1</span>').replace(/\{k:([^{}]*)\}/g, '<span class="y-key">$1</span>');
   s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/__(.+?)__/g, '<span class="cs-u">$1</span>');
   s = s.replace(/\^\[(\d+)\]/g, '<sup class="y-fr">$1)</sup>');
-  if (/\{[.sn]:?|\*\*|__|\^\[/.test(s)) throw new Error('안 닫힌 표기: ' + s.slice(0, 80));
+  if (/\{[.snctk]:?|\*\*|__|\^\[/.test(s)) throw new Error('안 닫힌 표기: ' + s.slice(0, 80));
   return s;
 }
 // --check 파일…  : 그 파일들만 읽어 표기가 맞는지만 본다(아무것도 쓰지 않는다)
@@ -46,7 +52,7 @@ function parse() {
     const to = box ? box.items : cur.items;
     if ((m = /^@sub (.+)$/.exec(ln))) to.push({ type: 'sub', s: m[1] });
     else if ((m = /^(#{1,5}) (.+)$/.exec(ln))) {
-      let s = m[2], ref = ''; const r = /\s*\{(?![sn]:|\.)([^{}]+)\}$/.exec(s);
+      let s = m[2], ref = ''; const r = /\s*\{(?![snctk]:|\.)([^{}]+)\}$/.exec(s);
       if (r) { ref = r[1]; s = s.slice(0, r.index); }
       to.push({ type: 'h', lv: m[1].length + 1, s, ref });
     }
@@ -63,7 +69,7 @@ function build(set, old) {
   const mk = (o, h, extra) => {
     const k = hash(o.replace(/ style="[^"]*"/, '') + '|' + h.replace(/<[^>]*>/g, ''));
     let i = (byK[k] || []).find(x => !used.has(x));
-    for (let n = 0; !i; n++) { const c = hash('윤민' + set.n + '|' + k + '|' + n); if (!used.has(c)) i = c; }
+    for (let n = 0; !i; n++) { const c = hash(BK.pre + set.n + '|' + k + '|' + n); if (!used.has(c)) i = c; }
     used.add(i);
     return Object.assign({ i, o }, extra || { h }, { k });
   };
@@ -85,7 +91,7 @@ function build(set, old) {
   const b = conv(set.items);
   for (const n of Object.keys(set.fn)) if (!seenFn.has(n)) throw new Error('Set ' + set.n + ': 각주 ' + n + ' 번호가 본문에 없다');
   const tg = (set.star ? [set.star] : []).concat(['p.' + set.p0 + (set.p1 > set.p0 ? '-' + set.p1 : '')]);
-  return { id: '윤민' + set.n, t: set.t, cat: set.part, lv: 1, tg, b };
+  return { id: BK.pre + set.n, t: set.t, cat: set.part, lv: 1, tg, b };
 }
 const dump = u => '{' + ['id', 't', 'cat', 'lv', 'tg'].map(k => JSON.stringify(k) + ':' + JSON.stringify(u[k])).join(',') + ',"b":[\n'
   + (function lines(bs, d) { return bs.map(b => ' '.repeat(d) + (b.b ? '{"i":' + JSON.stringify(b.i) + ',"o":' + JSON.stringify(b.o) + ',"k":' + JSON.stringify(b.k) + ',"b":[\n' + lines(b.b, d + 1) + '\n' + ' '.repeat(d) + ']}' : JSON.stringify({ i: b.i, o: b.o, h: b.h, k: b.k }))).join(',\n'); })(u.b, 1) + '\n]}\n';
@@ -97,16 +103,16 @@ function main() {
   for (const s of sets) {
     if (!s.part) throw new Error('Set ' + s.n + ': 편(@part)이 없다');
     if (!cats.includes(s.part)) cats.push(s.part);
-    const f = path.join(OUT, '윤민' + s.n + '.json');
+    const f = path.join(OUT, BK.pre + s.n + '.json');
     const u = build(s, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
     const ids = new Set(); (function w(bs) { for (const b of bs) { if (ids.has(b.i)) throw new Error('id 겹침 ' + b.i); ids.add(b.i); blocks++; if (b.b) w(b.b); } })(u.b);
     fs.writeFileSync(f, dump(u)); JSON.parse(dump(u)); order.push(u.id);
   }
-  fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify({ subj: '민법윤동환', key: 'CIVIL_YUN_UNITS', catsKey: 'CIVIL_YUN_CATS_DATA', cats: cats.map(c => [c, c]), order }, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, '_index.json'), JSON.stringify({ subj: BK.subj, key: BK.key, catsKey: BK.cats, cats: cats.map(c => [c, c]), order }, null, 1) + '\n');
   // 번들 머리의 편 목록(build_bundle.js 는 단원 줄만 다시 쓴다)
-  const bf = path.join(ROOT, 'data-civil-yun.js');
+  const bf = path.join(ROOT, BK.file);
   if (fs.existsSync(bf)) { const src = fs.readFileSync(bf, 'utf8');
-    fs.writeFileSync(bf, src.replace(/^window\.CIVIL_YUN_CATS_DATA = .*$/m, 'window.CIVIL_YUN_CATS_DATA = ' + JSON.stringify(cats.map(c => [c, c])) + ';')); }
-  console.log('윤동환 민법 암기장', order.length + ' Set', blocks + '블록');
+    fs.writeFileSync(bf, src.replace(new RegExp('^window\\.' + BK.cats + ' = .*$', 'm'), 'window.' + BK.cats + ' = ' + JSON.stringify(cats.map(c => [c, c])) + ';')); }
+  console.log(BK.name, order.length + ' Set', blocks + '블록');
 }
 main();
