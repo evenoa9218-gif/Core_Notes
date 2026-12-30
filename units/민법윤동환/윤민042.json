@@ -2,13 +2,13 @@
  {"i":"1omp1di","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"※ 이행거절, 채권자지체 논리(사례)구조","k":"1ncwxzh"},
  {"i":"1ly34zk","o":"<div class=\"cs-li y-note\" style=\"margin-left:0px\">","h":"쌍무계약에서는 채무자의 지위가 동시에 채권자의 지위이기 때문에 채권자 지체 책임과 채무자의 채무불이행 책임은 동전의 양면과 같다. 또한 쌍무계약에서는 이행상의 견련성의 문제인 동시이행항변권과 존속상의 견련성의 문제인 위험부담이 문제된다.","k":"gvdch1"},
  {"i":"axdued","o":"<div class=\"cs-callout y-box\">","k":"qbs2bh","b":[
-  {"i":"1qwdgl","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"甲은 X토지 소유자 乙과 X토지를 매수하기로 하는 계약을 체결하고 계약금을 지급한 후, 보름 후 중도금을 지급하고 1달 후 잔대금과 상환으로 소유권이전등기에 필요한 제반서류를 넘겨받기로 약정하였다. 그런데 乙은 <strong>아무런 이유없이 중도금의 수령을 여러차례 거절하였다. 매수인 甲의 구제수단은?</strong>","k":"1td00kn"}
+  {"i":"1qwdgl","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"甲은 X토지 소유자 乙과 X토지를 매수하기로 하는 계약을 체결하고 계약금을 지급한 후, 보름 후 중도금을 지급하고 1달 후 잔대금과 상환으로 소유권이전등기에 필요한 제반서류를 넘겨받기로 약정하였다. 그런데 <strong>乙은 아무런 이유없이 중도금의 수령을 여러차례 거절하였다. 매수인 甲의 구제수단은?</strong>","k":"1td00kn"}
  ]},
  {"i":"1s9vv0v","o":"<div class=\"cs-callout y-box\">","k":"gg8dvl","b":[
   {"i":"1xi71n3","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅰ. 채권자(乙)의 채권자 지체 성립여부 측면</strong>","k":"1euyylc"},
   {"i":"1vtxpgz","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 채무자(甲)의 변제제공 여부(제460조) ⇒ ② 변제제공의 효과(제461조, 변제공탁(제487조), 채권자지체 : 특히 채권자지체 성부) ⇒ ③ 채권자(乙)지체에 따른 효과(제401조 내지 제403조, 계약해제권 인정 여부)","k":"18mpbbf"},
   {"i":"kcqiyb","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅱ. 채무자(乙)의 이행기(잔금지급 기일) 前 이행거절 성립여부 측면</strong>","k":"1sa8ccm"},
-  {"i":"hgyq59","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 채무불이행의 유형으로서 이행거절의 독자성 인정 여부(신의칙) ⇒ ② 채무자(乙)의 행위가 이행거절로 인정될 수 있는지 여부 검토(<span class=\"y-dot\">진</span>지하고 <span class=\"y-dot\">종</span>국적인 <span class=\"y-dot\">거</span>절의 의사가 있는지 여부) ⇒ ③ 이행거절의 효과(<span class=\"y-dot\">강</span>제이행청구권, <span class=\"y-dot\">전</span>보배상청구권, 계약<span class=\"y-dot\">해</span>제권)","k":"pigxvl"}
+  {"i":"hgyq59","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"① 채무불이행의 유형으로서 이행거절의 독자성 인정 여부(신의칙) ⇒ ② 채무자(乙)의 행위가 이행거절로 인정될 수 있는지 여부 검토(진지하고 종국적인 거절의 의사가 있는지 여부) ⇒ ③ 이행거절의 효과(<span class=\"y-dot\">강</span>제이행청구권, <span class=\"y-dot\">전</span>보배상청구권, 계약<span class=\"y-dot\">해</span>제권)","k":"pigxvl"}
  ]},
  {"i":"b8fjvd","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"Ⅰ. 서 설 <span class=\"cs-stat y-ref\">[B-31]</span>","k":"ohx3lh"},
  {"i":"1wuji3l","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"이행거절이란 채무자가 채무의 ‘이행이 가능’함에도 이를 행할 의사가 없음을 채권자에 대하여 <strong>진지하고 종국적으로 표시</strong>하여 객관적으로 보아 채권자로 하여금 채무자의 임의의 이행을 더 이상 기대할 수 없게 하는 상태를 말한다.","k":"wje45o"},
@@ -29,6 +29,6 @@
  {"i":"vq755z","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"1. 문제점","k":"22cbk0"},
  {"i":"1tb67dw","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>쌍무계약에서 채권자의 자기 채무에 대한 이행거절은 동시에 채무자의 채무에 대한 영구적 불수령(채권자 지체)을 의미할 수도 있다.</strong> 그런데 이런 경우 변제제공의 효과<span class=\"y-s\">(지체책임 면책, 공탁, 동시이행의 항변 저지 등)</span>가 발생하기 위해서는 채무자의 구두제공조차 필요하지 않은데<span class=\"y-s\">(대판 1995.4.28. 94다16083)</span>, 채권자지체의 성립에서도 마찬가지인가 하는 점이 문제된다. 즉 진지하고 종국적인 수령거절이 있으면 제400조의 ‘이행의 제공’으로도 볼 수 있지 않는지 문제된다<span class=\"y-s\">(만약 이를 인정한다면 제538조 1항 2문이 적용될 수 있다)</span>.","k":"jcilyf"},
  {"i":"586fmr","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"2. 판 례","k":"2slay5"},
- {"i":"1q9dm6a","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"判例는 채권자가 미리 수령을 확고하게 거절한 경우에는 채무자는 구두제공조차 하지 않더라도 채무불이행책임을 면하나(제460조·제461조), <strong>대가위험을 상대방에게 이전시키기 위해서는</strong><span class=\"y-s\">(제538조 1항 2문)</span> <strong>채무자의 변제제공</strong><span class=\"y-s\">(현실제공이나 구두제공)</span><strong>이 필요하다고</strong> 한다(2001다79013)<strong>(6회 선택형)</strong>.<sup class=\"y-fr\">15)</sup>","k":"130d5em"},
+ {"i":"1q9dm6a","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"判例는 채권자가 미리 수령을 확고하게 거절한 경우에는 채무자는 구두제공조차 하지 않더라도 채무불이행책임을 면하나(제460조·제461조), <strong>대가위험을 상대방에게 이전시키기 위해서는</strong><span class=\"y-s\">(제538조 1항 2문)</span> <strong>채무자의 변제제공</strong><span class=\"y-s\">(현실제공이나 구두제공)</span><strong>이 필요하다</strong>고 한다(2001다79013)<strong>(6회 선택형)</strong>.<sup class=\"y-fr\">15)</sup>","k":"130d5em"},
  {"i":"1n1lku0","o":"<div class=\"cs-li y-fn\">","h":"<span class=\"y-fm\">15)</span> <strong>[판례검토]</strong> 만일 이행제공을 하지 않더라도 대가위험이 이전된다고 해석하면, 대가위험의 이전이라는 매우 중대한 효과가 ‘채권자가 변제를 받지 아니할 의사가 확고한 경우’라는 불명확한 요건에 좌우되게 되어 법적 안정성을 해칠 우려가 있다. 또한, 제460조의 변제제공은 이행지체책임을 면하게 하는 것임에 반해, 채권자지체는 채권자에게 일정한 불이익을 부과하는 것이므로 양자의 처리를 동일하게 할 필요가 없다. 따라서 判例의 입장은 타당하다.","k":"f0d52t"}
 ]}

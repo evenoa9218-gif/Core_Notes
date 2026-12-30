@@ -44,7 +44,7 @@ const withId = (open, id) => {
 };
 
 function render(blocks, ids = true) {
-  return blocks.map(b => b.w !== undefined ? b.w
+  return blocks.filter(b => !b.x).map(b => b.w !== undefined ? b.w   // 숨김(x:1)은 정본에만 남고 화면에는 안 나온다
     : (ids ? withId(b.o, b.i) : b.o) + (b.b ? render(b.b, ids) : b.h) + closeOf(b.o)).join('');
 }
 

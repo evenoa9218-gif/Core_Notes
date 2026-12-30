@@ -1,9 +1,9 @@
 {"id":"윤민045","t":"손해배상액의 예정","cat":"제2편 채권총론","lv":1,"tg":["★★★","p.125-128"],"b":[
  {"i":"viha8","o":"<div class=\"cs-h\" data-lv=\"2\">","h":"※ 손해배상액의 예정 논리구조<span class=\"y-n\">(특히 채무액에 대한 손해배상액 예정 총액이 30%이상인 경우)</span>","k":"ryp0xw"},
- {"i":"8d37s3","o":"<div class=\"cs-callout y-box\">","k":"s7qvhd","b":[
+ {"i":"8d37s3","o":"<div class=\"cs-callout y-box\">","k":"1i05gas","b":[
   {"i":"1h9o1xg","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅰ. 계약위반 여부 확정</strong>","k":"134p10u"},
   {"i":"ap8cr8","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅱ. 특약내용의 확정</strong>","k":"1e5k5n5"},
-  {"i":"s09a3n","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"1. 손해배상 예정과 위약벌의 구별","k":"1wd2xyn"},
+  {"i":"s09a3n","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"1. 손해배상액 예정과 위약벌의 구별","k":"1qres1c"},
   {"i":"hfwhq3","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"2. 손해배상액 예정으로서의 계약금","k":"mhjcz9"},
   {"i":"wy8q4","o":"<div class=\"cs-li\" style=\"margin-left:16px\">","h":"3. 손해배상액 예정의 추정(제398조 4항)","k":"mnfblw"},
   {"i":"aqr1l","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>Ⅲ. 면책사유 여하</strong>","k":"1v9eqdi"},
@@ -45,7 +45,7 @@
  {"i":"gc9qdf","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"손해배상액의 예정에 관한 약정 중 감액에 해당하는 부분은 처음부터 무효라고 할 것이다(2002다73852)<strong>(2회 선택형)</strong>. 따라서 이미 급부한 부분은 반환청구가 가능하다.","k":"q4bl82"},
  {"i":"3ln3gd","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(3) 재량감액의 한계","k":"vr2mao"},
  {"i":"13pyc3d","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"<strong>감액사유에 대한 사실인정이나 그 비율을 정하는 것은</strong> 형평의 원칙에 비추어 현저히 불합리하다고 인정되지 않는 한 ‘<strong>사실심의 전권에 속하는 사항</strong>’이다(2016다275402 등). 다만 손해배상액 예정이 없더라도 채무자가 당연히 지급의무를 부담하여 채권자가 받을 수 있던 금액보다 적은 금액으로 감액하는 것은 손해배상액 예정에 관한 약정 자체를 전면 부인하는 것과 같은 결과가 되기 때문에 감액의 한계를 벗어나는 것이다(2022다227619)<strong>(14회 선택형)</strong>.","k":"1xwlzcj"},
- {"i":"fkr0g2","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 계약금·위약벌 <strong>[11사법]</strong>","k":"fwc5vq"},
+ {"i":"fkr0g2","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"3. 계약금·위약벌 <span class=\"y-s\"><strong>[11사법]</strong></span>","k":"fwc5vq"},
  {"i":"3bn0cx","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 계약금","k":"sifbwp"},
  {"i":"1oys7l2","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"‘위약시 계약금 교부자는 그것을 몰수당하고 교부받은 자는 그 배액을 상환한다’는 등의 <strong>계약금과 관련한 위약특약이 있는 경우</strong>, 判例는 “그 계약금은 제565조가 규정하는 해약금으로서의 성질과 아울러 제398조 1항의 손해배상액의 예정의 성질도 가진다”고 하였다(71다473)<strong>(3회 선택형)</strong>.","k":"i4ct48"},
  {"i":"63z8yn","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 위약벌","k":"ta32i6"},
@@ -53,6 +53,6 @@
  {"i":"1re4fq0","o":"<div class=\"cs-h\" data-lv=\"3\">","h":"4. 적용범위","k":"1r4nutd"},
  {"i":"1957njo","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(1) 불법행위에 대해서도 손해배상액의 예정이 가능한지 여부","k":"120q7ne"},
  {"i":"639add","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"①<strong>[원칙적 불포함]</strong> 계약 당시 당사자 사이에 손해배상액을 예정하는 내용의 약정이 있는 경우에는 그것은 채무불이행으로 인한 손해액에 관한 것이고 이를 그 계약과 관련된 불법행위상의 손해까지 예정한 것이라고는 볼 수 없다(98다48033)<strong>(6회 선택형)</strong>. ②<strong>[예외적 포함]</strong> 다만, <strong>계약과 관련하여 손해배상액을 예정한 채무불이행과 별도의 행위를 원인으로 손해가 발생하여</strong> 불법행위 또는 부당이득이 성립한 경우 그 손해는 예정액에서 제외되지만, 계약 당시 채무불이행으로 인한 손해로 예정한 것이라면 손해를 발생시킨 원인행위의 법적 성격과 상관없이 그 손해는 예정액에 포함되므로 예정액과 별도로 배상 또는 반환을 청구할 수 없다(2016다274270).","k":"1q3054m"},
- {"i":"1prf011","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 일방적 손해배상액 예정이 가능한지 여부 <strong>[11사법]</strong>","k":"14e525y"},
+ {"i":"1prf011","o":"<div class=\"cs-h\" data-lv=\"4\">","h":"(2) 일방적 손해배상액 예정이 가능한지 여부 <span class=\"y-s\"><strong>[11사법]</strong></span>","k":"14e525y"},
  {"i":"1ijewvv","o":"<div class=\"cs-li\" style=\"margin-left:0px\">","h":"일방적 손해배상액 예정도 유효하나, 당사자의 의사에 비추어 타방의 채무불이행의 경우 이를 유추적용할 수는 없다(95다11429).","k":"1evqtqs"}
 ]}

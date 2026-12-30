@@ -420,3 +420,6 @@ lines.push('', 'O·X 해설 사건번호 ' + auditN + '건 · 파일 ' + Object.
 const text = lines.join('\n') + '\n';
 if (!DRY) fs.writeFileSync(path.join(__dirname, 'bridge_report.txt'), text);
 console.log(text);
+
+// 민법의 다른 두 책(윤동환·박승수)의 「기출 5지」 칸 — 위에서 표를 통째로 새로 썼으니 다시 채운다
+if (!DRY) require('./bridge_books.js');

@@ -16,6 +16,9 @@
 //   상법(공태용)     — 「변호 12, 15, 모의 24 선택」「변호 15 사례」. 번호가 **연도**, 변호·모의가 한 표시에 섞인다.
 //                      표시 한 덩어리가 칩 하나다. 선택형은 해마다 가장 가까운 지문 하나(MCQ 「상법 전체」 OX),
 //                      사례형은 민사법 제3문. 맞출 글은 **그 해 표시가 붙은 문장**이다(commNote).
+//   민법윤동환        — 「(6회, 11회 선택형)」「[8 · 12회 기록형]」. 번호가 **회차**이고 유형이 뒤에 온다. 사법·법무·법행·행정·입법은 자료가 없어 글자로 둔다.
+//   민법박승수        — 「선택 '17, '22」「사례 '15」「기록 '25」. 번호가 **연도**('17 = 6회)이고 유형이 앞에 온다. 사시는 글자로 둔다.
+//                      두 책의 선택형은 MCQ data/rounds/민사.json(회차별 전 문항)의 **선지 하나하나**와 맞춘다 — 표시가 붙은 바로 앞 문장이 단서다.
 //   민소·최판        — 본문에 기출 표시가 하나도 없다. 돌려도 0건이다(그래도 돌려 둔다 — 생기면 바로 붙는다).
 //
 // 표시는 네 갈래다.
@@ -63,6 +66,8 @@ const SUBJECTS = {
     mcqHtml: 'criminal.html', mcq: ['형법총론', '형법각론'] },
   형소: { app: '형사소송법', file: 'data-crimpro.js', key: 'CRIMPRO_UNITS', track: '형사법', scheme: '연도',
     mcqHtml: 'criminal.html', mcq: ['형사소송법'] },
+  윤동환: { app: '민법윤동환', file: 'data-civil-yun.js', key: 'CIVIL_YUN_UNITS', track: '민사법', scheme: '윤', mcqRounds: '민사' },
+  박승수: { app: '민법박승수', file: 'data-civil-park.js', key: 'CIVIL_PARK_UNITS', track: '민사법', scheme: '박', mcqRounds: '민사' },
   민소: { app: '민사소송법', file: 'data-minso.js', key: 'MINSO_UNITS', track: '민사법', scheme: '회차' },
   최판: { app: '최신판례', file: 'data-choipan.js', key: 'CHOIPAN_UNITS', track: '민사법', scheme: '회차' },
   // 공태용 상법의 맥 — 「변호 12, 15, 모의 24 선택」「변호 15 사례」. 번호가 **연도**(변호 12 = 2012년 = 1회)이고
@@ -115,7 +120,11 @@ const LABEL_SRC =
   // 강성민 — 「25년 2차 2문」 (1차=6모 · 2차=8모 · 3차=10모)
   '|(?<chaYY>\\d{2})\\s?년\\s?(?<chaN>[1-3])\\s?차(?:\\s?(?<chaMun>\\d)\\s?문(?:의\\s?(?<chaSub>\\d))?)?' +
   '|변시?\\s?(?<n>\\d{1,2})(?!\\d)회?(?<tail>(?:\\s?·\\s?\\d{1,2}(?!\\d))*)\\s*(?<type>사례형?|기록형?|기출|선택형)?' +
-  '|(?<yy>\\d{2})\\s?(?:년\\s?|\\.\\s?)(?<mm>\\d{1,2})\\s?모\\s*(?<mtype>사례|기록|기출|채점기준)?';
+  '|(?<yy>\\d{2})\\s?(?:년\\s?|\\.\\s?)(?<mm>\\d{1,2})\\s?모\\s*(?<mtype>사례|기록|기출|채점기준)?' +
+  // 박승수 민법 — 「선택 '17, '22」「사례 '15」
+  "|(?<pk>선택|사례|기록)\\s?['’]\\d{2}(?:(?:\\s?,\\s?|\\s)['’]?\\d{2}(?![\\d.모]))*" +
+  // 윤동환 민법 — 「6회, 11회 선택형」「8 · 12회 기록형」
+  '|(?<!\\d)\\d{1,2}회?(?:\\s?[,·]\\s?\\d{1,2}회?)*(?<=회)\\s?(?<yt>선택|사례|기록)형';
 const LABEL_RE = new RegExp(LABEL_SRC, 'g');
 const MONTH_ROUND = { 6: 1, 8: 2, 10: 3 };
 const GROUP_RE = /^\s*제\s?(\d)\s?문(?:의\s?(\d))?/;
@@ -142,6 +151,8 @@ function parseComm(raw) {
   return { type, ent };
 }
 
+const isBook = S => S.scheme === '윤' || S.scheme === '박';
+
 function readLabels(text, subj) {
   const S = SUBJECTS[subj];
   const out = [];
@@ -158,6 +169,17 @@ function readLabels(text, subj) {
       ent.forEach(e => out.push(e.kind === '변시'
         ? { raw, cls: 'exam', kind: '변시', n: ROUND_OF_YEAR(e.y), type, group: null, points: null, multi: ent.length > 1, e }
         : { raw, cls: 'exam', kind: '모의', year: 2000 + e.y, round: null, type, group: null, points: null, multi: ent.length > 1, e }));
+      continue;
+    }
+    if (G.pk || G.yt || isBook(S)) {                                 // 윤동환·박승수
+      if (!(S.scheme === '박' ? G.pk : S.scheme === '윤' && (G.yt || G.chaYY))) continue;
+      const at = { raw, i0: m.index, i1: m.index + m[0].length };
+      if (G.chaYY) { out.push({ ...at, cls: 'exam', kind: '모의', year: 2000 + +G.chaYY, round: +G.chaN, type: '사례', group: null, points: null }); continue; }
+      const type = G.pk || G.yt;
+      const ys = [...new Set((raw.match(/\d{1,2}/g) || []).map(x => S.scheme === '윤' ? +x + 11 : +x))].filter(y => y >= YEAR_MIN && y <= YEAR_MAX);
+      if (!ys.length) continue;
+      if (type === '선택') { out.push({ ...at, cls: 'mcqY', ent: ys.map(y => ({ kind: '변시', y })) }); continue; }
+      ys.forEach(y => out.push({ ...at, cls: 'exam', kind: '변시', n: ROUND_OF_YEAR(y), type, group: null, points: null, multi: ys.length > 1, e: { kind: '변시', y } }));
       continue;
     }
     if (!G.pre && !G.n && !G.yy && !G.hoeN && !G.chaYY) {          // 【】 단독 표시
@@ -501,11 +523,50 @@ function yearPool(subj, year, kind) {
   return (P.byYear[k] = { idx, pool: idx.length ? makePool(idx.map(([it]) => it.q + ' ' + (it.why || ''))) : null });
 }
 
+// 회차별 전 문항(rounds/민사.json)을 선지 하나씩으로 푼다 — [번호, 물음, 정답, 해설, 편, [[①, 선지]…], …].
+// 해설의 「▸ ㄴ (X) …」 줄에서 선지마다 참·거짓을 읽는다. 「모두 고른 것」 문제는 ㄱ·ㄴ 지문이 물음 글 안에 있다.
+function roundItems(area) {
+  const f = path.join(MCQ, 'data', 'rounds', area + '.json');
+  if (!fs.existsSync(f)) return [];
+  const out = [];
+  JSON.parse(fs.readFileSync(f, 'utf8')).forEach(([no, q, , why, topic, opts]) => {
+    const b = /^원?변(\d\d)-(\d+)$/.exec(no);
+    if (!b || /민사소송법|상법/.test(topic || '')) return;
+    const stem = q.split(/\n\s*(?=[ㄱ가]\s?\.)|§/)[0].trim(), sts = {};
+    for (const m of q.matchAll(/(?:^|[\n§])\s*([ㄱ-ㅎ가-하])\s?\.\s*([\s\S]*?)(?=\n\s*[ㄱ-ㅎ가-하]\s?\.|$)/g)) sts[m[1]] = m[2].trim();
+    (opts || []).forEach(([k, t]) => { if (!(k in sts)) sts[k] = t; });
+    for (const m of (why || '').matchAll(/▸ ([①-⑤ㄱ-ㅎ가-하]) \(([OX])\)([^\n]*)/g)) {
+      const t = sts[m[1]];
+      if (!t || t.replace(/\s/g, '').length < 8) continue;
+      out.push({ mod: '민사 선택형', no: no.replace('원', '') + '.' + m[1], q: stem.slice(0, 700) + '§' + t, st: t, ans: m[2] === 'O', why: m[3], kind: '변시', y: +b[1] + 11,
+        topic: '제' + +b[1] + '회 변시(' + (2011 + +b[1]) + ') 문' + +b[2] });
+    }
+  });
+  return out;
+}
+// 표시가 붙은 바로 앞 글. 제목에 붙었으면 그 아래 글까지 본다.
+function bookNote(blocks, bi, text, l, prevEnd) {
+  const clean = s => s.replace(LABEL_RE, ' ').replace(/사시\s?(?:선택|사례)?|\d{2}(?:사법|법무|법행|행정|입법)|\[[A-D]-[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+  const lenOf = s => s.replace(/[^가-힣]/g, '').length;
+  if (!isHead(blocks[bi])) {
+    let s = clean(text.slice(prevEnd, l.i0));
+    if (lenOf(s) < 12) s = clean(text.slice(0, l.i0));
+    const full = s;
+    if (s.length > 160) { const cut = s.slice(-320).search(/[①-⑮㉠-㉭ⅰ-ⅹ]|(?<=다\.) /); const t = cut >= 0 ? s.slice(-320).slice(cut) : s.slice(-320); s = lenOf(t) >= 30 ? t : s.slice(-320); }
+    for (let j = bi - 1; lenOf(s) < 25 && j >= 0; j--) s = clean(stripTags(blocks[j])) + ' ' + s;
+    return { note: s, cites: citesOf(full.slice(-400)), exact: true };
+  }
+  let s = clean(text); const lv = lvOf(blocks[bi]);
+  for (let j = bi + 1; j < blocks.length && s.length < 900; j++) { if (isHead(blocks[j]) && lvOf(blocks[j]) <= lv) break; s += ' ' + clean(stripTags(blocks[j])); }
+  return { note: s, cites: citesOf(s), exact: false };
+}
+
 // 상법 전체 OX — 회차(변01·모24-1)가 문항마다 적혀 있어 해로 바로 좁힌다
 const FIN_POOL = {};
 function finItems(subj) {
   const S = SUBJECTS[subj];
   if (FIN_POOL[subj]) return FIN_POOL[subj];
+  if (S.mcqRounds) return (FIN_POOL[subj] = { items: roundItems(S.mcqRounds), byYear: {} });
   const f = path.join(MCQ, 'data', S.mcqFin + '.json');
   const items = [];
   if (fs.existsSync(f)) JSON.parse(fs.readFileSync(f, 'utf8')).forEach(([no, q, ans, why, round]) => {
@@ -523,7 +584,7 @@ function finYear(subj, kind, y) {
   const P = finItems(subj), k = kind + y;
   if (P.byYear[k]) return P.byYear[k];
   const its = P.items.filter(it => it.kind === kind && it.y === y);
-  return (P.byYear[k] = { its, pool: its.length ? makePool(its.map(it => it.q.replace(/§/g, ' ') + ' ' + (it.why || ''))) : null });
+  return (P.byYear[k] = { its, pool: its.length ? makePool(its.map(it => (it.st || it.q.replace(/§/g, ' ')) + ' ' + (it.why || ''))) : null });
 }
 // 상법 표시 줄의 내용 — **표시가 붙은 그 문장**이 가장 좋은 단서다. 책은 기출된 문장 바로 뒤에 표시를 붙인다.
 //   · 본문 줄 속 표시      → 표시 바로 앞 글(앞 표시 뒤부터)
@@ -629,8 +690,10 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
       // 표시만 있는 짧은 줄은 앞줄이 내용이다
       let note = text;
       if (S.scheme !== '상법') for (let j = bi - 1; note.replace(NOISE, '').length < 60 && j >= 0; j--) note = stripTags(blocks[j]) + ' ' + note;
+      let prevEnd = 0, lastRaw = -1, segStart = 0;
       labels.forEach(l => {
         found++; st.found++;
+        if (isBook(S)) { if (l.i0 !== lastRaw) { segStart = prevEnd; lastRaw = l.i0; prevEnd = l.i1; } l.bn = bookNote(blocks, bi, text, l, segStart); }
         // 같은 표시 글자 안에 해가 여럿이면(「변25·23」) 열쇠가 하나다 — 창 안에서 여러 후보로 보인다
         const k = uid + '|' + keyOf(text) + '|' + l.raw.replace(/\s/g, '');
 
@@ -639,8 +702,10 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
           l.ent.forEach(e => {
             const Y = finYear(subj, e.kind, e.y);
             if (!Y.pool) { lack.push(e); return; }
-            const sc = Y.pool.score(commNote(blocks, bi, text, l, e).note);
-            const top = sc.map((v, i) => [v, i]).filter(([v]) => v >= 0.25).sort((a, b) => b[0] - a[0]);   // 0.2대 초반은 절반이 엉뚱했다(표본 대조)
+            const sc = Y.pool.score(l.bn ? l.bn.note : commNote(blocks, bi, text, l, e).note);
+            // 책이 적은 사건번호를 해설도 들고 있으면 그 지문일 가능성이 크다
+            if (l.bn) Y.its.forEach((it, i) => { if ([...citesOf(it.why)].some(c => c[0] !== '조' && l.bn.cites.has(c))) sc[i] += 0.35; });
+            const top = sc.map((v, i) => [v, i]).filter(([v]) => v >= (l.bn ? 0.3 : 0.25)).sort((a, b) => b[0] - a[0]);   // 0.2대 초반은 절반이 엉뚱했다(표본 대조)
             if (!top.length) { lack.push(e); return; }
             picked.push([e, Y.its[top[0][1]], top[0][0]]);
             if (top[1] && top[1][0] >= Math.max(0.3, top[0][0] * 0.9)) picked.push([e, Y.its[top[1][1]], top[1][0]]);
@@ -653,20 +718,20 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
           if (!picked.length) return nolink(k, l.ent.every(e => e.kind === '모의' && e.y < 24)
             ? '2023년 이전 법전협 모의 선택형은 문제은행에 아직 없습니다'
             : '적힌 해의 선택형 지문 가운데 이 줄과 맞는 것을 찾지 못했습니다',
-            '상법 선택형 못 이음 ' + uid + ' 「' + l.raw + '」');
+            subj + ' 선택형 못 이음 ' + uid + ' 「' + l.raw + '」');
           const noData = lack.filter(e => !finYear(subj, e.kind, e.y).pool);
-          const ref = { site: '선택형', examId: 'MCQ_상법', exam: '선택형 기출',
+          const ref = { site: '선택형', examId: 'MCQ_' + (S.mcqRounds || '상법'), exam: '선택형 기출',
                         group: picked.map(([, it]) => it.no).join(','),
                         groupLabel: '해마다 가장 가까운 지문 ' + picked.length + '개' +
                           (noData.some(e => e.kind === '모의') ? ' · 2023년 이전 모의는 문제은행에 없음' : '') +
                           (noData.some(e => e.kind === '변시') ? ' · ' + yrs(noData.filter(e => e.kind === '변시')) + '년은 문제은행에 없음' : ''),
                         points: null, asks: [], scope: yrs(picked.map(([e]) => e).filter((e, i, a) => a.indexOf(e) === i)) + '년 선택형에서 해마다',
                         items: picked.map(([, it]) => addMcq(it)),
-                        problem: '', answer: '', answerSrc: '', url: MCQ_URL };
+                        problem: '', answer: '', answerSrc: '', url: S.mcqRounds ? MCQ_URL + 'exam.html?area=' + encodeURIComponent(S.mcqRounds) : MCQ_URL };
           if (pushLink(k, { r: addRef(ref), sure: false, mcq: true })) { linked++; st.linked++; st.mcq++; }
           report.push('◇ ' + subj + ' ' + uid + ' 「' + l.raw + '」 → ' +
             picked.map(([, it, v]) => it.no + '(' + v.toFixed(2) + ')').join(' ') + (lack.length ? '  [못 찾음 ' + yrs(lack) + ']' : '') +
-            '\n    줄: ' + commNote(blocks, bi, text, l, picked[0][0]).note.slice(0, 100) + '\n    지문: ' + picked[0][1].q.split('§').pop().slice(0, 120));
+            '\n    줄: ' + (l.bn || commNote(blocks, bi, text, l, picked[0][0])).note.slice(0, 100) + '\n    지문: ' + picked[0][1].q.split('§').pop().slice(0, 120));
           return;
         }
 
@@ -753,7 +818,8 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
 
         // 배점이 적혀 있으면 사례형이다 — 기록형은 설문 배점을 그렇게 적지 않는다.
         // 이걸 안 두면 「변1(10점)」 처럼 그 회차에 그 배점이 없는 경우 기록형 발췌가 0.15 로 이겨 버린다.
-        if (l.e) note = commNote(blocks, bi, text, l, l.e).note;      // 상법 — 그 해 표시가 붙은 문장
+        if (l.bn) note = l.bn.note;
+        else if (l.e) note = commNote(blocks, bi, text, l, l.e).note;      // 상법 — 그 해 표시가 붙은 문장
         const types = l.type === '사례' || (!l.type && l.points) ? ['사례']
           : l.type === '기록' ? ['기록'] : ['사례', '기록'];
         const cands = [];
@@ -786,6 +852,7 @@ for (const [subj, S] of Object.entries(SUBJECTS)) {
               }
               const docs = gs.map(x => x.asks.map(a => a.ask).join(' ') + ' ' + x.problem + ' ' + x.answer);
               const sc = scoreAll(note, docs);
+              if (l.bn && l.bn.cites.size) docs.forEach((d, i) => { const dc = citesOf(d); sc[i] += 0.3 * [...l.bn.cites].filter(c => dc.has(c)).length / l.bn.cites.size; });
               // 상법 「모의 22 사례」처럼 차수가 없으면 1·2·3차 제3문이 다 후보다. 글자쌍만으로는 셋이 비슷하게
               // 나오는 일이 많아(1·2위 차이 0.05 미만이 절반) 그 줄의 조문·판례번호가 해설에 인용됐는지를 더한다.
               // 책은 「(제385조 · 96다13767 · 모의 17 사례)」처럼 근거를 표시 옆에 적고, 모범답안도 조문·판례를 인용한다.

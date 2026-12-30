@@ -6,6 +6,7 @@
 //   @S 003 | 제목 | ★★★ | 5      Set 시작(번호·제목·중요도·책 쪽)      @p 6  쪽 넘김      @part 제1편 민법총칙
 //   @sub …  Set 제목 아래 부제      # Ⅰ.  ## 1.  ### (1)  #### 1)  제목 단계      {A-1} 제목 오른쪽의 기본서 방주번호
 //   [table … ]table  표(첫 줄이 머리, 칸은 | 로 가른다) 칸 안 줄바꿈은 " // "
+//   [fig park_240.png | 그림 설명]  책의 도식을 그림으로(orig-img/, 작은 그림은 이름 뒤에 s) — 설명은 alt
 //   !  연필 표시가 붙은 비교·주의 문단      >  한 칸 들여 쓴 문단      [box … ]box  바탕이 깔린 상자
 //   (박승수 책) {c:93다2629} 위첨자 사건번호  {t:선택 '17, '22} 기출 딱지  {k:물손대상} 테두리 두문자
 //   **굵게**  __밑줄__  {s:작은 글씨}  {n:제목 속 보통 굵기}  {.글} 두문자 점  ^[1] 각주 번호  [^1] 각주 글
@@ -47,6 +48,7 @@ function parse() {
     if (ln === '[table') { box = { type: 'table', rows: [] }; cur.items.push(box); continue; }
     if (ln === ']table') { box = null; continue; }
     if (box && box.type === 'table') { box.rows.push(ln.replace(/^\|\s*|\s*\|$/g, '').split(/\s*\|\s*/)); continue; }
+    if ((m = /^\[fig (\S+\.png)( s)? \| (.+)\]$/.exec(ln))) { if (!fs.existsSync(path.join(ROOT, 'orig-img', m[1]))) throw new Error('그림이 없다: ' + m[1]); (box ? box.items : cur.items).push({ type: 'fig', f: m[1], small: !!m[2], s: m[3] }); continue; }
     if (ln === '[box') { box = { type: 'box', items: [] }; cur.items.push(box); continue; }
     if (ln === ']box') { box = null; continue; }
     const to = box ? box.items : cur.items;
@@ -66,12 +68,15 @@ function parse() {
 function build(set, old) {
   const used = new Set(), byK = {};
   (function walk(bs) { for (const b of bs || []) { if (b.k) (byK[b.k] = byK[b.k] || []).push(b.i); walk(b.b); } })(old && old.b);
+  const fresh = [];
   const mk = (o, h, extra) => {
     const k = hash(o.replace(/ style="[^"]*"/, '') + '|' + h.replace(/<[^>]*>/g, ''));
     let i = (byK[k] || []).find(x => !used.has(x));
+    const isNew = !i;
     for (let n = 0; !i; n++) { const c = hash(BK.pre + set.n + '|' + k + '|' + n); if (!used.has(c)) i = c; }
     used.add(i);
-    return Object.assign({ i, o }, extra || { h }, { k });
+    const o2 = Object.assign({ i, o }, extra || { h }, { k }); if (isNew) fresh.push(o2);
+    return o2;
   };
   const seenFn = new Set();
   const fnAfter = (s, out) => { let m; const re = /\^\[(\d+)\]/g;
@@ -81,6 +86,7 @@ function build(set, old) {
     for (const it of items) {
       if (it.type === 'box') { const kids = conv(it.items); const b = mk('<div class="cs-callout y-box">', kids.map(x => x.k).join(''), { b: kids }); out.push(b); continue; }
       if (it.type === 'table') { out.push(mk('<div class="cs-li y-tbl" style="margin-left:0px">', '<table>' + it.rows.map((r, n) => '<tr>' + r.map(c => (n ? '<td>' : '<th>') + inline(c).replace(/ \/\/ /g, '<br>') + (n ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>')); continue; }
+      if (it.type === 'fig') { out.push(mk('<div class="cs-li y-fig' + (it.small ? ' y-figs' : ' o-img') + '" style="margin-left:0px">', '<img src="orig-img/' + it.f + '" loading="lazy" alt="' + esc(it.s).replace(/"/g, '&quot;') + '">')); continue; }
       if (it.type === 'h') out.push(mk('<div class="cs-h" data-lv="' + it.lv + '">', inline(it.s) + (it.ref ? ' <span class="cs-stat y-ref">[' + esc(it.ref) + ']</span>' : '')));
       else if (it.type === 'sub' && /^\^\[\d+\]$/.test(it.s)) { /* Set 제목 띠에 붙은 각주: 번호 줄은 만들지 않고 각주 글만 */ }
       else if (it.type === 'sub') out.push(mk('<div class="cs-li y-sub" style="margin-left:0px">', inline(it.s)));
@@ -90,11 +96,25 @@ function build(set, old) {
     } return out; };
   const b = conv(set.items);
   for (const n of Object.keys(set.fn)) if (!seenFn.has(n)) throw new Error('Set ' + set.n + ': 각주 ' + n + ' 번호가 본문에 없다');
+  // 글자를 고쳐 k 가 달라진 블록은 가장 비슷한 옛 블록의 id 를 물려받는다(형광펜·메모·회독이 id 에 붙어 있다)
+  if (old && fresh.length) {
+    const txt = x => (x.b ? x.b.map(txt).join(' ') : x.h || '').replace(/<[^>]*>/g, '').replace(/\s+/g, '');
+    const grams = t => { const g = new Map(); for (let j = 0; j < Math.max(1, t.length - 1); j++) { const a = t.substr(j, 2); g.set(a, (g.get(a) || 0) + 1); } return g; };
+    const sim = (a, b) => { let c = 0, n = 0, m = 0; a.forEach((v, q) => { n += v; c += Math.min(v, b.get(q) || 0); }); b.forEach(v => { m += v; }); return 2 * c / (n + m || 1); };
+    const lost = []; (function walk(bs) { for (const x of bs || []) { if (!used.has(x.i)) lost.push({ i: x.i, box: !!x.b, g: grams(txt(x)) }); walk(x.b); } })(old.b);
+    const pairs = [];
+    fresh.forEach(f => { const g = grams(txt(f)); lost.forEach(l => { if (l.box !== !!f.b) return; const v = sim(g, l.g); if (v >= 0.45) pairs.push([v, f, l]); }); });
+    pairs.sort((a, b) => b[0] - a[0]).forEach(([, f, l]) => { if (f.done || l.done) return; f.done = l.done = true; f.i = l.i; });
+    fresh.forEach(f => { delete f.done; });
+  }
+  // 책 대조로 없어진 블록(합쳐진 문단·풀린 상자)의 id 는 숨김(x:1)으로 남긴다 — id 는 사라지지 않는다(verify_ids.js)
+  const now = new Set(); (function walk(bs) { for (const x of bs || []) { now.add(x.i); walk(x.b); } })(b);
+  (function walk(bs) { for (const x of bs || []) { if (!now.has(x.i)) b.push({ i: x.i, o: '<div class="cs-li">', h: '', k: x.k, x: 1 }); walk(x.b); } })(old && old.b);
   const tg = (set.star ? [set.star] : []).concat(['p.' + set.p0 + (set.p1 > set.p0 ? '-' + set.p1 : '')]);
   return { id: BK.pre + set.n, t: set.t, cat: set.part, lv: 1, tg, b };
 }
 const dump = u => '{' + ['id', 't', 'cat', 'lv', 'tg'].map(k => JSON.stringify(k) + ':' + JSON.stringify(u[k])).join(',') + ',"b":[\n'
-  + (function lines(bs, d) { return bs.map(b => ' '.repeat(d) + (b.b ? '{"i":' + JSON.stringify(b.i) + ',"o":' + JSON.stringify(b.o) + ',"k":' + JSON.stringify(b.k) + ',"b":[\n' + lines(b.b, d + 1) + '\n' + ' '.repeat(d) + ']}' : JSON.stringify({ i: b.i, o: b.o, h: b.h, k: b.k }))).join(',\n'); })(u.b, 1) + '\n]}\n';
+  + (function lines(bs, d) { return bs.map(b => ' '.repeat(d) + (b.b ? '{"i":' + JSON.stringify(b.i) + ',"o":' + JSON.stringify(b.o) + ',"k":' + JSON.stringify(b.k) + ',"b":[\n' + lines(b.b, d + 1) + '\n' + ' '.repeat(d) + ']}' : JSON.stringify(Object.assign({ i: b.i, o: b.o, h: b.h, k: b.k }, b.x ? { x: 1 } : {})))).join(',\n'); })(u.b, 1) + '\n]}\n';
 function main() {
   const sets = parse();
   if (CHECK) { let n = 0; for (const s of sets) { const u = build(s, null); n += u.b.length; } console.log('표기 이상 없음:', sets.length + ' Set', n + '블록', sets.map(s => s.n).join(' ')); return; }
