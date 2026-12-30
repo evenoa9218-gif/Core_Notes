@@ -165,7 +165,8 @@ html[data-theme="dark"] .q-theme::after{content:'☀'}
 .cs-stat.y-tag{display:inline-block;float:none;font-size:.74em;font-weight:600;margin:0 3px;padding:0 6px;border-radius:4px;background:var(--chip);color:var(--blue);white-space:nowrap;vertical-align:1px;line-height:1.6}
 .y-key{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 5px;margin:0 3px;font-size:.84em;font-weight:700;letter-spacing:2px;line-height:1.5}
 .cs-li.y-note{padding-left:1.5em;text-indent:-1.5em}.cs-li.y-note::before{content:"✎";color:var(--blue);display:inline-block;width:1.5em;text-indent:0}
-.cs-li.y-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.y-tbl table{border-collapse:collapse;min-width:100%;font-size:.94em;line-height:1.6}.y-tbl th,.y-tbl td{border:1px solid var(--line-12);padding:6px 9px;text-align:center;vertical-align:middle}.y-tbl th{background:var(--chip);font-weight:600;white-space:nowrap}.y-tbl td:first-child{white-space:nowrap}.y-tbl td:not(:empty){min-width:6.5em}
+.cs-li.y-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;width:0;min-width:100%}.y-tbl table{border-collapse:collapse;min-width:100%;font-size:.94em;line-height:1.6}.y-tbl th,.y-tbl td{border:1px solid var(--line-12);padding:6px 9px;text-align:center;vertical-align:middle}.y-tbl th{background:var(--chip);font-weight:600;white-space:nowrap}.y-tbl td:first-child{white-space:nowrap}.y-tbl td:not(:empty){min-width:6.5em}.y-tbl td.y-l{text-align:left}.y-tbl td.y-l:not(:empty){min-width:10.5em;white-space:normal}
+.cs-li.y-hg{padding-left:1.45em;text-indent:-1.45em}.y-m{display:inline-block;min-width:1.45em;text-indent:0;white-space:pre}
 .cs-li.y-sub{font-weight:600;color:var(--ink-strong);margin-bottom:10px}
 .cs-callout.y-box{background:var(--surface-2,rgba(120,140,160,.09));border-radius:8px;padding:12px 14px;margin:8px 0 14px}
 /* 본문은 양쪽 맞춤. 낱말 단위 줄바꿈(keep-all)인 채로 맞추면 낱말 사이가 들쭉날쭉 벌어지므로 본문만 글자 단위로 줄을 바꾼다
@@ -1614,7 +1615,14 @@ const ANCHORED = {};
 //   헌법·행정법  「제1절」류 + cs-h
 const HEAD_RE = /<div class="cs-(?:h|li(?: cs-issue)?)"[^>]*>(?:(?!<\/div>)[\s\S]){0,220}?<\/div>|<summary[^>]*>(?:(?!<\/summary>)[\s\S]){0,300}?<\/summary>/g;
 
-const isHead = h => {
+// 윤동환·박승수 민법은 제목이 모두 cs-h 다. 단계(Ⅰ. → 1. → (1))대로 세 층으로 들여 쓰고, 쟁점구조 상자 속 줄은 차례에서 뺀다
+// (본문 제목과 같은 말이 두 번 나와 차례가 40줄 넘게 늘어났다, 2026-12-30)
+const LV_BOOK = /^(?:윤민|박민)/;
+const isHead = (h, id) => {
+  if (LV_BOOK.test(id || '')) {
+    const n = h.indexOf('class="cs-h"') > -1 ? +(/data-lv="(\d)"/.exec(h) || [])[1] || 0 : 0;
+    return n >= 2 && n <= 4 ? n - 1 : 0;
+  }
   if (h.indexOf('<summary') === 0) return stripTags(h) ? 2 : 0;
   // 제목 단계가 적힌 교재(data-lv): 절·Ⅰ.·1. 은 첫 층, 1) 은 둘째 층, (1)·파란 소제목은 차례에서 뺀다
   if (h.indexOf('class="cs-h"') > -1) {
@@ -1850,7 +1858,7 @@ function outlineOf(id, html, ver) {
   // 그 줄에 data-hl="1" 을 달아 굵게 보인다. 다른 과목의 「1.」 단독 줄은 조문 호·주문이 많아 건드리지 않는다.
   const civ = (html || '').indexOf('data-of="civil"') > -1;
   const anchored = linkExams(id, html || '').replace(HEAD_RE, m => {
-    const lv = isHead(m);
+    const lv = isHead(m, id);
     if (!lv) return m;
     const t = stripTags(m);
     if (t.length > 90) return m;
@@ -2139,7 +2147,7 @@ function thyMark(root) {
       if (/학설|견해/.test(t)) thyLv = lv;
       return;
     }
-    if (thyLv || isThyText(t)) el.classList.add('cs-thy');
+    if (!el.classList.contains('y-tbl') && (thyLv || isThyText(t))) el.classList.add('cs-thy');
   });
 }
 // ── O·X 결론을 머리에 붙이기(2026-12-04 의견 #18~#20, 전 과목) ──────────────
@@ -5401,7 +5409,7 @@ class Component extends DCLogic {
       myMarks, hasMyMarks: myMarks.length > 0,
       // 첫 화면은 전 과목 진도라 마지막에 연 과목 이름(BB Mastery·형법)을 달면 안 된다
       brand: st.view === 'home' ? '암기장' : brandOf(st.track, st.subject),
-      brandSub: st.view === 'home' ? '변호사시험 전 과목' : '변호사시험 ' + st.subject,
+      brandSub: st.view === 'home' ? '변호사시험 전 과목' : '변호사시험 ' + (BOOK_OF[st.subject] || st.subject),
       themeIcon: st.dark ? '☀' : '☾',
       themeLabel: st.dark ? '밝은 화면으로' : '어두운 화면으로',
       crumb: st.track + ' · ' + chipNow, subjectName: chipNow,
@@ -5572,7 +5580,7 @@ class Component extends DCLogic {
       outlineIcon: st.outline ? '▾' : '▸',
       toggleOutline: () => this.setState(s2 => ({ outline: !s2.outline })),
       outlineItems: outline.map(o => ({
-        text: o.t.length > 40 ? o.t.slice(0, 40) + '…' : o.t, indent: o.lv === 2 ? '14px' : '0px',
+        text: o.t.length > 40 ? o.t.slice(0, 40) + '…' : o.t, indent: (o.lv - 1) * 14 + 'px',
         weight: o.lv === 1 ? 600 : 400,
         color: o.lv === 1 ? 'var(--ink-2)' : 'var(--ink-muted)',
         go: () => { this._jumpKey = o.k; this.runJump(); } })),
