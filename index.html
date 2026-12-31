@@ -184,7 +184,7 @@ html[data-theme="dark"] .q-theme::after{content:'☀'}
 .cs-ob{display:inline-block;margin-left:7px;padding:0 8px;border-radius:999px;border:1px solid var(--line-12);background:var(--surface);color:var(--ink-muted);font-size:calc(11px * var(--fs,1));font-weight:600;line-height:1.75;vertical-align:1px;cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
 .cs-ob::after{content:"원문"}
 @media (hover:hover){.cs-ob:hover{color:var(--blue);border-color:var(--blue)}}
-.cs-orig-box{margin:6px 0 12px;padding:10px 13px;border-left:3px solid var(--line-12);border-radius:8px;background:var(--surface-2);color:var(--ink-3);font-size:calc(13.2px * var(--fs,1));line-height:var(--lh,1.9);text-align:justify}
+.cs-orig-box{scroll-margin:84px 0 112px;margin:6px 0 12px;padding:10px 13px;border-left:3px solid var(--line-12);border-radius:8px;background:var(--surface-2);color:var(--ink-3);font-size:calc(13.2px * var(--fs,1));line-height:var(--lh,1.9);text-align:justify}
 .cs-orig-box,.cs-orig-box *{word-break:normal}
 .cs-orig-tag{display:block;margin-bottom:3px;font-size:calc(11px * var(--fs,1));font-weight:700;color:var(--ink-muted);letter-spacing:.2px}
 /* 민법(로민정) 원문 상자 — 책 지면처럼 짠다. orig_align.py 가 문단(o-p)마다 들여쓰기 단계(o-l1~6)·내어쓰기(o-hg, 줄표·㉠ 가 한 칸 밖)·
@@ -1694,12 +1694,21 @@ document.addEventListener('click', e => {
   e.stopPropagation(); e.preventDefault();
   const el = b.closest('[data-orig]') || b.closest('[data-i]');
   if (!el) return;
-  const nx = el.nextElementSibling;
-  if (nx && nx.classList.contains('cs-orig-box')) { nx.remove(); return; }
+  // 표 칸의 원문은 칸 옆(<tr> 안)에 끼우면 표와 화면이 함께 넓어진다 — 표 바로 아래에 펴고, 어느 칸 것인지 적는다.
+  const cell = el.closest('td,th');
+  const at = cell ? (cell.closest('.cs-tbl') || cell.closest('table')) : el;
+  for (let nx = at.nextElementSibling; nx && nx.classList.contains('cs-orig-box'); nx = nx.nextElementSibling)
+    if (!cell || nx.__cell === el) { nx.remove(); return; }
   const box = document.createElement('div');
   box.className = 'cs-orig-box';
-  const fill = html => { box.innerHTML = '<span class="cs-orig-tag' + (html.startsWith('<span class="cs-stat">') ? ' cs-ot-in' : '') + '">교재 원문</span>' + html; };
-  el.insertAdjacentElement('afterend', box);
+  box.__cell = cell ? el : null;
+  const name = cell ? cell.textContent.trim().slice(0, 24) : '';
+  const fill = html => {
+    box.innerHTML = '<span class="cs-orig-tag' + (html.startsWith('<span class="cs-stat">') ? ' cs-ot-in' : '') + '">교재 원문</span>' + html;
+    if (name) box.firstChild.textContent += ' · ' + name;
+    if (cell) box.scrollIntoView({ block: 'nearest' });
+  };
+  at.insertAdjacentElement('afterend', box);
   const inl = el.getAttribute('data-orig');
   if (inl != null) { fill(inl); return; }
   const id = el.getAttribute('data-i'), of = b.getAttribute('data-of') || '';
